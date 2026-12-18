@@ -1188,3 +1188,7 @@ article p,
     display: none;
   }
 }
+.shot{width:min(54vw,73svh)}
+@media(max-width:940px){.shot{width:min(73vw,72svh)}}
+@media(max-width:680px){.shot{width:min(82vw,48svh)}}
+@media(max-height:560px){.shot{width:min(72vw,68svh)}}
