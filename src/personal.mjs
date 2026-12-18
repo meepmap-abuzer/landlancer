@@ -455,12 +455,207 @@ function rocket(root) {
   };
 }
 
+function conversation(root) {
+  const bubbles = [];
+  for (const k of [-1, 1]) {
+    const g = group(root, -k * 0.51, k * 0.59, k * 0.35);
+    bubbles.push(g);
+    const c = k === 1 ? cobalt : shell;
+    box(g, c, 3.04, 1.74, 0.56, 0, 0, 0, 0.276);
+    const tail = box(g, c, 0.74, 0.71, 0.37, -k * 0.89, -0.71, 0, 0.125);
+    tail.rotation.z = Math.PI / 4;
+    for (let j = 0; j < 3; j++)
+      ball(g, k === 1 ? rubber : alloy, (j - 1) * 0.52, 0.04, 0.268, 0.16);
+  }
+  spark(root, 1.66, 1.45, 0.42, 0.46);
+  return (t, s, x) => {
+    root.rotation.set(0.13, -0.32 + x * 0.26 + s * 0.6, 0.14);
+    bubbles.forEach((g, i) => {
+      const sign = i === 0 ? -1 : 1;
+      g.rotation.y = sign * 0.31;
+      g.position.y = sign * (0.64 + 0.1 * Math.sin(t * 2) + Math.abs(s) * 0.58);
+      g.position.z = sign * (0.36 + s);
+      for (let j = 2; j < 5; j++)
+        g.children[j].scale.y = 0.155 + 0.045 * Math.sin(j * 1.6 + t * 4);
+    });
+  };
+}
+function radar(root) {
+  const circle = (r, w, z, c) =>
+    mesh(root, new T.TorusGeometry(r, w, 16, 84), c, 0, 0, z);
+  mesh(root, new T.CylinderGeometry(2.07, 2.07, 0.49, 88), alloy).rotation.x =
+    Math.PI / 2;
+  mesh(root, new T.CylinderGeometry(1.95, 1.95, 0.52, 88), rubber).rotation.x =
+    Math.PI / 2;
+  circle(1.97, 0.112, 0.27, chrome);
+  for (const n of [1, 2, 3])
+    circle(n * 0.584, 0.017, 0.278, n === 3 ? cobalt : alloy);
+  for (let j = 0; j < 48; j++) {
+    const a = (j * Math.PI) / 24;
+    box(
+      root,
+      j % 4 ? alloy : led,
+      0.024,
+      j % 4 ? 0.075 : 0.16,
+      0.03,
+      1.65 * Math.sin(a),
+      1.65 * Math.cos(a),
+      0.28,
+      0.01,
+    ).rotation.z = -a;
+  }
+  for (const a of [0, Math.PI / 2])
+    box(root, alloy, 0.016, 3.3, 0.018, 0, 0, 0.278).rotation.z = a;
+  const sweep = group(root, 0, 0, 0.325);
+  for (let i = 0; i < 32; i++) {
+    const c = new T.MeshBasicMaterial({
+      color: 0xabff40,
+      transparent: true,
+      opacity: 0.43 * (1 - i / 32) ** 2,
+      depthWrite: false,
+      side: T.DoubleSide,
+    });
+    mesh(
+      sweep,
+      new T.RingGeometry(0.08, 1.72, 7, 1, -0.037 * (i + 1), 0.038),
+      c,
+    );
+  }
+  box(sweep, led, 1.72, 0.05, 0.05, 0.86, 0, 0, 0.025);
+  ball(root, chrome, 0, 0, 0.36, 0.15);
+  const targets = [
+    [0.68, 1.02],
+    [-0.64, 0.52],
+    [-0.89, -0.77],
+    [0.54, -0.58],
+  ].map(([x, y]) => ball(root, cobalt, x, y, 0.39, 0.135));
+  return (t, s, x) => {
+    root.rotation.set(0.47 + s * 0.4, 0.26 + x * 0.4 + s * 0.6, 0.04);
+    sweep.rotation.z = t * 1.17 + 0.77 + s * 4;
+    targets.forEach((m, i) =>
+      m.scale.setScalar(0.137 + 0.047 * Math.sin(t * 3 + i * 1.4)),
+    );
+  };
+}
+function network(root) {
+  const nodes = [];
+  const central = ball(root, cobalt, 0, 0, 0, 0.76);
+  const ring = mesh(root, new T.TorusGeometry(0.92, 0.044, 16, 60), chrome);
+  ring.rotation.x = 0.72;
+  for (let j = 0; j < 7; j++) {
+    const a = (j * Math.PI * 2) / 7 + 0.22;
+    const g = group(root);
+    g.rotation.z = a;
+    g.rotation.x = ((j % 3) - 1) * 0.65;
+    const length = j % 2 ? 1.62 : 2.08;
+    mesh(
+      g,
+      new T.CylinderGeometry(0.038, 0.038, length, 12),
+      chrome,
+      0,
+      length / 2,
+      0,
+    );
+    const n = ball(
+      g,
+      j % 3 === 0 ? cobalt : shell,
+      0,
+      length,
+      0,
+      j % 2 ? 0.28 : 0.37,
+    );
+    if (j % 2 === 0)
+      mesh(
+        g,
+        new T.TorusGeometry(0.42, 0.027, 12, 48),
+        alloy,
+        0,
+        length,
+        0,
+      ).rotation.x = 1;
+    nodes.push(g);
+  }
+  return (t, s, x) => {
+    root.rotation.set(
+      0.22 * Math.sin(t * 0.7),
+      x * 0.5 + 0.32 * Math.cos(t * 0.56) + s,
+      0.18 * t + s * 1.6,
+    );
+    ring.rotation.y = 0.62 * t;
+    nodes.forEach((g, i) =>
+      g.scale.setScalar(
+        0.98 + 0.07 * Math.sin(t * 1.22 + i) - Math.abs(s) * 0.54,
+      ),
+    );
+    central.scale.setScalar(0.76 + 0.08 * Math.sin(t * 1.5));
+  };
+}
+function metrics(root) {
+  const bars = [];
+  for (let i = 0; i < 4; i++) {
+    const g = group(root, (i - 1.5) * 0.98, -1.47, 0);
+    const height = [0.82, 1.59, 2.03, 3.02][i];
+    box(
+      g,
+      [alloy, shell, chrome, cobalt][i],
+      0.79,
+      height,
+      1.06,
+      0,
+      height / 2,
+      0,
+      0.1,
+    );
+    bars.push(g);
+  }
+  box(root, rubber, 4.52, 0.24, 1.5, 0, -1.56, 0, 0.11);
+  const path = [
+    [-1.95, -0.2, 1.02],
+    [-0.9, 0.85, 1.02],
+    [-0.31, 0.45, 1.02],
+    [1.45, 2.25, 1.02],
+  ];
+  function segment(a, b) {
+    const pa = new T.Vector3(...a),
+      pb = new T.Vector3(...b);
+    const mid = pa.clone().lerp(pb, 0.5),
+      dir = pb.clone().sub(pa);
+    const stick = mesh(
+      root,
+      new T.CapsuleGeometry(0.08, dir.length(), 5, 12),
+      cobalt,
+      ...mid.toArray(),
+    );
+    stick.quaternion.setFromUnitVectors(
+      new T.Vector3(0, 1, 0),
+      dir.normalize(),
+    );
+  }
+  for (let i = 1; i < path.length; i++) segment(path[i - 1], path[i]);
+  segment([0.75, 2.25, 1.02], path[3]);
+  segment([1.45, 1.55, 1.02], path[3]);
+  return (t, s, x) => {
+    root.rotation.set(0.27, -0.42 + x * 0.33 + s * 0.53, -0.075);
+    bars.forEach(
+      (g, j) =>
+        (g.scale.y = Math.max(
+          0.04,
+          1 + Math.sin(t * 1.5 - j) * 0.08 - Math.abs(s) * (1 + j * 0.29),
+        )),
+    );
+  };
+}
+
 function makeModel(scene, type) {
   const carrier = group(scene),
     root = group(carrier);
   let size = 5.8,
     update;
-  if (type === 'rocket') {
+  if (type === 'dialog') update = conversation(root);
+  else if (type === 'radar') update = radar(root);
+  else if (type === 'semantic') update = network(root);
+  else if (type === 'chart') update = metrics(root);
+  else if (type === 'rocket') {
     update = rocket(root);
     size = 6.2;
   } else if (type === 'astro') {

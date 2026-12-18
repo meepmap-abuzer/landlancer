@@ -102,6 +102,102 @@ if (!reduced)
 const sections = all('section'),
   links = all('nav a'),
   scenes = all('.scene');
+const [
+  home,
+  works,
+  services,
+  research,
+  competitors,
+  semantics,
+  steps,
+  metrics,
+  contact,
+] = sections;
+const chapters = all('.feature');
+for (const section of chapters) {
+  const choices = [...section.querySelectorAll('.choices button')];
+  const answers = [...section.querySelectorAll('.answers p')];
+  function select(i, animate = true) {
+    section.choice = i;
+    choices.forEach((b, j) => {
+      b.setAttribute('aria-pressed', i === j);
+      answers[j].hidden = i !== j;
+    });
+    if (animate && !reduced) {
+      section.changedAt = performance.now();
+      answers[i].animate(
+        [
+          { opacity: 0, transform: 'translateY(7px)' },
+          { opacity: 1, transform: 'translateY(0)' },
+        ],
+        { duration: 270, easing: 'ease-out' },
+      );
+    }
+  }
+  if (choices.length) select(0, false);
+  choices.forEach((b, i) => (b.onclick = () => select(i)));
+}
+function placeFeature(s, w, h) {
+  const phone = w <= 680,
+    reverse = s.classList.contains('reverse');
+  const small = h <= 740;
+  const side = phone
+    ? Math.min(w * 0.8, h * (small ? 0.23 : 0.292))
+    : Math.min(w * 0.438, h * 0.693);
+  const x = w * (phone ? 0.5 : reverse ? 0.252 : 0.748);
+  const y = h * (phone ? (small ? 0.204 : 0.216) : 0.48);
+  return { x, y, side, reverse, phone };
+}
+function guide(s, w, h) {
+  const { x, y, side, reverse, phone } = placeFeature(s, w, h);
+  const dir = reverse ? -1 : 1;
+  const a = s.progress - 0.5;
+  const width = Math.min(w * (phone ? 0.19 : 0.134), h * 0.188);
+  return [
+    clamp(
+      x + dir * side * (0.42 + 0.04 * Math.cos(a * 4)),
+      width * 0.48,
+      w - width * 0.48,
+    ),
+    y + side * (phone ? 0.095 + a * 0.17 : 0.22 + a * 0.28),
+    width,
+    -0.28 * dir,
+    -0.46 * dir,
+    -dir,
+  ];
+}
+function researchMotion(m, s, t, w, h, drift) {
+  const { x, y, side, phone } = placeFeature(s, w, h);
+  const rel = reduced ? 0 : s.entry - s.exit;
+  const shift = performance.now() - (s.changedAt ?? -2000);
+  const beat = shift < 760 ? Math.sin((shift * Math.PI) / 760) : 0;
+  const f = clamp(1 - Math.abs(rel) * 1.12);
+  const offset = s.top > 0 ? s.top : Math.min(0, s.top + s.fullHeight - h);
+  const size = side * (0.76 + 0.24 * smooth(f) + 0.08 * beat);
+  const a = rel * 1.1 + (s.progress - 0.5) * 0.24;
+  Object.assign(m, {
+    visible: true,
+    x: x + px * side * 0.04,
+    y: y + offset + drift * side * 0.021,
+    side: size,
+    roll: drift * 0.056 + a * 0.42,
+    turn: a + beat * 0.4,
+    z: 0,
+    burst: 0,
+  });
+  if (reduced) {
+    m.roll = m.turn = 0;
+    m.x = x;
+  }
+  if (f > 0.75)
+    connect(
+      x + Math.sign(pilot.x - x) * side * 0.28,
+      m.y,
+      0.45 * smooth((f - 0.75) * 4),
+    );
+  if (beat && shift < 530) burstAt(x, m.y, side * 0.73, shift / 530, 38, 2);
+}
+
 let active = 0,
   hover,
   px = 0,
@@ -110,7 +206,13 @@ let active = 0,
   my = 0,
   spin = -9999;
 function highlight() {
-  const link = hover || links[active - 1],
+  const link =
+      hover ||
+      links.find(
+        (a) =>
+          a.hash ===
+          '#' + (sections[active].dataset.nav || sections[active].id),
+      ),
     i = $('nav i');
   for (const a of links) a.classList.toggle('lit', a === link);
   i.style.opacity = link ? 1 : 0;
@@ -154,54 +256,184 @@ const letters = title
     return part;
   });
 title.remove();
-// Draw the original resolution image through the scanner. Its centre
-// stays aligned with the pointer as the image tilts in perspective.
+// The glass stays in viewport space, outside the clipped and rotating cards.
 const shots = all('.shot');
-const lens = document.createElement('canvas');
+const lens = document.createElement('div');
 lens.className = 'lens';
 lens.setAttribute('aria-hidden', 'true');
-const lensContext = lens.getContext('2d');
+lens.innerHTML = '<canvas></canvas><i></i><small>2×</small>';
+const glass = lens.firstElementChild;
+const lensContext = glass.getContext('2d');
+const hint = document.createElement('span');
+hint.className = 'cursor-hint';
+hint.setAttribute('aria-hidden', 'true');
+document.body.append(lens, hint);
+let hoverShot = null,
+  lensFrame = 0,
+  mousePoint = null;
+// Four projected corners give a homography for the current card, including
+// the perspective of its ancestors. Invert it at the actual pointer position.
+const corners = shots.map((shot) =>
+  [
+    [0, 0],
+    [1, 0],
+    [1, 1],
+    [0, 1],
+  ].map(([u, v]) => {
+    const mark = document.createElement('span');
+    mark.setAttribute('aria-hidden', 'true');
+    mark.style.cssText =
+      'position:absolute;width:0;height:0;pointer-events:none;left:' +
+      u * 100 +
+      '%;top:' +
+      v * 100 +
+      '%';
+    shot.append(mark);
+    return mark;
+  }),
+);
+function cardUV(i, x, y) {
+  const [a, b, c, d] = corners[i].map((el) => el.getBoundingClientRect());
+  const rx = a.x - b.x + c.x - d.x,
+    ry = a.y - b.y + c.y - d.y;
+  const den = (b.x - c.x) * (d.y - c.y) - (b.y - c.y) * (d.x - c.x);
+  if (Math.abs(den) < 0.001) return;
+  const g = (rx * (d.y - c.y) - ry * (d.x - c.x)) / den;
+  const h = ((b.x - c.x) * ry - (b.y - c.y) * rx) / den;
+  const ax = b.x - a.x + g * (b.x - x),
+    ay = b.y - a.y + g * (b.y - y);
+  const bx = d.x - a.x + h * (d.x - x),
+    by = d.y - a.y + h * (d.y - y);
+  const det = ax * by - ay * bx;
+  if (Math.abs(det) < 0.001) return;
+  return [
+    clamp(((x - a.x) * by - (y - a.y) * bx) / det),
+    clamp((ax * (y - a.y) - ay * (x - a.x)) / det),
+  ];
+}
 function hideLens() {
-  lens.parentElement?.classList.remove('inspecting');
-  lens.remove();
+  hoverShot?.classList.remove('inspecting');
+  hoverShot = null;
+  lens.classList.remove('open');
 }
-for (const [i, shot] of shots.entries()) {
-  shot.addEventListener('pointermove', (e) => {
-    if (
-      e.pointerType === 'touch' ||
-      i !== sections[1].index ||
-      Math.abs(signedSpeed) > 2
-    )
-      return;
-    const img = shot.querySelector('img');
-    if (!img.naturalWidth) return;
-    const width = img.clientWidth,
-      height = img.clientHeight;
-    const size = Math.round(Math.min(width * 0.39, 205));
-    const x = e.offsetX,
-      y = e.offsetY;
-    if (lens.parentNode !== shot) {
-      hideLens();
-      shot.append(lens);
-      shot.classList.add('inspecting');
+function resetMouse() {
+  mousePoint = null;
+  hideLens();
+  hint.classList.remove('open');
+}
+function inspect() {
+  lensFrame = 0;
+  if (!mousePoint) return;
+  const { x, y } = mousePoint;
+  const target = document.elementFromPoint(x, y);
+  const shot = target?.closest('.shot');
+  const i = shots.indexOf(shot);
+  const isCurrent = shot && i === works.index;
+  const img = shot?.querySelector('img');
+  if (!isCurrent || !img?.naturalWidth) {
+    hideLens();
+    let symbol = '';
+    if (shot)
+      symbol = shot.getBoundingClientRect().left < innerWidth * 0.5 ? '←' : '→';
+    else if (target?.closest('a[target="_blank"],a[href^="https:"]'))
+      symbol = '↗';
+    else if (target?.closest('#wave,#planet-action')) symbol = '✦';
+    hint.classList.toggle('open', !!symbol);
+    if (symbol) {
+      hint.textContent = symbol;
+      hint.style.transform =
+        'translate3d(' +
+        clamp(x + 14, 0, innerWidth - 38) +
+        'px,' +
+        clamp(y + 12, 0, innerHeight - 38) +
+        'px,0)';
     }
-    if (lens.width !== size * 2) {
-      lens.width = lens.height = size * 2;
-      lens.style.width = lens.style.height = size + 'px';
-    }
-    const left = clamp(x - size / 2, 0, width - size);
-    const top = clamp(y - size / 2, 0, height - size);
-    lens.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0)';
-    lensContext.drawImage(
-      img,
-      -2 * (left + x),
-      -2 * (top + y),
-      width * 4,
-      height * 4,
+    return;
+  }
+  hint.classList.remove('open');
+  const uv = cardUV(i, x, y);
+  if (!uv) {
+    hideLens();
+    return;
+  }
+  if (hoverShot !== shot) {
+    hoverShot?.classList.remove('inspecting');
+    hoverShot = shot;
+    shot.classList.add('inspecting');
+  }
+  const rect = img.getBoundingClientRect();
+  const size = Math.round(
+    clamp(Math.min(rect.width * 0.36, rect.height * 0.59), 96, 218),
+  );
+  const ratio = Math.min(2.5, Math.max(1.5, devicePixelRatio));
+  const res = Math.round(size * ratio);
+  if (glass.width !== res) {
+    glass.width = glass.height = res;
+    lensContext.imageSmoothingQuality = 'high';
+    lens.style.width = lens.style.height = size + 'px';
+  }
+  const r = size / 2;
+  lens.style.transform = 'translate3d(' + (x - r) + 'px,' + (y - r) + 'px,0)';
+  const crop = (img.naturalWidth * size) / (2 * rect.width);
+  const sx = img.naturalWidth * uv[0] - crop / 2,
+    sy = img.naturalHeight * uv[1] - crop / 2;
+  // The portion outside the actual photo remains tinted glass. Never shift
+  // the magnification centre away from the crosshair, even on the last pixel.
+  lensContext.clearRect(0, 0, res, res);
+  lensContext.drawImage(img, sx, sy, crop, crop, 0, 0, res, res);
+  // Feather only the exposed edge of the source photo into the glass.
+  const k = res / crop;
+  const edges = [
+    [-sx * k, 0, 1, 0],
+    [0, -sy * k, 0, 1],
+    [(img.naturalWidth - sx) * k, 0, -1, 0],
+    [0, (img.naturalHeight - sy) * k, 0, -1],
+  ];
+  lensContext.globalCompositeOperation = 'destination-in';
+  for (const [a, b, u, v] of edges) {
+    if ((u ? a : b) < 0 || (u ? a : b) > res) continue;
+    const fade = lensContext.createLinearGradient(
+      a,
+      b,
+      a + u * res * 0.085,
+      b + v * res * 0.085,
     );
-  });
-  shot.addEventListener('pointerleave', hideLens);
+    fade.addColorStop(0, 'transparent');
+    fade.addColorStop(1, 'black');
+    lensContext.fillStyle = fade;
+    lensContext.fillRect(0, 0, res, res);
+  }
+  lensContext.globalCompositeOperation = 'source-over';
+  lens.classList.add('open');
 }
+function scheduleLens() {
+  if (mousePoint && !lensFrame) lensFrame = requestAnimationFrame(inspect);
+}
+addEventListener(
+  'pointermove',
+  (e) => {
+    if (e.pointerType === 'touch') {
+      resetMouse();
+      return;
+    }
+    mousePoint = { x: e.clientX, y: e.clientY };
+    scheduleLens();
+  },
+  { passive: true },
+);
+addEventListener(
+  'pointerdown',
+  (e) => {
+    if (e.pointerType === 'touch') resetMouse();
+  },
+  { passive: true },
+);
+document.addEventListener('pointerleave', resetMouse);
+addEventListener('blur', resetMouse);
+addEventListener('resize', scheduleLens);
+addEventListener('scroll', scheduleLens, { passive: true });
+for (const el of shots)
+  el.querySelector('img').addEventListener('load', scheduleLens);
 
 const runs = [...all('#works,#services,#approach')].map((node, k) => {
   const items = [...node.querySelectorAll('article')],
@@ -318,7 +550,7 @@ addEventListener('keydown', (e) => {
   const buttons = item.querySelectorAll('.controls button');
   const step = e.key === 'ArrowRight' ? 1 : -1;
   if (buttons.length) buttons[step > 0 ? 1 : 0].click();
-  else if (active === 3) {
+  else if (item === steps) {
     const timeline = [...item.querySelectorAll('.timeline button')];
     timeline[
       clamp(
@@ -422,17 +654,22 @@ function layout() {
       $('.cosmos').style.opacity = 1 - t * 0.8;
       $('.intro').style.opacity = $('.scroll').style.opacity =
         1 - smooth(t * 3.3);
-    } else if (i !== 4) runs[i - 1](p, reduced ? 0 : entry);
+    } else if (s === works || s === services || s === steps) {
+      runs[s === works ? 0 : s === services ? 1 : 2](p, reduced ? 0 : entry);
+    }
   });
   if (active !== tab || !measures.ready) {
     active = tab;
     measures.ready = true;
     highlight();
     $('#counter strong').textContent = '0' + (active + 1);
-    $('#counter i').style.setProperty('--progress', 20 * (active + 1) + '%');
+    $('#counter i').style.setProperty(
+      '--progress',
+      (100 / sections.length) * (active + 1) + '%',
+    );
   }
   const landing = clamp(scrollY / h),
-    end = clamp(1 - (measures.sections[4].top - scrollY) / h);
+    end = clamp(1 - (measures.sections.at(-1).top - scrollY) / h);
   $('.horizon').style.transform =
     'translate(-50%,' + ((landing - end) * 67 - end * 3.5) + '%)';
   $('.sunrise').style.opacity = 0.24 + 0.76 * (1 - landing + end);
@@ -482,7 +719,6 @@ let beam = null,
   launch = null;
 const mixPose = (from, to, p) => from.map((v, i) => lerp(v, to[i], smooth(p)));
 function flightPath(w, h, t) {
-  const [home, works, services, steps, contact] = sections;
   const narrow = w <= 680,
     edge = Math.min(w, h);
   const atWork = works.progress,
@@ -535,8 +771,18 @@ function flightPath(w, h, t) {
   ];
   const finish = [w * 0.5, h * 0.512, contactSize, 0, 0, 0];
   let pose = homePose;
-  const path = [homePose, galleryPose, buildPose, dock, finish];
-  for (let j = 1; j <= 4; j++) {
+  const path = [
+    homePose,
+    galleryPose,
+    buildPose,
+    guide(research, w, h),
+    guide(competitors, w, h),
+    guide(semantics, w, h),
+    dock,
+    guide(metrics, w, h),
+    finish,
+  ];
+  for (let j = 1; j < path.length; j++) {
     const p = 1 - sections[j].entry;
     if (p <= 0) break;
     if (p >= 1) {
@@ -555,6 +801,10 @@ function flightPath(w, h, t) {
       pose[1] += bend * h * 0.072;
       pose[2] += bend * small * 0.43;
       pose[3] += bend * (j === 2 ? -0.95 : 0.88);
+    } else if (j < path.length - 1) {
+      pose[1] -= bend * h * (narrow ? 0.045 : 0.125);
+      pose[2] *= 1 - 0.29 * bend;
+      pose[3] += (j % 2 ? 1 : -1) * bend * 0.8;
     } else {
       pose[0] += bend * w * 0.16;
       pose[1] -= bend * h * 0.14;
@@ -620,7 +870,7 @@ function advance(t) {
   const w = innerWidth,
     h = measures.height,
     small = w <= 680;
-  const [home, works, services, steps, contact] = sections;
+
   beam = launch = null;
   shards.length = 0;
   flightPath(w, h, t);
@@ -694,6 +944,10 @@ function advance(t) {
     m.visible = false;
     if (s.top > innerHeight || s.top + s.fullHeight < 0) continue;
     const drift = reduced ? 0 : Math.sin(t * 1.15 + j * 2);
+    if (s.classList.contains('feature')) {
+      researchMotion(m, s, t, w, h, drift);
+      continue;
+    }
     let x = w * 0.5,
       y,
       side,
@@ -972,8 +1226,8 @@ function tick(now) {
   glide?.raf(now);
   const delta = scrollY - lastY;
   if (delta) {
-    hideLens();
     layout();
+    scheduleLens();
   }
   const speedPerFrame = delta / (frameSeconds * 60);
   lastY = scrollY;
@@ -1149,7 +1403,7 @@ function orbit(t, w, h, opening, energy) {
   ctx.restore();
 }
 function tunnel(t, w, h, energy) {
-  const g = sections[3],
+  const g = steps,
     stage = clamp(1 - 2.2 * (g.entry + g.exit));
   const boost = Math.max(0, 1 - (t * 1000 - spin) / 1050);
   const power = clamp(energy * 0.86 + stage * 0.34 + boost);
@@ -1284,6 +1538,82 @@ function supernova(t) {
   ctx.restore();
 }
 
+// The measuring grid, scan rings and query paths stay behind the meshes.
+function instruments(t) {
+  for (const m of models) {
+    if (!m.visible || !m.section.classList.contains('feature')) continue;
+    const { x, y, side, type, section } = m;
+    const choice = section.choice || 0;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(side, side);
+    ctx.lineWidth = 1 / side;
+    ctx.globalAlpha = 0.6;
+    if (type === 'radar') {
+      for (let j = 0; j < 3; j++) {
+        const phase = (j / 3 + t * 0.29) % 1;
+        ctx.strokeStyle = 'rgba(194,255,109,' + 0.58 * (1 - phase) + ')';
+        ctx.beginPath();
+        ctx.arc(0, 0, 0.32 + phase * 0.28, 0, TAU);
+        ctx.stroke();
+      }
+      for (let j = 0; j < 48; j++) {
+        const a = (TAU * j) / 48;
+        ctx.rotate(TAU / 48);
+        ctx.fillStyle = j % 4 ? '#b8d48777' : '#dfff9c';
+        ctx.fillRect(0.445, 0, j % 4 ? 0.012 : 0.028, 1.3 / side);
+      }
+    } else if (type === 'semantic') {
+      for (let j = 0; j < 3; j++) {
+        ctx.save();
+        ctx.rotate((j * Math.PI) / 3 + t * 0.11);
+        ctx.strokeStyle = choice === j ? '#cbff799c' : '#d6fbb14d';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 0.52, 0.24, 0, 0, TAU);
+        ctx.stroke();
+        const phase = t * (choice === j ? 1.4 : 0.6) + j;
+        ctx.fillStyle = j === choice ? '#b9ff43' : '#fff';
+        ctx.beginPath();
+        ctx.arc(0.52 * Math.cos(phase), 0.24 * Math.sin(phase), 0.009, 0, TAU);
+        ctx.fill();
+        ctx.restore();
+      }
+    } else if (type === 'chart') {
+      for (let j = -4; j <= 4; j++) {
+        ctx.fillStyle = j === 2 - choice * 2 ? '#baff6b88' : '#d7fada38';
+        ctx.fillRect(-0.46, j * 0.093, 0.92, 1 / side);
+        ctx.fillStyle = '#cee7d323';
+        ctx.fillRect(j * 0.102, -0.37, 1 / side, 0.74);
+      }
+      const a = ((t * 0.17) % 1) * 0.86 - 0.43;
+      ctx.fillStyle = '#ceff77';
+      ctx.fillRect(a, -0.37, 0.002, 0.74);
+    } else {
+      ctx.strokeStyle = '#c9fd794d';
+      ctx.setLineDash([0.009, 0.013]);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 0.51, 0.288, -0.46, 0, TAU);
+      ctx.stroke();
+      const phase = t * 0.65;
+      for (let j = 0; j < 3; j++) {
+        ctx.rotate(-0.46);
+        ctx.beginPath();
+        ctx.arc(
+          0.51 * Math.cos(phase - j * 0.13),
+          0.288 * Math.sin(phase - j * 0.13),
+          0.014 - 0.002 * j,
+          0,
+          TAU,
+        );
+        ctx.fillStyle = '#e7ffab';
+        ctx.fill();
+        ctx.rotate(0.46);
+      }
+    }
+    ctx.restore();
+  }
+}
+
 function spectacle(t) {
   if (reduced) return;
   const w = innerWidth,
@@ -1291,8 +1621,9 @@ function spectacle(t) {
   const opening = smooth(sections[0].progress / 0.74);
   const energy = clamp(velocity / 30);
   if (opening < 1) orbit(t, w, h, opening, energy);
+  instruments(t);
   supernova(t);
   tunnel(t, w, h, energy);
-  const open = smooth(1 - sections[4].entry * 1.86);
+  const open = smooth(1 - contact.entry * 1.86);
   if (open > 0.01) wings(t, w, h, open);
 }
