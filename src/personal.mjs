@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
 const env = new T.PMREMGenerator(renderer).fromScene(
   new RoomEnvironment(),
@@ -323,7 +323,8 @@ function astronaut(p) {
     c.fillRect(0, 0, 128, 128);
   });
   glow.blending = T.AdditiveBlending;
-  const arms = [];
+  const arms = [],
+    gloves = [];
   for (const k of [-1, 1]) {
     const eye = group(head, k * 0.45, 0.0, 1.624);
     eye.rotation.y = k * 0.29;
@@ -353,7 +354,7 @@ function astronaut(p) {
       band(elbow, rubber, 0.262 - j * 0.009, 0.091, -j * 0.11);
     band(elbow, cobalt, 0.297, 0.21, -0.37);
     band(elbow, alloy, 0.302, 0.056, -0.49);
-    ball(elbow, shell, 0, -0.684, 0, 0.277, 0.315, 0.25);
+    gloves.push(ball(elbow, shell, 0, -0.684, 0, 0.277, 0.315, 0.25));
     for (let j = 0; j < 3; j++)
       ball(elbow, shell, 0, -0.89, (j - 1) * 0.146, 0.19, 0.175, 0.1);
     ball(
@@ -384,17 +385,19 @@ function astronaut(p) {
   ball(antenna, cobalt, 0, 0.9, 0, 0.135);
   ball(antenna, led, 0, 0.98, 0.04, 0.067);
   panel(antenna, glow, 0.74, 0.74, 0, 0.98, 0.14);
-  return (t, s, x, y) => {
+  p.userData.gloves = gloves;
+  return (t, s, x, y, reach = 0) => {
     p.rotation.set(
       -0.065 + s * 0.22,
-      -0.32 + Math.sin(t * 0.7) * 0.09 + s * 4.8,
-      -0.25 + Math.sin(t * 0.8) * 0.055 + s * 0.5,
+      -0.32 + Math.sin(t * 0.7) * 0.09 + s * 1.06,
+      -0.25 + Math.sin(t * 0.8) * 0.055 + s * 0.18,
     );
     head.rotation.y = 0.07 + x * 0.56;
     head.rotation.x = 0.04 + y * 0.36;
     eyes.forEach((e) => (e.scale.y = t % 4.8 > 4.65 ? 0.085 : 1));
-    arms[0].rotation.z = -1.38 + Math.sin(t * 2) * 0.17;
-    arms[1].rotation.z = 0.82 + Math.sin(t) * 0.12;
+    arms[0].rotation.z =
+      -1.38 + Math.sin(t * 2) * 0.17 + Math.min(0, reach) * 0.28;
+    arms[1].rotation.z = 0.82 + Math.sin(t) * 0.12 + Math.max(0, reach) * 0.88;
   };
 }
 function rocket(root) {
@@ -452,17 +455,9 @@ function rocket(root) {
   };
 }
 
-function create(type) {
-  const scene = new T.Scene(),
-    camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 80);
-  camera.position.z = 20;
-  scene.environment = env;
-  scene.environmentIntensity = 0.51;
-  put(scene, new T.HemisphereLight(0xbcdcff, 0x505664, 0.87));
-  put(scene, new T.DirectionalLight(0xfffaff, 1.6), -4, 7, 5);
-  put(scene, new T.DirectionalLight(0xb4ed65, 4.7), 4, -2, -2);
-  put(scene, new T.DirectionalLight(0x747b98, 3.15), -2, -4, -1);
-  const root = group(scene);
+function makeModel(scene, type) {
+  const carrier = group(scene),
+    root = group(carrier);
   let size = 5.8,
     update;
   if (type === 'rocket') {
@@ -491,39 +486,110 @@ function create(type) {
     update = (t, s) =>
       root.rotation.set(0.04, 0.12, -0.45 + 0.13 * Math.cos(t) + s * 2);
   } else update = object(root, type);
-  camera.right = camera.top = size / 2;
-  camera.left = camera.bottom = -size / 2;
-  camera.updateProjectionMatrix();
-  return (el, t, s, x, y, res) => {
-    const n =
-      res ||
-      Math.min(
-        1100,
-        Math.ceil(el.clientWidth * Math.min(devicePixelRatio * 1.35, 2)),
-      );
-    if (n !== el.width || n !== el.height) {
-      el.width = el.height = n;
-    }
-    if (renderer.domElement.width < 1024 || renderer.domElement.width < n)
-      renderer.setSize(Math.max(1024, n), Math.max(1024, n), false);
-    renderer.setScissorTest(true);
-    renderer.setScissor(0, 0, n, n);
-    renderer.setViewport(0, 0, n, n);
-    update(t, s, x, y);
-    renderer.render(scene, camera);
-    const c = el.getContext('2d');
-    c.clearRect(0, 0, n, n);
-    c.drawImage(
-      renderer.domElement,
-      0,
-      renderer.domElement.height - n,
-      n,
-      n,
-      0,
-      0,
-      n,
-      n,
-    );
+  // Move each component away from the assembly centre. Keep its original
+  // transform so the same motion can be scrubbed in either direction.
+  const pieces = root.children.map((o, i) => {
+    const direction = o.position.clone();
+    direction.z += Math.cos(i * 4.4) * 0.85;
+    direction.x += Math.cos(i * 2.4) * 0.82;
+    direction.y += Math.sin(i * 2.4) * 0.82;
+    return {
+      o,
+      position: o.position.clone(),
+      angles: o.rotation.clone(),
+      direction: direction.normalize().multiplyScalar(2.4 + (i % 4)),
+    };
+  });
+  return {
+    carrier,
+    root,
+    pose(m, t, px, py) {
+      const { x, y, z, side, roll, turn, burst, reach } = m;
+      carrier.position.set(x, -y, z);
+      carrier.rotation.z = -roll;
+      carrier.scale.setScalar(side / size);
+      if (m.assembly)
+        for (const part of pieces) {
+          part.o.position.copy(part.position);
+          part.o.rotation.copy(part.angles);
+        }
+      update(t, turn, px, py, reach);
+      if (m.assembly && burst)
+        for (const [i, part] of pieces.entries()) {
+          part.o.position.addScaledVector(part.direction, burst);
+          part.o.rotation.x += burst * ((i % 3) + 1) * 1.3;
+          part.o.rotation.y += burst * (i % 2 ? 3 : -3);
+        }
+    },
   };
 }
-export { create };
+
+// All mesh coordinates are in CSS pixels. One camera, one depth buffer,
+// one astronaut throughout the flight.
+export function flight(host) {
+  const scene = new T.Scene(),
+    camera = new T.OrthographicCamera(0, 1, 0, -1, 0.1, 12000);
+  camera.position.z = 6000;
+  scene.environment = env;
+  scene.environmentIntensity = 0.51;
+  put(scene, new T.HemisphereLight(0xbcdcff, 0x505664, 0.87));
+  put(scene, new T.DirectionalLight(0xfffaff, 1.6), -4, 7, 5);
+  put(scene, new T.DirectionalLight(0xb4ed65, 4.7), 4, -2, -2);
+  put(scene, new T.DirectionalLight(0x747b98, 3.15), -2, -4, -1);
+  const registry = new Map(),
+    hand = new T.Vector3();
+  const fragments = new T.InstancedMesh(
+    new T.BoxGeometry(1, 1, 1),
+    new T.MeshStandardMaterial({ roughness: 0.27, metalness: 0.48 }),
+    180,
+  );
+  fragments.frustumCulled = false;
+  scene.add(fragments);
+  const temp = new T.Object3D();
+  for (let i = 0; i < 180; i++)
+    fragments.setColorAt(
+      i,
+      new T.Color([0xc3ff56, 0xffffff, 0x85909b, 0x99d633][i % 4]),
+    );
+  host.append(renderer.domElement);
+  let width, height;
+  return (models, shards, t, px, py) => {
+    if (width !== innerWidth || height !== innerHeight) {
+      width = innerWidth;
+      height = innerHeight;
+      camera.right = width;
+      camera.bottom = -height;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(2, devicePixelRatio, 1900 / width));
+      renderer.setSize(width, height, false);
+    }
+    for (const m of models) {
+      let node = registry.get(m);
+      if (!m.visible) {
+        if (node) node.carrier.visible = false;
+        continue;
+      }
+      if (!node) {
+        node = makeModel(scene, m.type);
+        registry.set(m, node);
+      }
+      node.carrier.visible = true;
+      node.pose(m, t, px, py);
+      if (m.type === 'astro') {
+        node.root.userData.gloves[m.reach > 0 ? 1 : 0].getWorldPosition(hand);
+        m.hand = [hand.x, -hand.y];
+      }
+    }
+    fragments.count = Math.min(shards.length, 180);
+    for (let i = 0; i < fragments.count; i++) {
+      const a = shards[i];
+      temp.position.set(a.x, -a.y, a.z);
+      temp.rotation.set(a.theta, a.theta * 1.35, a.theta * 0.7);
+      temp.scale.set(a.size, a.size * 0.72, a.size * 0.86);
+      temp.updateMatrix();
+      fragments.setMatrixAt(i, temp.matrix);
+    }
+    fragments.instanceMatrix.needsUpdate = true;
+    renderer.render(scene, camera);
+  };
+}

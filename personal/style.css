@@ -1188,7 +1188,174 @@ article p,
     display: none;
   }
 }
-.shot{width:min(54vw,73svh)}
-@media(max-width:940px){.shot{width:min(73vw,72svh)}}
-@media(max-width:680px){.shot{width:min(82vw,48svh)}}
-@media(max-height:560px){.shot{width:min(72vw,68svh)}}
+.shot {
+  width: min(54vw, 73svh);
+}
+@media (max-width: 940px) {
+  .shot {
+    width: min(73vw, 72svh);
+  }
+}
+@media (max-width: 680px) {
+  .shot {
+    width: min(82vw, 48svh);
+  }
+}
+@media (max-height: 560px) {
+  .shot {
+    width: min(72vw, 68svh);
+  }
+}
+/* Shared flight deck */
+#flight,
+#effects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 11;
+  overflow: hidden;
+}
+#effects {
+  z-index: 12;
+  width: 100%;
+  height: 100%;
+}
+#flight canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#flight.live .sprite {
+  display: none;
+}
+#flight .sprite {
+  left: 0;
+  top: 0;
+  width: 256px;
+  height: 256px;
+  visibility: hidden;
+  transform-origin: 50% 50%;
+}
+#flight .pilot {
+  z-index: 3;
+}
+#wave {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 13;
+  width: 120px;
+  height: 120px;
+  transform-origin: center;
+}
+h1 path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.shelf button {
+  transform: translate(-50%, -50%);
+  border-radius: 25%;
+}
+.blueprint,
+.portal {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.blueprint {
+  background-image:
+    linear-gradient(#c4f99417 1px, transparent 1px),
+    linear-gradient(90deg, #c4f99417 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: 50% 44%;
+  mask-image: radial-gradient(
+    ellipse 66% 38% at 50% 44%,
+    black 33%,
+    transparent
+  );
+}
+.scope,
+.portal i {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: min(52vw, 53svh);
+  height: 34svh;
+  transform: translate(-50%, -50%);
+  border: 1px dashed #ddff9b55;
+}
+.scope i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: solid var(--lime);
+  border-width: 2px 0 0 2px;
+}
+.scope i:nth-child(1) {
+  top: -1px;
+  left: -1px;
+}
+.scope i:nth-child(2) {
+  top: -1px;
+  right: -1px;
+  transform: rotate(90deg);
+}
+.scope i:nth-child(3) {
+  bottom: -1px;
+  right: -1px;
+  transform: rotate(180deg);
+}
+.scope i:nth-child(4) {
+  bottom: -1px;
+  left: -1px;
+  transform: rotate(270deg);
+}
+.portal {
+  mask-image: linear-gradient(transparent 16%, black 30% 52%, transparent 68%);
+}
+.portal i {
+  top: 41%;
+  width: min(38vh, 63vw);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #d6ff9e80;
+  border-left-color: #e4ffb4;
+  border-right-color: transparent;
+}
+.dial {
+  box-shadow:
+    0 0 40px #bbff3b18,
+    inset 0 0 45px #bbff3b12;
+}
+@media (max-width: 680px) {
+  .scope {
+    width: 63vw;
+    height: min(31svh, 64vw);
+    top: 43%;
+  }
+  .portal i {
+    top: 39%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal {
+    display: none;
+  }
+}
+#contact h2 {
+  top: 15%;
+  font-size: min(15vw, 17svh);
+}
+@media (max-width: 680px) {
+  #contact h2 {
+    top: 18%;
+    font-size: min(20vw, 12svh);
+  }
+}
+@media (min-width: 681px) and (max-height: 560px) {
+  #contact h2 {
+    top: 18%;
+    font-size: 14svh;
+  }
+}
