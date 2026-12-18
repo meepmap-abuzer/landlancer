@@ -1359,3 +1359,38 @@ h1 path {
     font-size: 14svh;
   }
 }
+html.lenis {
+  scroll-behavior: auto !important;
+}
+.shot img {
+  pointer-events: none;
+}
+.shot.inspecting {
+  cursor: crosshair;
+}
+.lens {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  border: 2px solid #d5ff78;
+  box-shadow:
+    0 0 0 5px #090b09a6,
+    0 6px 32px #000b,
+    0 0 24px #a4ff4433;
+}
+#planet-action {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 13;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: reduce) {
+  #planet-action {
+    display: none;
+  }
+}

@@ -26,6 +26,79 @@ const $ = (q) => document.querySelector(q),
   all = (q) => [...document.querySelectorAll(q)];
 const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+// Feed the wheel, project controls and the camera from the same clock.
+// Touch scrolling retains the browser's own momentum.
+let glide,
+  frameSeconds = 1 / 60,
+  signedSpeed = 0;
+function navigate(top) {
+  if (!glide)
+    return scrollTo({ top, behavior: reduced ? 'instant' : 'smooth' });
+  const distance = Math.abs(scrollY - top) / Math.max(1, innerHeight);
+  glide.scrollTo(top, {
+    duration: clamp(0.38 + 0.25 * Math.sqrt(distance), 0.44, 1.35),
+    easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - 4 * (1 - t) ** 3),
+  });
+}
+if (!reduced)
+  import('/vendor/lenis.mjs')
+    .then(({ default: Lenis }) => {
+      glide = new Lenis({
+        autoRaf: false,
+        smoothWheel: true,
+        syncTouch: false,
+        lerp: 0.122,
+        virtualScroll({ event, deltaY }) {
+          if (event.type !== 'wheel' || event.ctrlKey || !deltaY) return;
+          // Cancel the previous coast immediately on a reversal.
+          if ((glide.targetScroll - glide.animatedScroll) * deltaY < 0)
+            glide.reset();
+        },
+      });
+      document.addEventListener('click', (e) => {
+        if (
+          e.defaultPrevented ||
+          e.button ||
+          e.ctrlKey ||
+          e.shiftKey ||
+          e.metaKey ||
+          e.altKey
+        )
+          return;
+        const a = e.target.closest('a[href^="#"]');
+        if (!a || !a.hash) return;
+        const dest = document.getElementById(a.hash.slice(1));
+        if (!dest) return;
+        e.preventDefault();
+        if (location.hash !== a.hash) {
+          try {
+            history.pushState(null, '', a.hash);
+          } catch {
+            /* Local file previews can restrict history updates. */
+          }
+        }
+        navigate(dest.offsetTop);
+      });
+      addEventListener('keydown', (e) => {
+        if (
+          [
+            'PageUp',
+            'PageDown',
+            'ArrowUp',
+            'ArrowDown',
+            'Home',
+            'End',
+            ' ',
+          ].includes(e.key)
+        )
+          glide.reset();
+      });
+      addEventListener('popstate', () => glide.reset());
+    })
+    .catch(() => {
+      /* Native scrolling remains available. */
+    });
+
 const sections = all('section'),
   links = all('nav a'),
   scenes = all('.scene');
@@ -81,19 +154,67 @@ const letters = title
     return part;
   });
 title.remove();
+// Draw the original resolution image through the scanner. Its centre
+// stays aligned with the pointer as the image tilts in perspective.
+const shots = all('.shot');
+const lens = document.createElement('canvas');
+lens.className = 'lens';
+lens.setAttribute('aria-hidden', 'true');
+const lensContext = lens.getContext('2d');
+function hideLens() {
+  lens.parentElement?.classList.remove('inspecting');
+  lens.remove();
+}
+for (const [i, shot] of shots.entries()) {
+  shot.addEventListener('pointermove', (e) => {
+    if (
+      e.pointerType === 'touch' ||
+      i !== sections[1].index ||
+      Math.abs(signedSpeed) > 2
+    )
+      return;
+    const img = shot.querySelector('img');
+    if (!img.naturalWidth) return;
+    const width = img.clientWidth,
+      height = img.clientHeight;
+    const size = Math.round(Math.min(width * 0.39, 205));
+    const x = e.offsetX,
+      y = e.offsetY;
+    if (lens.parentNode !== shot) {
+      hideLens();
+      shot.append(lens);
+      shot.classList.add('inspecting');
+    }
+    if (lens.width !== size * 2) {
+      lens.width = lens.height = size * 2;
+      lens.style.width = lens.style.height = size + 'px';
+    }
+    const left = clamp(x - size / 2, 0, width - size);
+    const top = clamp(y - size / 2, 0, height - size);
+    lens.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0)';
+    lensContext.drawImage(
+      img,
+      -2 * (left + x),
+      -2 * (top + y),
+      width * 4,
+      height * 4,
+    );
+  });
+  shot.addEventListener('pointerleave', hideLens);
+}
+
 const runs = [...all('#works,#services,#approach')].map((node, k) => {
   const items = [...node.querySelectorAll('article')],
     n = items.length;
   let position = 0;
   function go(i) {
     const p = clamp(i, 0, n - 1) / (n - 1);
-    scrollTo({
-      top: Math.round(
+    navigate(
+      Math.round(
         node.offsetTop +
           p * (node.offsetHeight - node.firstElementChild.offsetHeight),
       ),
-      behavior: reduced ? 'instant' : 'smooth',
-    });
+    );
   }
   node
     .querySelectorAll('.controls button')
@@ -116,11 +237,12 @@ const runs = [...all('#works,#services,#approach')].map((node, k) => {
   return (p, entry) => {
     const raw = p * (n - 1),
       index = Math.round(raw);
+    const changed = node.index !== index;
     position = index;
     node.value = reduced ? index : raw;
     node.index = index;
     if (k === 2) {
-      $('.digits span:last-child').textContent = 5 - index;
+      if (changed) $('.digits span:last-child').textContent = 5 - index;
       $('.dial').style.transform =
         'translate(-50%,-50%) rotate(' + node.value * 144 + 'deg)';
       all('.portal i').forEach((el, j) => {
@@ -134,12 +256,10 @@ const runs = [...all('#works,#services,#approach')].map((node, k) => {
         el.style.opacity = 0.42 * Math.sin(Math.PI * travel);
       });
     }
-    const value = reduced
-      ? index
-      : index +
-        Math.sign(raw - index) * Math.pow(Math.abs(raw - index) * 2, 2) * 0.5;
+    const value = reduced ? index : raw - Math.sin(TAU * raw) * 0.087;
     const counter = node.querySelector('.controls span');
-    if (counter) counter.textContent = '0' + (index + 1) + ' / 0' + n;
+    if (changed && counter)
+      counter.textContent = '0' + (index + 1) + ' / 0' + n;
     const small = innerWidth < 681;
     items.forEach((item, i) => {
       let d = i - value;
@@ -258,12 +378,24 @@ const models = all('.model').map((el) => {
 const pilot = models.find((m) => m.type === 'astro');
 const shards = [];
 let render3D;
+let measures;
+function measure() {
+  const height = scenes[0].offsetHeight;
+  measures = {
+    height,
+    card: shots[0].offsetWidth,
+    sections: sections.map((s) => {
+      s.fullHeight = s.offsetHeight;
+      return { top: s.offsetTop, run: s.fullHeight - height };
+    }),
+  };
+}
 function layout() {
   let tab = 0;
-  const h = scenes[0].offsetHeight;
+  const h = measures.height;
   sections.forEach((s, i) => {
-    const top = s.offsetTop - scrollY,
-      run = s.offsetHeight - h;
+    const top = measures.sections[i].top - scrollY,
+      run = measures.sections[i].run;
     if (top < h * 0.47) tab = i;
     const p = clamp(-top / (run || h)),
       entry = clamp(top / h);
@@ -292,14 +424,17 @@ function layout() {
         1 - smooth(t * 3.3);
     } else if (i !== 4) runs[i - 1](p, reduced ? 0 : entry);
   });
-  active = tab;
-  highlight();
-  $('#counter strong').textContent = '0' + (active + 1);
-  $('#counter i').style.setProperty('--progress', 20 * (active + 1) + '%');
+  if (active !== tab || !measures.ready) {
+    active = tab;
+    measures.ready = true;
+    highlight();
+    $('#counter strong').textContent = '0' + (active + 1);
+    $('#counter i').style.setProperty('--progress', 20 * (active + 1) + '%');
+  }
   const landing = clamp(scrollY / h),
-    end = clamp(1 - (sections[4].offsetTop - scrollY) / h);
+    end = clamp(1 - (measures.sections[4].top - scrollY) / h);
   $('.horizon').style.transform =
-    'translate(-50%,' + (landing - end) * 67 + '%)';
+    'translate(-50%,' + ((landing - end) * 67 - end * 3.5) + '%)';
   $('.sunrise').style.opacity = 0.24 + 0.76 * (1 - landing + end);
   $('#stars').style.transform =
     'scale(1.16) translateY(' + (-scrollY / h) * 0.48 + '%)';
@@ -321,10 +456,9 @@ function trails(t) {
     speed.width = w;
     speed.height = h;
   }
-  velocity = velocity * 0.87 + Math.abs(scrollY - lastY) * 0.13;
-  lastY = scrollY;
+
   const power =
-    clamp(velocity / 53) + Math.max(0, 1 - (performance.now() - spin) / 1000);
+    clamp(velocity / 31) + Math.max(0, 1 - (performance.now() - spin) / 1000);
   ctx.clearRect(0, 0, w, h);
   ctx.lineWidth = 1;
   for (const l of streaks) {
@@ -359,10 +493,10 @@ function flightPath(w, h, t) {
     ? Math.min(w * 0.88, h * 0.48)
     : Math.min(w * 0.48, h * 0.51);
   const contactSize = narrow
-    ? Math.min(w * 0.91, h * 0.438)
+    ? Math.min(w * 0.69, h * 0.412)
     : Math.min(w * 0.44, h * 0.4);
   const homePose = [w * 0.5, h * (narrow ? 0.5 : 0.51), big, 0, 0, 0];
-  const cardWidth = $('.shot').offsetWidth;
+  const cardWidth = measures.card;
   const sweep = Math.sin(atWork * 3 * Math.PI);
   const galleryPose = [
     Math.min(
@@ -442,7 +576,13 @@ function flightPath(w, h, t) {
     z: 1900,
     turn,
     reach,
-    roll: rot + (reduced ? 0 : Math.sin(t) * 0.05 + TAU * smooth(progress)),
+    roll:
+      rot +
+      (reduced
+        ? 0
+        : Math.sin(t) * 0.05 +
+          TAU * smooth(progress) -
+          0.16 * Math.tanh(signedSpeed / 28)),
   });
   const hit = pilot.side * 0.56;
   waveButton.style.transform =
@@ -478,7 +618,7 @@ function connect(x, y, strength) {
 }
 function advance(t) {
   const w = innerWidth,
-    h = scenes[0].offsetHeight,
+    h = measures.height,
     small = w <= 680;
   const [home, works, services, steps, contact] = sections;
   beam = launch = null;
@@ -487,7 +627,7 @@ function advance(t) {
   const v = works.progress * 3,
     tug = Math.sin(Math.PI * v) ** 2;
   if (works.entry < 0.45 && works.exit < 0.45) {
-    const shot = all('.shot')[works.index || 0].getBoundingClientRect();
+    const shot = shots[works.index || 0].getBoundingClientRect();
     connect(
       shot.right - 20,
       clamp(
@@ -552,7 +692,7 @@ function advance(t) {
     if (m === pilot) continue;
     const s = m.section;
     m.visible = false;
-    if (s.top > innerHeight || s.top + s.offsetHeight < 0) continue;
+    if (s.top > innerHeight || s.top + s.fullHeight < 0) continue;
     const drift = reduced ? 0 : Math.sin(t * 1.15 + j * 2);
     let x = w * 0.5,
       y,
@@ -784,7 +924,7 @@ function overlay(t) {
       );
     }
   }
-  const energy = clamp(velocity / 35);
+  const energy = clamp(velocity / 23);
   if (energy > 0.01) {
     fx.save();
     fx.translate(x, y);
@@ -828,13 +968,25 @@ function overlay(t) {
 }
 function tick(now) {
   if (!reduced) requestAnimationFrame(tick);
-  if (!reduced && now - last < 15) return;
+  frameSeconds = clamp((now - last) / 1000, 0.001, 0.064);
+  glide?.raf(now);
+  const delta = scrollY - lastY;
+  if (delta) {
+    hideLens();
+    layout();
+  }
+  const speedPerFrame = delta / (frameSeconds * 60);
+  lastY = scrollY;
+  const response = 1 - Math.exp(-frameSeconds * 10);
+  velocity = lerp(velocity, Math.abs(speedPerFrame), response);
+  signedSpeed = lerp(signedSpeed, speedPerFrame, response);
   last = now;
   const t = reduced ? 0 : now / 1000;
-  px += (mx - px) * 0.095;
-  py += (my - py) * 0.095;
+  px = lerp(px, mx, 1 - Math.exp(-6 * frameSeconds));
+  py = lerp(py, my, 1 - Math.exp(-6 * frameSeconds));
   advance(t);
   trails(t);
+  spectacle(t);
   if (render3D) {
     try {
       render3D(models, shards, t, px, py);
@@ -854,10 +1006,14 @@ function restore() {
   pilot.hand = null;
 }
 function refresh() {
+  measure();
   layout();
-  if (reduced) tick(0);
+  if (reduced) {
+    lastY = scrollY;
+    tick(0);
+  }
 }
-addEventListener('scroll', refresh, { passive: true });
+if (reduced) addEventListener('scroll', refresh, { passive: true });
 addEventListener('resize', () => {
   stars();
   refresh();
@@ -880,4 +1036,263 @@ if (!reduced) {
       })
       .catch(restore);
   requestAnimationFrame(tick);
+}
+
+// A projected belt of particles, a velocity-driven tunnel and the final
+// unfolding wings share the same coordinates as the pilot, even without GL.
+const dust = Array.from({ length: 1050 }, (_, i) => ({
+  a: i * 2.39996323,
+  n: Math.sin(i * 53.14) * Math.cos(i * 25.55),
+  dz: Math.sin(i * 7.31),
+  size: 0.5 + (1.6 * ((i * 47) % 113)) / 113,
+  dx: 0,
+  dy: 0,
+}));
+const pointer = { x: -999, y: -999 };
+addEventListener(
+  'pointermove',
+  (e) => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+  },
+  { passive: true },
+);
+document.addEventListener('pointerleave', () => (pointer.x = -999));
+const comet = document.createElement('canvas');
+comet.width = comet.height = 64;
+const paint = comet.getContext('2d');
+const halo = paint.createRadialGradient(32, 32, 1, 32, 32, 32);
+for (const [k, c] of [
+  [0, '#fff'],
+  [0.11, '#ebffbd'],
+  [0.24, '#c6ff6c99'],
+  [0.52, '#b8ff4428'],
+  [1, '#caff5a00'],
+])
+  halo.addColorStop(k, c);
+paint.fillStyle = halo;
+paint.fillRect(0, 0, 64, 64);
+function sparkle(x, y, d) {
+  ctx.drawImage(comet, x - d / 2, y - d / 2, d, d);
+}
+function orbit(t, w, h, opening, energy) {
+  const radius = Math.min(w * 0.42, h * 0.79);
+  const zoom = 1 + opening * 1.72;
+  const tilt = -0.21 + 0.045 * Math.sin(t * 0.51) + py * 0.09 + opening * 1.28;
+  const c = Math.cos(tilt),
+    s = Math.sin(tilt);
+  const cx = w * 0.5,
+    cy = h * (0.51 - opening * 0.27);
+  const response = 1 - Math.exp(-frameSeconds * 7);
+  const reach = Math.min(w * 0.26, 148);
+  const count = w < 680 ? 530 : dust.length;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < count; i++) {
+    const p = dust[i];
+    const angle = p.a + t * (0.16 + p.n * 0.016) + opening * 2.7;
+    const depth = Math.sin(angle);
+    const r =
+      radius *
+      (0.87 + p.n * 0.16 + Math.sin(angle * 3 + t * 0.71) * 0.031) *
+      zoom;
+    const x0 = Math.cos(angle) * r;
+    const y0 = depth * r * (0.195 + 0.07 * p.n) + p.dz * p.n * radius * 0.029;
+    let x = cx + x0 * c - y0 * s,
+      y = cy + x0 * s + y0 * c;
+    const dx = x - pointer.x,
+      dy = y - pointer.y;
+    const distance = Math.hypot(dx, dy);
+    const force = distance < reach ? (1 - distance / reach) ** 2 : 0;
+    p.dx = lerp(p.dx, (dx + dy * 0.82) * force * 3.1, response);
+    p.dy = lerp(p.dy, (dy - dx * 0.82) * force * 3.1, response);
+    x += p.dx;
+    y += p.dy;
+    const a =
+      (1 - opening) *
+      clamp((h * 0.738 - y) / (h * 0.07)) *
+      (0.55 + depth * 0.24);
+    if (a < 0.018 || x < 0 || x > w || y < 0) continue;
+    const size = p.size * (0.77 + 0.28 * depth + force * 1.5);
+    ctx.globalAlpha = clamp(
+      a * (0.45 + 0.53 * Math.cos(i + t * 2) ** 2 + force),
+    );
+    ctx.fillStyle = i % 4 ? '#b9f763' : '#f1ffdb';
+    ctx.fillRect(x, y, size, size);
+    if (i % 27 === 0 || force > 0.36)
+      sparkle(x, y, (7 + size * 5) * (1 + energy));
+  }
+  for (let i = 0; i < 3; i++) {
+    const angle = t * 0.42 + (TAU * i) / 3 + opening * 2.7;
+    const r = radius * (0.87 + Math.sin(angle * 3 + t * 0.71) * 0.031) * zoom;
+    ctx.lineWidth = 0.85;
+    for (let j = 0; j < 35; j++) {
+      const a = angle - j * 0.013;
+      const x0 = Math.cos(a) * r,
+        y0 = Math.sin(a) * r * 0.195;
+      const x = cx + x0 * c - y0 * s,
+        y = cy + x0 * s + y0 * c;
+      ctx.globalAlpha =
+        (1 - opening) * clamp((h * 0.735 - y) / (h * 0.05)) * (1 - j / 35) ** 2;
+      if (!j) sparkle(x, y, 28);
+      else {
+        ctx.strokeStyle = '#c6f979';
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      const xx = Math.cos(a - 0.013) * r,
+        yy = Math.sin(a - 0.013) * r * 0.195;
+      ctx.lineTo(cx + xx * c - yy * s, cy + xx * s + yy * c);
+    }
+  }
+  ctx.restore();
+}
+function tunnel(t, w, h, energy) {
+  const g = sections[3],
+    stage = clamp(1 - 2.2 * (g.entry + g.exit));
+  const boost = Math.max(0, 1 - (t * 1000 - spin) / 1050);
+  const power = clamp(energy * 0.86 + stage * 0.34 + boost);
+  if (power < 0.02) return;
+  const x = w * 0.5 + px * w * 0.09,
+    y = h * (0.48 - 0.075 * stage) + py * h * 0.07;
+  const r = Math.hypot(w, h) * 0.61;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(Math.sin(t * 0.4) * 0.06 + (scrollY / h) * 0.32);
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 13; i++) {
+    const f = (i / 13 + (scrollY / h) * 0.64 + t * 0.057) % 1;
+    const rad = r * (0.046 + f ** 2);
+    ctx.globalAlpha = power * Math.sin(Math.PI * f) ** 1.4;
+    ctx.rotate(0.39);
+    ctx.lineWidth = 0.6 + 1.45 * f;
+    ctx.strokeStyle = i % 3 ? '#98f6424a' : '#d7f8af88';
+    ctx.beginPath();
+    for (let k = 0; k < 6; k++) {
+      const start = (k * TAU) / 6 + 0.065;
+      ctx.moveTo(Math.cos(start) * rad, Math.sin(start) * rad);
+      ctx.arc(0, 0, rad, start, start + 0.35 + 0.48 * Math.sin(i + k) ** 2);
+    }
+    ctx.stroke();
+    if (i % 2 === 0) sparkle(rad, 0, 7 + f * 20);
+  }
+  ctx.restore();
+}
+let spread = 0;
+const contactLink = $('#contact .cta');
+function wings(t, w, h, open) {
+  const hot = contactLink.matches(':hover,:focus-visible');
+  spread = lerp(spread, hot ? 1 : 0, 1 - Math.exp(-frameSeconds * 5));
+  const wide = Math.min(w * 0.435, h * 0.71) * (1 + 0.1 * spread) * open;
+  const tall = Math.min(w * 0.29, h * 0.214) * open;
+  const pulse = 0.085 * Math.sin(t * 1.75) + spread * 0.19;
+  ctx.save();
+  ctx.translate(pilot.x, pilot.y);
+  ctx.globalCompositeOperation = 'lighter';
+  for (const k of [-1, 1]) {
+    ctx.save();
+    ctx.scale(k, 1);
+    for (let i = 0; i < 19; i++) {
+      const f = i / 18;
+      const x1 = Math.min(pilot.side * 0.086, wide * 0.2),
+        y1 = tall * (0.05 + f * 0.15);
+      const x2 = wide * (0.37 + f * 0.06),
+        y2 = tall * (-0.68 + 0.72 * f - pulse);
+      const x3 = wide * (0.73 - f * 0.38),
+        y3 = tall * (-0.12 + f * 0.85 - pulse);
+      const x4 = wide * (1 - f * 0.63),
+        y4 =
+          tall * (-0.93 + 1.72 * f - pulse + 0.044 * Math.sin(t * 2 + f * 7));
+      ctx.globalAlpha = open * (1 - 0.48 * f);
+      const g = ctx.createLinearGradient(x1, 0, x4, 0);
+      g.addColorStop(0, '#e1ffbfbd');
+      g.addColorStop(0.56, i % 4 ? '#a6fa4058' : '#e3ffba9a');
+      g.addColorStop(1, '#c2ff42cb');
+      ctx.strokeStyle = g;
+      ctx.lineWidth = i % 4 ? 1.05 : 2.05;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.bezierCurveTo(x2, y2, x3, y3, x4, y4);
+      ctx.stroke();
+      for (let j = 0; j < 10; j++) {
+        const u = (t * 0.36 + f * 0.34 + j * 0.1) % 1,
+          b = 1 - u;
+        const x =
+          x1 * b ** 3 + 3 * x2 * b * b * u + 3 * x3 * b * u * u + x4 * u ** 3;
+        const y =
+          y1 * b ** 3 + 3 * y2 * b * b * u + 3 * y3 * b * u * u + y4 * u ** 3;
+        sparkle(x, y, 3 + 6 * u + spread * 5);
+      }
+      sparkle(x4, y4, i % 4 ? 8 : 17);
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+const planetButton = document.createElement('button');
+planetButton.id = 'planet-action';
+planetButton.setAttribute('aria-label', 'Создать вспышку вокруг планеты');
+document.body.append(planetButton);
+let flash = -5000;
+planetButton.onclick = () => {
+  flash = performance.now();
+};
+function supernova(t) {
+  const planet = models[0];
+  if (!planet.visible || sections[0].progress > 0.5) {
+    planetButton.hidden = true;
+    return;
+  }
+  planetButton.hidden = false;
+  const { x, y, side } = planet;
+  planetButton.style.transform =
+    'translate3d(' +
+    (x - 50) +
+    'px,' +
+    (y - 50) +
+    'px,0) scale(' +
+    side / 119 +
+    ')';
+  const v = clamp((t * 1000 - flash) / 1540);
+  const pop = Math.sin(v * Math.PI);
+  planet.roll += TAU * smooth(v);
+  planet.turn += pop;
+  planet.side *= 1 + pop * 0.32;
+  if (v >= 1 || v <= 0) return;
+  const size = Math.hypot(innerWidth, innerHeight);
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.translate(x, y);
+  for (let i = 0; i < 5; i++) {
+    const age = clamp(v - i * 0.042);
+    if (!age) continue;
+    ctx.globalAlpha = (1 - age) ** 3;
+    ctx.lineWidth = i === 0 ? 2 : 1;
+    ctx.strokeStyle = i % 2 ? '#e4ffb4' : '#aeff32';
+    ctx.beginPath();
+    ctx.arc(0, 0, size * age ** 0.83, 0, TAU);
+    ctx.stroke();
+  }
+  for (let i = 0; i < 98; i++) {
+    const a = i * 2.39996,
+      r = (1 - (1 - v) ** 3) * (side * 0.57 + (i % 11) * size * 0.058);
+    ctx.globalAlpha = 1 - v;
+    sparkle(Math.cos(a) * r, Math.sin(a) * r, (11 + (i % 15)) * (1 - v));
+  }
+  sparkle(0, 0, side * (3.3 - v));
+  ctx.restore();
+}
+
+function spectacle(t) {
+  if (reduced) return;
+  const w = innerWidth,
+    h = measures.height;
+  const opening = smooth(sections[0].progress / 0.74);
+  const energy = clamp(velocity / 30);
+  if (opening < 1) orbit(t, w, h, opening, energy);
+  supernova(t);
+  tunnel(t, w, h, energy);
+  const open = smooth(1 - sections[4].entry * 1.86);
+  if (open > 0.01) wings(t, w, h, open);
 }
