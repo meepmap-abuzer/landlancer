@@ -163,7 +163,7 @@
       Один дом на берегу<a href="#house">Заглянуть внутрь ↓</a>Два гостя
     </footer>
   </header>
-  <main id="house">
+  <article id="house" style="padding: 10vh 6%">
     01 &nbsp; / &nbsp; О ДОМЕ
     <h2>Засыпать под шум сосен.<br /><i>Просыпаться у воды.</i></h2>
     <p>
@@ -171,14 +171,80 @@
       кофе из местной обжарочной. По деревянному настилу можно спуститься прямо
       к лодке.
     </p>
-  </main>
+  </article>
   <figure>
     <img src="room.webp" alt="Спальня с видом на озеро" />
     <figcaption>Утро в MOSS</figcaption>
   </figure>
+  <link rel="stylesheet" href="wild.css" />
+  <section class="embark">
+    <main id="river">
+      <div class="sky">
+        <span>02　/　НА ВОДЕ</span>
+        <h2>Озеро <i>без ветра</i></h2>
+        <p id="timecopy">
+          Вёсла лежат под навесом. В восемь утра с воды поднимается туман, и
+          сосны на дальнем берегу будто парят.
+        </p>
+      </div>
+      <div class="times">
+        <button>Утро</button><button>Закат</button><button>Ночь</button>
+      </div>
+    </main>
+  </section>
+  <section class="wood">
+    <div>
+      <span>03　/　ЛЕСНАЯ ТРОПА</span>
+      <h2>Идите <i>за светом</i></h2>
+      <p id="walk"></p>
+      <div id="route">
+        <button>0 м</button><button>650 м</button><button>1,8 км</button>
+      </div>
+    </div>
+  </section>
+  <section class="journal">
+    <span>04　/　ПОЛЕВОЙ ДНЕВНИК</span>
+    <h2>Кто живёт в траве?</h2>
+    <div id="bug"><i></i><i></i><i></i><i></i><b></b></div>
+    <p>
+      У самого мостка стрекозы ловят мошку на лету. Задержите ладонь над водой и
+      посмотрите, как они зависают на месте.
+    </p>
+  </section>
+  <section class="heat">
+    <span>05　/　ПОСЛЕ ЗАКАТА</span>
+    <h2>Пахнет <i>кедром</i></h2>
+    <p>
+      У бани свой выход к воде. К семи вечера прогреем камни, оставим полотенца
+      и заварим чай с брусникой. Два часа только для вас.
+    </p>
+    <button id="steam">Добавить баню · 3 500 ₽</button>
+  </section>
+  <details>
+    <summary>Как добраться до дома?</summary>
+    <p>
+      От Петрозаводска около часа на машине. Последние пять километров проходят
+      по лесной дороге. Оставьте автомобиль у указателя MOSS и пройдите 80
+      метров до крыльца.
+    </p>
+  </details>
+  <details>
+    <summary>Что взять с собой?</summary>
+    <p>
+      Продукты для ужина и удобную обувь для тропы. На кухне есть плита, посуда,
+      чайник и кофемолка. В прихожей лежат два дождевика и фонари.
+    </p>
+  </details>
+  <details>
+    <summary>Когда заезд и выезд?</summary>
+    <p>
+      Заезд с 15 часов, выезд до полудня. Утром можно оставить сумки в закрытой
+      кладовой у парковки и ещё раз пройтись вдоль озера.
+    </p>
+  </details>
   <form id="stay">
     <div>
-      02 &nbsp; / &nbsp; ПОЕЗДКА
+      06 &nbsp; / &nbsp; ПОЕЗДКА
       <h2>Когда приедете?</h2>
       Дом целиком до двух гостей · 12 000 ₽ за ночь
     </div>
@@ -240,4 +306,7 @@
           (1 + scrollY * 0.00012) +
           ")");
   </script>
+  <script src="../three.js"></script>
+  <script src="../world.js"></script>
+  <script src="water.js"></script>
 </html>

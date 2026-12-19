@@ -135,28 +135,78 @@
       }
     }
   </style>
-  <main>
-    <button>Маяк</button><button>Мельница</button><button>Обсерватория</button>
-  </main>
-  <header>
-    <h1>Aeria</h1>
-    <small>Атлас воздушных островов</small><button id="tour">В путь ↗</button>
-  </header>
-  <footer>
-    <span>Перетаскивайте карту · нажимайте на острова</span>
-    <nav>
-      <button aria-label="Отдалить" id="minus">−</button
-      ><button aria-label="Общий вид" id="reset">◎</button
-      ><button aria-label="Приблизить" id="plus">+</button>
-    </nav>
-  </footer>
-  <aside hidden>
-    <button aria-label="Закрыть" id="closeInfo">×</button><b></b>
-    <h2></h2>
-    <p></p>
-    <button id="next">Дальше →</button>
-  </aside>
+  <link rel="stylesheet" href="flight.css" />
+  <div id="view">
+    <main>
+      <button>Маяк</button><button>Мельница</button
+      ><button>Обсерватория</button>
+    </main>
+    <header>
+      <h1>Aeria</h1>
+      <small>Воздушная почта　·　Рейс 07</small
+      ><button id="tour">Карта ⤢</button>
+    </header>
+    <footer>
+      <span><button id="leave">Начать полёт ↓</button></span>
+      <nav>
+        <button aria-label="Отдалить" id="minus">−</button
+        ><button aria-label="Общий вид" id="reset">◎</button
+        ><button aria-label="Приблизить" id="plus">+</button>
+      </nav>
+    </footer>
+    <aside hidden>
+      <button aria-label="Закрыть" id="closeInfo">×</button><b></b>
+      <h2></h2>
+      <p></p>
+      <button id="next">Дальше →</button>
+    </aside>
+  </div>
+  <div id="journey">
+    <section>
+      <div>
+        01　/　Бухта фонарей
+        <h2>Свет в тумане</h2>
+        <p>
+          До рассвета нужно доставить письмо на самую высокую точку архипелага.
+          Но туман скрыл причал. Зажгите маяк, чтобы почтальон увидел взлётную
+          полосу.
+        </p>
+        <button>Зажечь маяк</button>
+      </div>
+    </section>
+    <section>
+      <div>
+        02　/　Перевал
+        <h2>Поймать ветер</h2>
+        <p>
+          За хребтом воздух стоит неподвижно. Мельник умеет направлять поток
+          вдоль скал. Запустите лопасти, чтобы аэростат поднялся над облаками.
+        </p>
+        <button>Раскрутить лопасти</button>
+      </div>
+    </section>
+    <section>
+      <div>
+        03　/　Северный купол
+        <h2>Звёздный адрес</h2>
+        <p>
+          В конверте лежит карта нового созвездия. Поверните телескоп на север,
+          и над обсерваторией загорится Почтовая птица.
+        </p>
+        <button>Найти созвездие</button>
+      </div>
+    </section>
+    <section class="end">
+      <div>
+        <strong>✧　✧　✧</strong>
+        <h2>Бортовой журнал</h2>
+        <p id="logbook"></p>
+        <button id="finish"></button>
+      </div>
+    </section>
+  </div>
   <script src="../three.js"></script>
   <script src="../world.js"></script>
   <script src="atlas.js"></script>
+  <script src="flight.js"></script>
 </html>

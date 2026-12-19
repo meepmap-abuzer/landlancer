@@ -8,7 +8,7 @@ const scenes={
 };
 export const projectSceneData=scenes;
 export function projectScene(slug,{eager=false}={}){
- const s=scenes[slug],file=`/assets/scenes/${slug}-table-v3`;
- return `<div class="project-scene scene-${slug}" aria-label="Проект ${s.name}"><img class="scene-photo" src="${file}.webp" srcset="${file}-768.webp 768w,${file}.webp 1536w" sizes="(max-width:750px) 100vw, (max-width:1450px) 50vw,640px" alt="${s.name}: визуализация интерфейса на устройствах, стоящих на столе" width="1536" height="1024" loading="${eager?'eager':'lazy'}" decoding="async">${pixelMaker(s.pose)}</div>`;
+ const s=scenes[slug],file=`/assets/scenes/${slug}-cover`;
+ return `<div class="project-scene scene-${slug}" aria-label="Проект ${s.name}"><img class="scene-photo" src="${file}.webp" srcset="${file}-768.webp 768w,${file}.webp 1536w" sizes="(max-width:750px) 100vw, (max-width:1450px) 50vw,640px" alt="${s.name}: художественная визуализация интерфейса" width="1536" height="1024" loading="${eager?'eager':'lazy'}" decoding="async">${pixelMaker(s.pose)}</div>`;
 }
 export function projectSceneCard(slug){const s=scenes[slug];return `<a class="project-scene-link" href="/cases/${slug}/">${projectScene(slug)}<div class="project-scene-copy"><h3>${s.name}</h3><p>${s.description.replace('\n','<br>')}</p><span class="scene-action">Смотреть проект ${icon('arrow')}</span></div></a>`;}

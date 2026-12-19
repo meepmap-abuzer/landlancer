@@ -57,8 +57,13 @@ function run(size, update) {
   let last = 0;
   function frame(t) {
     requestAnimationFrame(frame);
-    if (t - last < 24 || stage.getBoundingClientRect().bottom < 0) return;
-    const ease = reduced ? 1 : 1 - Math.exp(-(t-last)/150);
+    if (
+      t - last < 24 ||
+      stage.getBoundingClientRect().bottom < 0 ||
+      stage.getBoundingClientRect().top > innerHeight
+    )
+      return;
+    const ease = reduced ? 1 : 1 - Math.exp(-(t - last) / 150);
     last = t;
     update(reduced ? 0 : t / 1000, ease);
     renderer?.render(scene, camera);

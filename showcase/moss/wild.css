@@ -1,0 +1,206 @@
+.embark {
+  height: 150svh;
+  margin-top: 8vh;
+}
+#river,
+.wood,
+.heat {
+  position: relative;
+  min-height: 630px;
+  height: 100svh;
+  overflow: hidden;
+  color: ivory;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  padding: 4vw;
+}
+#river {
+  position: sticky;
+  top: 0;
+  background: linear-gradient(#7591a1, #f5cda9 55%, #38666e);
+  color: #fff;
+}
+#river canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+#river.still {
+  background:
+    linear-gradient(#10233077, #0a252546),
+    url(lake.webp) center/cover;
+}
+.sky,
+.times {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  text-shadow: 0 2px 16px #132d35a3;
+}
+.sky {
+  top: 7%;
+}
+.times {
+  bottom: 6%;
+}
+.times button,
+#route button {
+  margin: 2px;
+  background: #102527cf;
+  color: ivory;
+  padding: 13px 20px;
+}
+.times [aria-pressed="true"],
+#route [aria-pressed="true"] {
+  background: ivory;
+  color: #153231;
+}
+.wood {
+  background:
+    linear-gradient(#04140844, #081d11bd),
+    url(forest.webp) center 48% / cover;
+  transition: background-position 1.5s;
+}
+.wood p {
+  min-height: 80px;
+}
+#route {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 60px;
+}
+#route:before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: white;
+  z-index: -1;
+}
+.journal {
+  padding: 10vh 7%;
+  overflow: hidden;
+}
+.heat {
+  background:
+    linear-gradient(0deg, #180e07dc, transparent),
+    url(sauna.webp) center/cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding-bottom: 10vh;
+  margin: 0 4vw 10vh;
+  height: 86svh;
+}
+details {
+  text-align: left;
+  margin: auto;
+  width: min(90%, 880px);
+  padding: 26px 0;
+  border-bottom: 1px solid #40574066;
+}
+summary {
+  cursor: pointer;
+  font: clamp(23px, 3vw, 40px) Georgia;
+}
+details p {
+  margin-left: 0;
+}
+#bug {
+  position: relative;
+  margin: 5vh auto;
+  width: min(70vw, 510px);
+  height: 260px;
+  perspective: 500px;
+  transform: rotate(-18deg);
+  filter: drop-shadow(12px 34px 11px #2344);
+}
+#bug b {
+  position: absolute;
+  top: 15%;
+  bottom: 0;
+  left: 48%;
+  width: 4%;
+  border-radius: 60% 60% 100% 100%;
+  background:
+    repeating-linear-gradient(#14302d 0 2px, transparent 3px 14px),
+    linear-gradient(90deg, #153f38, #66b8a7, #132d37);
+}
+#bug b:before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: -42%;
+  width: 180%;
+  aspect-ratio: 1.6;
+  border-radius: 48%;
+  background: radial-gradient(#224232, #122);
+}
+#bug i {
+  position: absolute;
+  left: 50%;
+  width: 50%;
+  height: 19%;
+  top: 19%;
+  background:
+    repeating-linear-gradient(45deg, #45675244 0 1px, transparent 1px 5px),
+    linear-gradient(#409c9466, #cefaff55, #8aba9f99);
+  border: 1px solid #49726277;
+  border-radius: 100% 28% 80% 10%;
+  transform-origin: left center;
+  animation: flutter 0.24s ease-in-out infinite alternate;
+}
+#bug i:nth-child(even) {
+  scale: -1 1;
+}
+#bug i:nth-child(n + 3) {
+  top: 25%;
+  rotate: 19deg;
+  animation-delay: -0.1s;
+  width: 42%;
+}
+@keyframes flutter {
+  to {
+    transform: rotateY(-48deg);
+  }
+}
+@media (max-width: 600px) {
+  .sky h2 {
+    margin: 18px auto;
+  }
+  .wood p {
+    min-height: 125px;
+  }
+  #bug {
+    height: 180px;
+  }
+  .times button,
+  #route button {
+    padding: 11px 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bug i {
+    animation: none;
+  }
+}
+.sky {
+  pointer-events: none;
+}
+#river.still:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #fff374 1px, transparent 3px) 25%
+    35%/197px 177px;
+  animation: swarm 5s infinite alternate ease-in-out;
+}
+@keyframes swarm {
+  to {
+    transform: translate(4%, 6%);
+    opacity: 0.28;
+  }
+}

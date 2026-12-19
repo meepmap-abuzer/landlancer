@@ -268,7 +268,60 @@
     </footer>
   </header>
   <div class="tape"><div></div></div>
+  <link rel="stylesheet" href="roast.css" />
+  <article class="lab">
+    <div class="stamp">01 / ЛАБОРАТОРИЯ ВКУСА</div>
+    <h2>Что в чашке?</h2>
+    <div class="selector">
+      <button>Кения</button><button>Перу</button><button>Руанда</button>
+    </div>
+    <div class="wheel">
+      <div class="cup"></div>
+      <div class="aromas"><span></span><span></span><span></span></div>
+    </div>
+    <p id="farm"></p>
+    <a href="#pick">Хочу этот сорт ↓</a>
+  </article>
+  <article class="roast">
+    <div class="stamp">02 / ОБЖАРКА</div>
+    <h2>Маленькие<br />партии.</h2>
+    <p>
+      Загружаем в барабан по шесть килограммов. На слух ловим первый треск
+      зёрен, следим за цветом и сразу после обжарки охлаждаем кофе потоком
+      воздуха.
+    </p>
+  </article>
+  <article class="curve">
+    <div class="stamp">03 / ВНУТРИ БАРАБАНА</div>
+    <h2 id="phase">Первый треск</h2>
+    <div id="grain"></div>
+    <input
+      id="cooker"
+      aria-label="Стадия обжарки"
+      type="range"
+      min="0"
+      max="100"
+      value="74"
+    />
+    <div class="scale">
+      <span>Зелёное зерно</span><span>Тёмная обжарка</span>
+    </div>
+    <p id="processText"></p>
+  </article>
+  <article class="brew">
+    <div class="stamp">04 / ДОМАШНЯЯ БАРИСТА</div>
+    <h2>Время варить.</h2>
+    <div class="method">
+      <button>Воронка</button> <button>Френч-пресс</button>
+      <button>Эспрессо</button>
+    </div>
+    <div class="clockface"><strong id="watch"></strong></div>
+    <p id="recipe"></p>
+    <button id="go">Запустить таймер</button>
+    <button id="restart">Сбросить</button>
+  </article>
   <main id="pick">
+    <div class="stamp">05 / ЗАКАЗ</div>
     <h2>Какой вкус любишь?</h2>
     <section>
       <button>Ягодный</button> <button>Шоколадный</button>
@@ -363,6 +416,7 @@
           ],
           { duration: 540, easing: "cubic-bezier(.2,.8,.2,1)" },
         );
+      if (typeof tasteLab === "function") tasteLab();
       update();
     }
     function update() {
@@ -381,4 +435,30 @@
       ].join(" · "));
     show(0);
   </script>
+  <article class="delivery">
+    <h2>Из ростера<br />к тебе.</h2>
+    <details open>
+      <summary>Когда отправляете кофе?</summary>
+      <p>
+        Обжариваем по вторникам и пятницам. На следующий день передаём посылки
+        курьеру. В каждой банке есть клапан для выхода газа.
+      </p>
+    </details>
+    <details>
+      <summary>Когда открывать банку?</summary>
+      <p>
+        Для фильтра дай кофе отдохнуть пять дней после обжарки. Для эспрессо
+        подожди неделю, чтобы пролив стал ровнее.
+      </p>
+    </details>
+    <details>
+      <summary>Как хранить зерно?</summary>
+      <p>
+        Плотно закрой крышку и убери банку в кухонный шкаф подальше от плиты.
+        Мели зерно прямо перед приготовлением.
+      </p>
+    </details>
+    <a href="#">LOT✳　Наверх ↑</a>
+  </article>
+  <script src="roast.js"></script>
 </html>

@@ -17,6 +17,7 @@ function arc(r, thickness, color, flat) {
 }
 arc(2.26, 0.105, coat, 4.7);
 arc(2.11, 0.16, soft, 2.95);
+const layers = [];
 for (let sign of [-1, 1]) {
   const g = group(root, sign * 2.18, -0.15, 0);
   g.rotation.z = -sign * 0.08;
@@ -34,6 +35,7 @@ for (let sign of [-1, 1]) {
     m.rotation.x = Math.PI / 2;
     m.scale.z = 1.19;
   }
+  layers.push(cup);
   ring(0.78, -0.42, soft, 0.334);
   disk(0.74, -0.23, dark, 0.09);
   disk(1.055, -0.07, dark, 0.09);
@@ -72,6 +74,11 @@ if (!renderer) {
 let buttons = [...document.querySelectorAll("nav button")];
 function select(i) {
   choice = i;
+  const pack = document.querySelector(".pack img");
+  if (pack) {
+    pack.src = i + ".webp";
+    cart.textContent = buttons[i].ariaLabel + " · 19 900 ₽";
+  }
   coat.color.set(buttons[i].style.getPropertyValue("--tone"));
   soft.color.copy(coat.color).multiplyScalar(0.47);
   buttons.forEach((b, j) => b.setAttribute("aria-pressed", j === i));
@@ -109,8 +116,36 @@ run(
     });
   },
   (t, ease) => {
+    const scroll = Math.max(
+      0,
+      Math.min(1, -parts.getBoundingClientRect().top / stage.clientHeight),
+    );
+    stage.style.setProperty("--s", scroll);
+    stage.querySelector("footer").inert = scroll > 0.5;
+    layers.forEach((cup) =>
+      cup.children.forEach((m, j) => {
+        m.userData.start ??= m.position.z;
+        m.position.z =
+          m.userData.start +
+          scroll *
+            (j === 0
+              ? -0.92
+              : j === 1
+                ? -0.53
+                : j === 2
+                  ? -0.15
+                  : j <= 5
+                    ? 0.24
+                    : 0.98);
+      }),
+    );
     rot += (angle - rot) * ease;
-    root.rotation.set(0.18, rot + Math.sin(0.61 * t) * 0.095, -0.24);
-    root.position.y = 0.12 * Math.sin(1.5 * t);
+    root.rotation.set(
+      0.18,
+      rot + Math.sin(0.61 * t) * 0.095 + scroll * 0.46,
+      -0.24 + scroll * 0.24,
+    );
+    root.position.y = 0.12 * Math.sin(1.5 * t) + scroll * 0.59;
+    root.scale.setScalar(1 - 0.17 * scroll);
   },
 );

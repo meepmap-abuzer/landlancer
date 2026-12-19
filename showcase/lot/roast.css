@@ -1,0 +1,234 @@
+article {
+  padding: 10vh 5%;
+  text-align: center;
+  overflow: hidden;
+}
+.stamp {
+  font: bold 14px monospace;
+  letter-spacing: 1.6px;
+}
+article h2,
+main h2 {
+  margin-top: 5vh;
+  line-height: 0.9;
+}
+article a {
+  display: inline-block;
+}
+.lab {
+  color: var(--ink);
+  background: #fff7e2;
+}
+.selector,
+.method {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.selector button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff7e2;
+}
+.wheel {
+  margin: 8vh auto;
+  width: min(60vw, 490px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  background: repeating-conic-gradient(
+    var(--ink) 0deg 0.45deg,
+    transparent 0.45deg 4deg
+  );
+  display: grid;
+  place-items: center;
+}
+.cup {
+  width: 93%;
+  height: 93%;
+  background:
+    radial-gradient(
+      circle,
+      #28130d,
+      #321504 43%,
+      #8d4616 46%,
+      #d99849 47%,
+      #fff5d5 48%,
+      white 52%,
+      #0001 53%,
+      transparent 55%
+    ),
+    var(--paper);
+  border-radius: 50%;
+  box-shadow:
+    0 12px 0 var(--ink),
+    0 25px 24px #32150429;
+}
+.cup:before {
+  content: "";
+  position: absolute;
+  left: 48%;
+  top: 30%;
+  border-radius: 100%;
+  border: 5px solid #fff3;
+  border-width: 5px 0 0;
+  width: 30%;
+  height: 35%;
+  transform: rotate(55deg);
+}
+.aromas {
+  position: absolute;
+  inset: 0;
+  animation: rotate 30s linear infinite;
+}
+.aromas span {
+  background: var(--ink);
+  color: white;
+  position: absolute;
+  font: bold clamp(14px, 2.4vw, 36px) Arial;
+  border-radius: 4em;
+  padding: 0.35em 0.72em;
+  animation: rotate 30s linear infinite reverse;
+}
+.aromas span:first-child {
+  top: -3%;
+  left: 28%;
+}
+.aromas span:nth-child(2) {
+  left: 72%;
+  top: 63%;
+}
+.aromas span:last-child {
+  right: 74%;
+  top: 63%;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.roast {
+  height: 100svh;
+  min-height: 570px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: start;
+  text-align: left;
+  background:
+    linear-gradient(transparent, #140602db),
+    url(beans.webp) center/cover;
+  color: #fff4d7;
+}
+.roast p {
+  margin: 0;
+  max-width: 680px;
+}
+.roast h2 {
+  font-size: clamp(54px, 11vw, 200px);
+}
+.curve {
+  background: #ffbc41;
+}
+.curve input {
+  accent-color: #25140e;
+  width: min(90%, 660px);
+}
+#grain {
+  position: relative;
+  margin: 7vh auto;
+  width: min(42vw, 238px);
+  aspect-ratio: 0.69;
+  border-radius: 48% 52% 55% 45%;
+  background:
+    radial-gradient(ellipse at 30% 25%, #fff4, transparent 56%), var(--bean);
+  box-shadow:
+    inset -12px -18px 24px #27100a88,
+    10px 24px 24px #3314004d;
+}
+#grain:after {
+  content: "";
+  position: absolute;
+  left: 33%;
+  width: 19%;
+  height: 93%;
+  border-radius: 50%;
+  border-right: 10px solid #220d0777;
+  top: 3%;
+  filter: drop-shadow(3px 1px 2px #ffc47d);
+}
+.scale {
+  display: flex;
+  width: min(90%, 660px);
+  justify-content: space-between;
+  margin: auto;
+}
+.brew,
+.delivery {
+  background: #221610;
+  color: #fff5d8;
+}
+.method button[aria-pressed="true"],
+#go {
+  background: var(--paper);
+  color: #231710;
+}
+.clockface {
+  width: min(72vw, 375px);
+  aspect-ratio: 1;
+  margin: 40px auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #221610 64%, transparent 65%),
+    conic-gradient(var(--paper) var(--left), #ffffff24 0);
+}
+.clockface #watch {
+  font: bold clamp(52px, 8vw, 95px) Arial;
+  letter-spacing: -0.08em;
+}
+details {
+  border-top: 2px solid;
+  text-align: left;
+  width: min(920px, 100%);
+  margin: auto;
+}
+summary {
+  cursor: pointer;
+  padding: 24px 0;
+  font-size: clamp(20px, 3vw, 40px);
+  letter-spacing: -0.04em;
+}
+details p {
+  margin: 0 0 32px;
+}
+.delivery a {
+  margin-top: 48px;
+}
+@media (max-width: 600px) {
+  article button {
+    padding: 11px 12px;
+  }
+  .scale {
+    font-size: 13px;
+  }
+  .lab p,
+  .roast p,
+  .brew p {
+    font-size: 17px;
+  }
+  .aromas span {
+    font-size: 12px;
+  }
+  .wheel {
+    margin: 60px auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aromas,
+  .aromas span,
+  .tape div {
+    animation: none;
+  }
+}

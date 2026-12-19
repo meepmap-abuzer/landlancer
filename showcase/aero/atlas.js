@@ -1,3 +1,4 @@
+let free = false;
 const pins = [...stage.querySelectorAll("button")],
   info = document.querySelector("aside"),
   isles = [],
@@ -175,7 +176,7 @@ function select(i) {
   ty = -coords[i][1] - (mobile ? 1.91 : 0.6);
 }
 pins.forEach((b, i) => (b.onclick = () => select(i)));
-tour.onclick = next.onclick = () => select((idx + 1) % 3);
+next.onclick = () => select((idx + 1) % 3);
 reset.onclick = closeInfo.onclick = () => {
   info.hidden = true;
   idx = -1;
@@ -188,6 +189,7 @@ const zoom = (f) => {
 minus.onclick = () => zoom(0.8);
 plus.onclick = () => zoom(1.25);
 stage.onwheel = (e) => {
+  if (!free) return;
   e.preventDefault();
   zoom(Math.exp(-e.deltaY * 0.0012));
 };
@@ -198,7 +200,7 @@ const distance = () => {
   return Math.hypot(a.x - b.x, a.y - b.y);
 };
 stage.onpointerdown = (e) => {
-  if (e.target.closest("button")) return;
+  if (!free || e.target.closest("button")) return;
   stage.setPointerCapture(e.pointerId);
   touches.set(e.pointerId, e);
   moved = 0;
@@ -252,9 +254,11 @@ run(
       poster.style.width = u * (mobile ? 9 : 20) + "px";
       poster.style.height = u * (mobile ? 22 : 12) + "px";
     }
-    reset.onclick();
+    if (free) reset.onclick();
   },
   (t, ease) => {
+    if (typeof fly !== "function") return;
+    fly(t, ease);
     x += (tx - x) * ease;
     y += (ty - y) * ease;
     z += (target - z) * ease;
@@ -275,9 +279,9 @@ run(
       poster.style.top = h / 2 - poster.height / 2 + y * u * z + "px";
       poster.style.transform = "scale(" + z + ")";
     }
-    blades.rotation.z = t * 0.56 + 0.53;
-    scope.rotation.y = Math.sin(t * 0.6) * 0.5;
-    air.position.set(3 + Math.sin(t * 0.27), 2 + Math.cos(t * 0.55), 1);
+    blades.rotation.z += t ? (done[1] ? 0.087 : 0.009) : 0;
+    scope.rotation.z = done[2] ? -0.44 : -1.05 + Math.sin(t * 0.6) * 0.16;
+
     isles.forEach((p, i) => {
       let [a, b] = coords[i];
       b += 0.08 * Math.sin(t + i);

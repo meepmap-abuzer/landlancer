@@ -177,22 +177,65 @@
       }
     }
   </style>
-  <main>
-    <h1>FORMA</h1>
-    <header>
-      <b>((( H1 )))</b><small>ПОЛНОРАЗМЕРНЫЕ НАУШНИКИ</small
-      ><a href="#spec">Характеристики ↓</a>
-    </header>
-    <footer>
-      <nav>
-        <button aria-label="Апельсин" style="--tone: #fc5116"></button
-        ><button aria-label="Графит" style="--tone: #333"></button
-        ><button aria-label="Лаванда" style="--tone: #ada1db"></button>
-      </nav>
-      <small id="hint">↔ &nbsp; ПОТЯНИТЕ ДЛЯ ВРАЩЕНИЯ</small
-      ><button id="buy">Купить за 19 900 ₽</button>
-    </footer>
-  </main>
+  <link rel="stylesheet" href="product.css" />
+  <div id="parts">
+    <main>
+      <h1>FORMA</h1>
+      <header>
+        <b>((( H1 )))</b><small>ПОЛНОРАЗМЕРНЫЕ НАУШНИКИ</small
+        ><a href="#spec">Характеристики ↓</a>
+      </header>
+      <footer>
+        <nav>
+          <button aria-label="Апельсин" style="--tone: #fc5116"></button
+          ><button aria-label="Графит" style="--tone: #333"></button
+          ><button aria-label="Лаванда" style="--tone: #ada1db"></button>
+        </nav>
+        <small id="hint">↔ &nbsp; ПОТЯНИТЕ ДЛЯ ВРАЩЕНИЯ</small
+        ><button id="buy">Купить за 19 900 ₽</button>
+      </footer>
+      <div class="inside">
+        <b>40 мм　/　01</b
+        ><span
+          >Под мягкой амбушюрой — тканевая сетка и динамик. За ним спрятан
+          модуль управления.</span
+        >
+      </div>
+    </main>
+  </div>
+  <article class="editorial">
+    <small>02　/　ПОСАДКА</small>
+    <h2>В ритме<br />города.</h2>
+    <p>
+      Всего 245 граммов. Широкая дуга распределяет вес, а поворотные чашки
+      подстраиваются под форму головы. Амбушюры можно снять и заменить.
+    </p>
+  </article>
+  <article class="audio">
+    <small>03　/　ЗВУКОВАЯ КОМНАТА</small>
+    <h2>Город на паузе.</h2>
+    <div id="waveform" aria-hidden="true"></div>
+    <p>Включите фрагмент и убавьте гул поезда. Мелодия сохранит громкость.</p>
+    <button id="play">▶　Слушать</button
+    ><button id="anc" aria-pressed="false">Шумоподавление выкл.</button
+    ><small>Синтезированная иллюстрация эффекта</small>
+  </article>
+  <article class="power">
+    <small>04　/　БАТАРЕЯ</small>
+    <h2>На сколько хватит?</h2>
+    <div class="battery"><strong id="days"></strong></div>
+    <label
+      >Слушаю <b id="hours"></b> в день<input
+        aria-label="Часов в день"
+        type="range"
+        min="1"
+        max="12"
+        value="4"
+        id="use"
+    /></label>
+    <button id="quiet">С шумоподавлением</button>
+    <p id="watt"></p>
+  </article>
   <section id="spec">
     <h2>Слышать паузы.</h2>
     <details open>
@@ -226,4 +269,15 @@
   <script src="../three.js"></script>
   <script src="../world.js"></script>
   <script src="h1.js"></script>
+  <article class="pack">
+    <small>05　/　В КОРОБКЕ</small>
+    <h2>Всё с собой.</h2>
+    <img src="0.webp" alt="Наушники выбранного цвета" />
+    <p>
+      FORMA H1, защитный чехол, кабель USB-C для зарядки и аудиокабель 3,5 мм
+      для подключения в самолёте.
+    </p>
+    <button id="cart"></button> <a href="#">Сменить цвет ↑</a>
+  </article>
+  <script src="sound.js"></script>
 </html>
