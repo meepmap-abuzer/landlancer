@@ -279,7 +279,7 @@ function band(p, c, r, h, y, x = 0, z = 0) {
   return mesh(p, new T.CylinderGeometry(r, r, h, 56), c, x, y, z);
 }
 function robot(p) {
-  const body = group(p, 0, -0.55, 0);
+  const body = group(p, 0, -0.94, 0);
   box(body, alloy, 1.55, 1.7, 0.74, 0, 0, -0.59, 0.23);
   box(body, cobalt, 1.61, 1.13, 0.6, 0, 0, -0.65, 0.18);
   ball(body, shell, 0, -0.13, 0, 0.81, 0.97, 0.66);
@@ -300,16 +300,27 @@ function robot(p) {
       -0.24,
       0.743,
     );
-  const head = group(p, 0, 1.01, 0);
-  box(head,shell,3,2.1,1.82,0,0,0,.32);
-  box(head,alloy,2.63,1.82,.78,0,0,-.8,.22);
-  box(head,rubber,2.76,1.76,.39,0,.065,.82,.19);
-  box(head,0x080e13,2.58,1.59,.36,0,.065,.91,.17);
+  // Compact CRT case with a recessed bezel and a stepped swivel plinth.
+  const head = group(p, 0, 1.19, 0);
+  box(head,shell,2.77,2.76,1.93,0,0,0,.24);
+  box(head,alloy,2.47,2.43,.93,0,.015,-.81,.22);
+  box(head,shell,2.38,2.32,.89,0,.015,-.89,.2);
+  box(head,alloy,2.51,2.05,.32,0,.195,.84,.16);
+  box(head,rubber,2.43,1.97,.34,0,.195,.87,.16);
+  box(head,0x050d13,2.27,1.81,.35,0,.195,.9,.16);
+  // Disk slot, eject button, speaker grille, and power indicator.
+  box(head,alloy,1.32,.13,.06,.42,-1.025,.966,.03);
+  box(head,rubber,1.24,.073,.04,.42,-1.025,.986,.018);
+  box(head,cobalt,.17,.052,.045,.94,-1.17,.965,.018);
+  box(head,alloy,.29,.26,.055,-.89,-1.03,.96,.04);
+  box(head,led,.16,.13,.04,-.89,-1.03,.99,.025);
   for(let i=0;i<8;i++){
-    box(head,rubber,.05,.07,.02,-1+i*.086,-.916,.908,.009);
-    box(head,alloy,.068,.025,.59,-.76+i*.22,1.047,-.2,.01);
+    box(head,alloy,.068,.025,.59,-.76+i*.22,1.377,-.2,.01);
+    for(const k of [-1,1])box(head,rubber,.025,.31,.057,k*1.383,-.88,-.43+i*.115,.01);
   }
-  box(head,led,.2,.05,.02,1,-.916,.908);
+  box(head,rubber,2.25,.18,1.53,0,-1.395,0,.052);
+  box(head,shell,2.56,.19,1.82,0,-1.529,.01,.065);
+  box(head,alloy,2.36,.063,1.63,0,-1.63,.02,.025);
   const eyes = [];
   const glow = paint(128, 128, (c) => {
     const g = c.createRadialGradient(64, 64, 2, 64, 64, 64);
@@ -324,13 +335,13 @@ function robot(p) {
   const arms = [],
     gloves = [];
   for (const k of [-1, 1]) {
-    const eye=group(head,k*.49,.08,1.1);
+    const eye=group(head,k*.455,.205,1.09);
     panel(eye,glow,1,1.44,0,0,.005);
     ['01110','11111','11111','11111','11111','11111','01110'].forEach((row,i)=>{
       [...row].forEach((v,j)=>{if(v==='1')mesh(eye,new T.BoxGeometry(.091,.091,.012),led,(j-2)*.103,(3-i)*.103,.015)});
     });
     eyes.push(eye);
-    const ear = group(head, 1.44 * k, 0.02, -0.02);
+    const ear = group(head, 1.34 * k, 0.1, -0.02);
     ear.rotation.z = (-k * Math.PI) / 2;
     band(ear, rubber, 0.585, 0.27, 0);
     band(ear, chrome, 0.545, 0.18, 0.152);
@@ -378,7 +389,7 @@ function robot(p) {
     for (let j = 0; j < 5; j++)
       box(leg, alloy, 0.616, 0.042, 0.085, 0, -1.47, -0.21 + j * 0.173, 0.02);
   }
-  const antenna = group(head, 1.49, 0.33, -0.23);
+  const antenna = group(head, 1.31, 0.48, -0.23);
   antenna.rotation.z = -0.16;
   band(antenna, chrome, 0.036, 0.89, 0.45);
   ball(antenna, cobalt, 0, 0.9, 0, 0.135);
@@ -393,7 +404,8 @@ function robot(p) {
     );
     head.rotation.y = 0.07 + x * 0.56;
     head.rotation.x = 0.04 + y * 0.36;
-    eyes.forEach((e) => (e.scale.y = t % 4.8 > 4.65 ? 0.085 : 1));
+    const lid = Math.min(1, Math.abs((t % 4.8) - 4.65) / .125);
+    eyes.forEach((e) => (e.scale.y = .09 + .91 * lid * lid * (3 - 2 * lid)));
     arms[0].rotation.z =
       -1.38 + Math.sin(t * 2) * 0.17 + Math.min(0, reach) * 0.28;
     arms[1].rotation.z = 0.82 + Math.sin(t) * 0.12 + Math.max(0, reach) * 0.88;
@@ -659,7 +671,7 @@ function makeModel(scene, type) {
     size = 6.2;
   } else if (type === 'astro') {
     update = robot(root);
-    size = 6.35;
+    size = 6.88;
   } else if (type === 'pointer') {
     const a = cursor(root);
     a.position.set(0, 0, 0);

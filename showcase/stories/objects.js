@@ -141,22 +141,29 @@
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(
-      Math.min(1.25, devicePixelRatio, Math.sqrt(1500000 / w / h)),
+      Math.min(1.25, devicePixelRatio, Math.sqrt(920000 / w / h)),
     );
     renderer.setSize(w, h);
   }
   new ResizeObserver(resize).observe(hero);
   resize();
-  let visible = true;
+  let visible = true,
+    last = 0,
+    t = 0,
+    travel = 0;
   new IntersectionObserver((es) => (visible = es[0].isIntersecting)).observe(
     hero,
   );
   function frame(now) {
     requestAnimationFrame(frame);
     if (!visible || document.hidden) return;
-    const t = now * 0.001,
-      mobile = camera.aspect < 0.94,
-      travel = scrollY / hero.clientHeight;
+    const dt = Math.min(48, now - last);
+    last = now;
+    t += dt * 0.001;
+    const mobile = camera.aspect < 0.94;
+    travel +=
+      (Math.max(0, Math.min(1, scrollY / hero.clientHeight)) - travel) *
+      (1 - Math.exp(-dt / 76));
     pieces.forEach((m, i) => {
       const [x, y, r] = placements[i],
         dx = i === 1 ? -1 : 1;

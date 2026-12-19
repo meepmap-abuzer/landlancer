@@ -270,7 +270,10 @@ article > .copy h2 {
   background: none;
   color: white;
   cursor: zoom-in;
-  transition: scale 0.45s;
+  transition:
+    scale 0.62s var(--ease),
+    translate 0.62s var(--ease),
+    rotate 1.15s var(--ease);
 }
 .inspect:hover {
   scale: 1.025;
@@ -344,6 +347,8 @@ figcaption {
   font-weight: 650;
   font-size: 15px;
   transition:
+    translate 0.46s var(--ease),
+    border-color 0.35s,
     background 0.35s,
     color 0.35s;
 }
@@ -552,7 +557,7 @@ html:has(#zoom[open]) {
 }
 .fan .phone:hover,
 .pair .phone:hover {
-  translate: 0 -20px;
+  translate: 0 -10px;
   z-index: 5;
 }
 .office {
@@ -980,23 +985,13 @@ html:has(#zoom[open]) {
     rotate: 60deg;
   }
 }
-@keyframes swap {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.98);
-  }
-}
 @keyframes twinmove {
   to {
-    margin-top: 1.6vh;
+    translate: -50% -47%;
   }
 }
 .twin {
   animation-name: twinmove;
-}
-.panel:not([hidden]),
-#zoom[open] {
-  animation: swap 0.55s cubic-bezier(0.15, 0.83, 0.3, 1);
 }
 @media (max-width: 900px) {
   #try {
@@ -1361,5 +1356,91 @@ html:has(#zoom[open]) {
   }
   .maverick .bar a:last-child {
     background: #ff4143;
+  }
+}
+
+:root {
+  --ease: cubic-bezier(0.22, 0.74, 0.19, 1);
+}
+html.lenis {
+  scroll-behavior: auto;
+}
+.slides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.slides .panel {
+  grid-area: 1/1;
+  transition:
+    opacity 0.46s ease,
+    visibility 0s;
+}
+.slides .panel[inert] {
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.34s ease,
+    visibility 0s 0.34s;
+}
+.slides .panel > div {
+  transition: transform 0.75s var(--ease);
+}
+.slides .panel[inert] .plate {
+  transform: translateY(12px) scale(0.964);
+}
+.slides .panel[inert] > div:not(.plate) {
+  transform: translateY(10px);
+}
+#zoom {
+  opacity: 0;
+  transform: translateY(8px) scale(0.965);
+  transition:
+    opacity 0.29s ease,
+    transform 0.36s var(--ease);
+}
+#zoom::backdrop {
+  opacity: 0;
+  transition: opacity 0.32s ease;
+}
+#zoom.opened,
+#zoom.opened::backdrop {
+  opacity: 1;
+  transform: none;
+}
+#collect {
+  min-width: min(160px, 35vw);
+}
+.ledger div {
+  transition: box-shadow 0.65s ease;
+}
+.ledger .earned {
+  box-shadow: inset 0 0 48px #76ceff42;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-entry {
+    transition:
+      opacity 0.72s ease,
+      translate 1s var(--ease),
+      rotate 1.2s var(--ease);
+  }
+  .scene-entry.waiting:not(:focus-within) {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  .scene-entry.waiting:is(.fan, .pair) .phone,
+  .scene-entry.waiting:is(.portrait, .canyon > img) {
+    rotate: 0deg;
+  }
+  .papertrail li:nth-child(2) {
+    transition-delay: 0.07s;
+  }
+  .papertrail li:nth-child(3) {
+    transition-delay: 0.14s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #zoom::backdrop {
+    transition: none;
   }
 }
