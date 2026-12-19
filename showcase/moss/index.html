@@ -4,6 +4,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>MOSS — дом на озере</title>
+  <link rel="stylesheet" href="../polish.css" />
   <style>
     * {
       box-sizing: border-box;
@@ -152,13 +153,14 @@
       }
     }
   </style>
-  <header>
+  <header id="top">
     <img src="lake.webp" alt="Дом с панорамными окнами у воды" />
     <nav>
       <b>△ &nbsp; КАРЕЛИЯ</b><span>61°47′ N &nbsp; 34°20′ E</span
       ><button onclick="location.hash = 'stay'">Выбрать даты ↗</button>
     </nav>
     <h1>MOSS</h1>
+    <a href="#stay" id="rate">Дом у озера · 12 000 ₽ за ночь ↓</a>
     <footer>
       Один дом на берегу<a href="#house">Заглянуть внутрь ↓</a>Два гостя
     </footer>
@@ -172,10 +174,28 @@
       к лодке.
     </p>
   </article>
+  <div class="amenities">
+    <div><em>12 000 ₽</em>за дом в сутки</div>
+    <div><em>1–2 гостя</em>одна двуспальная кровать</div>
+    <div><em>≈ 1 час</em>на машине от Петрозаводска</div>
+  </div>
+  <div class="guide"><div class="questions"></div></div>
   <figure>
     <img src="room.webp" alt="Спальня с видом на озеро" />
     <figcaption>Утро в MOSS</figcaption>
   </figure>
+  <article class="insidehome">
+    <h2>Первые часы <i>в доме</i></h2>
+    <p>
+      Заезжайте с 15 часов. На кухне есть плита, чайник, кофемолка и посуда на
+      двоих. Продукты для ужина лучше купить до поворота на лесную дорогу.
+    </p>
+    <p>
+      Постель уже застелена. В ванной — горячий душ и полотенца. В цену входят
+      дрова для печи, уборка после выезда и пользование лодкой в сезон.
+    </p>
+    <a href="#stay" class="sun">Посчитать поездку ↓</a>
+  </article>
   <link rel="stylesheet" href="wild.css" />
   <section class="embark">
     <main id="river">
@@ -204,11 +224,13 @@
   </section>
   <section class="journal">
     <span>04　/　ПОЛЕВОЙ ДНЕВНИК</span>
-    <h2>Кто живёт в траве?</h2>
-    <div id="bug"><i></i><i></i><i></i><i></i><b></b></div>
+    <h2>На расстоянии <i>вытянутой руки</i></h2>
+    <button id="macro" aria-label="Рассмотреть стрекозу" aria-pressed="false">
+      <span>Увеличить ＋</span>
+    </button>
     <p>
-      У самого мостка стрекозы ловят мошку на лету. Задержите ладонь над водой и
-      посмотрите, как они зависают на месте.
+      У самого мостка стрекозы ловят мошку на лету. Лучшее время для наблюдения
+      — утро. Бинокль и определитель насекомых лежат на полке у входа.
     </p>
   </section>
   <section class="heat">
@@ -220,12 +242,29 @@
     </p>
     <button id="steam">Добавить баню · 3 500 ₽</button>
   </section>
+  <div class="directions">
+    <div>
+      <span>КАК ДОБРАТЬСЯ</span>
+      <h2>Последние <i>пять километров</i></h2>
+      <p>
+        Доезжайте до Петрозаводска, закупите продукты и заложите ещё час до
+        дома. Последний участок идёт по лесной дороге. От парковки до крыльца 80
+        метров.
+      </p>
+      <p>
+        Едете без машины? Укажите, когда прибывает ваш поезд, чтобы заранее
+        уточнить варианты трансфера и стоимость.
+      </p>
+      <button id="transfer" class="sun">Спросить о трансфере ↗</button>
+    </div>
+  </div>
+  <h2 class="guidehead">Перед <i>дорогой</i></h2>
   <details>
-    <summary>Как добраться до дома?</summary>
+    <summary>Можно ли приехать с ребёнком?</summary>
     <p>
-      От Петрозаводска около часа на машине. Последние пять километров проходят
-      по лесной дороге. Оставьте автомобиль у указателя MOSS и пройдите 80
-      метров до крыльца.
+      Дом рассчитан на двух гостей с одной общей кроватью. Отдельной детской
+      кроватки нет. Если планируете поездку с ребёнком, укажите возраст в заявке
+      и уточните условия размещения заранее.
     </p>
   </details>
   <details>
@@ -242,6 +281,30 @@
       кладовой у парковки и ещё раз пройтись вдоль озера.
     </p>
   </details>
+  <details>
+    <summary>Чем заняться в дождь?</summary>
+    <p>
+      Книжная полка у панорамного окна, настольные игры и кухня остаются в вашем
+      распоряжении. Можно добавить к поездке вечер в бане. На короткую прогулку
+      возьмите дождевики из прихожей.
+    </p>
+  </details>
+  <details>
+    <summary>Будут ли другие гости?</summary>
+    <p>
+      Дом сдаётся целиком для одного или двух человек. Во время проживания
+      причал и терраса только ваши. Для большой компании дополнительных спальных
+      мест нет.
+    </p>
+  </details>
+  <details>
+    <summary>Что с оплатой и отменой?</summary>
+    <p>
+      В расчёте указана стоимость всего дома. Баня оплачивается один раз за
+      сеанс. Свободные даты, предоплату и условия переноса нужно подтвердить у
+      хозяина до оплаты. Сохранение плана не закрепляет даты.
+    </p>
+  </details>
   <form id="stay">
     <div>
       06 &nbsp; / &nbsp; ПОЕЗДКА
@@ -256,7 +319,15 @@
         <option value="3500">+ 3 500 ₽</option>
       </select></label
     >
-    <output></output><button>Сохранить план поездки ↓</button
+    <label
+      >Гостей<select id="guests">
+        <option>1</option>
+        <option selected>2</option>
+      </select></label
+    ><output></output
+    ><button type="button" class="sun" id="book">
+      Уточнить свободные даты ↗</button
+    ><button>Сохранить план поездки ↓</button
     ><small>Демо-проект. Даты не бронируются.</small>
   </form>
   <script>
@@ -290,6 +361,7 @@
           [
             "MOSS · план поездки",
             start.value + " — " + end.value,
+            "Гостей " + guests.value,
             "Баня " + spa.selectedOptions[0].text,
             document.querySelector("output").value,
             "Демо без бронирования",
@@ -308,5 +380,9 @@
   </script>
   <script src="../three.js"></script>
   <script src="../world.js"></script>
+  <script src="texture.js"></script>
   <script src="water.js"></script>
+  <script src="../client.js"></script>
+  <script src="offer.js"></script>
+  <script src="../polish.js"></script>
 </html>

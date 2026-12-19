@@ -1,10 +1,18 @@
 const origins = [...document.querySelectorAll(".selector button")];
 function tasteLab() {
   origins.forEach((b, j) => b.setAttribute("aria-pressed", j === index));
-  const list = lots[index][4].split(/, | и /);
   document
-    .querySelectorAll(".aromas span")
-    .forEach((el, j) => (el.textContent = list[j]));
+    .querySelectorAll(".fruit img")
+    .forEach((el, j) => el.classList.toggle("show", j === index));
+  flavour.textContent = lots[index][4];
+  document.querySelectorAll(".profile meter").forEach(
+    (m, j) =>
+      (m.value = [
+        [4, 3, 4],
+        [1, 5, 4],
+        [5, 2, 3],
+      ][index][j]),
+  );
   farm.textContent = [
     "Ньери · Мытая обработка. Первый глоток ягодный и яркий. Когда кофе остывает, кислинка смягчается, а на языке остаётся медовая сладость.",
     "Кахамарка · В чашке много шоколада и немного жареного ореха. Молоко подчёркивает карамельную сладость.",

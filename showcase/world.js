@@ -6,9 +6,15 @@ try {
   renderer = new T.WebGLRenderer({
     alpha: true,
     antialias: true,
-    preserveDrawingBuffer: true,
+    preserveDrawingBuffer: false,
   });
-  renderer.setPixelRatio(Math.min(1.75, devicePixelRatio));
+  renderer.setPixelRatio(
+    Math.min(
+      1.5,
+      devicePixelRatio,
+      Math.sqrt(2350000 / (innerWidth * innerHeight)),
+    ),
+  );
   stage.prepend(renderer.domElement);
 } catch {
   stage.classList.add("still");
@@ -54,18 +60,33 @@ function run(size, update) {
   }
   new ResizeObserver(resize).observe(stage);
   resize();
-  let last = 0;
+  let last = 0,
+    elapsed = 0,
+    slow = 0,
+    samples = 0;
   function frame(t) {
     requestAnimationFrame(frame);
     if (
-      t - last < 24 ||
       stage.getBoundingClientRect().bottom < 0 ||
       stage.getBoundingClientRect().top > innerHeight
     )
       return;
+    // Reduce fill rate on slower devices, measuring consecutive visible frames.
+    if (renderer && last && t - last < 500) {
+      if (t - last > 32) slow++;
+      if (++samples === 40) {
+        if (slow > 27 && renderer.getPixelRatio() > 0.76)
+          renderer.setPixelRatio(
+            Math.max(0.75, renderer.getPixelRatio() * 0.78),
+          );
+        slow = samples = 0;
+      }
+    }
     const ease = reduced ? 1 : 1 - Math.exp(-(t - last) / 150);
+    const dt = reduced ? 0 : Math.min((t - last) / 1000, 0.055);
+    elapsed += dt;
     last = t;
-    update(reduced ? 0 : t / 1000, ease);
+    update(elapsed, ease, dt);
     renderer?.render(scene, camera);
   }
   requestAnimationFrame(frame);

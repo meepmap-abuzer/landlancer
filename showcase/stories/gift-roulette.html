@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gift Roulette — проект Lancer</title>
+    <meta
+      name="description"
+      content="В одном режиме человек следит за лентой предметов, в другом — за графиком. Я искал способ сохранить привычное расположение управления при каждой смене экрана."
+    />
+    <link rel="stylesheet" href="../../demos/interactive.css" />
+    <link rel="stylesheet" href="story.css" />
+    <link rel="stylesheet" href="../polish.css" />
+  </head>
+  <body style="--key: #c8a8ff">
+    <div id="progress"></div>
+    <nav class="bar">
+      <a id="home" href="/#works">✳ Lancer</a><a href="#read">История</a
+      ><a href="#try">Попробовать ↘</a>
+    </nav>
+    <header>
+      <div class="eyeline">04　/　04 　✳　 Telegram Mini App</div>
+      <h1>Gift Roulette</h1>
+      <div class="cover">
+        <img
+          src="../../assets/scenes/gift-roulette-cover.webp"
+          width="1536"
+          height="1024"
+          alt="Gift Roulette — обложка проекта"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </header>
+    <main>
+      <article id="read">
+        <div class="chapter">
+          <small>01　/　Задача</small>
+          <h2>Четыре режима с общей навигацией</h2>
+          <p>
+            В одном режиме человек следит за лентой предметов, в другом — за
+            графиком. Я искал способ сохранить привычное расположение управления
+            при каждой смене экрана.
+          </p>
+        </div>
+        <ol>
+          <li>Выбор режима</li>
+          <li>Состояние раунда</li>
+          <li>Общий профиль</li>
+        </ol>
+        <div class="chapter">
+          <small>02　/　Первый экран</small>
+          <h2>Где сейчас внимание</h2>
+          <p>
+            В разделе кейсов взгляд движется по горизонтальной ленте. В «Минах»
+            всё внимание занимает поле из 25 ячеек. Я оставил постоянными
+            профиль, баланс и переходы между разделами, а центр экрана отдал
+            текущему действию.
+          </p>
+          <p>
+            Состояния поля различаются визуально. После выбора ячейки её вид
+            меняется, а по завершении раунда результат остаётся на экране. Можно
+            спокойно увидеть, чем закончилась попытка.
+          </p>
+        </div>
+        <figure>
+          <button aria-label="Увеличить изображение">
+            <img
+              src="../../assets/case-visuals/gift-games.webp"
+              width="1440"
+              height="960"
+              loading="lazy"
+              decoding="async"
+              alt="Коллекция предметов и поле 5 × 5"
+            />
+          </button>
+          <figcaption>Коллекция предметов и поле 5 × 5　＋</figcaption>
+        </figure>
+        <blockquote>
+          При смене режима меняется действие. Дорогу к своим предметам заново
+          искать не приходится.
+        </blockquote>
+        <div class="chapter">
+          <small>03　/　Детали</small>
+          <h2>Два способа показать изменение</h2>
+          <p>
+            В «Апгрейде» важно одновременно видеть исходный и выбранный
+            предметы. Между ними я поставил круговой индикатор. В режиме с
+            графиком главное — изменение во времени, поэтому история отделена от
+            текущего значения.
+          </p>
+          <p>
+            События раунда приходят через WebSocket. После завершения можно
+            вернуться в профиль, посмотреть историю или открыть инвентарь. Во
+            всех четырёх режимах путь к этим разделам остаётся одинаковым.
+          </p>
+        </div>
+        <figure>
+          <button aria-label="Увеличить изображение">
+            <img
+              src="../../assets/case-visuals/gift-rounds.webp"
+              width="1440"
+              height="960"
+              loading="lazy"
+              decoding="async"
+              alt="Круговой индикатор и график раунда"
+            />
+          </button>
+          <figcaption>Круговой индикатор и график раунда　＋</figcaption>
+        </figure>
+        <div id="try" class="chapter">
+          <small>04　/　Интерактивное демо</small>
+          <h2>Проверьте сами</h2>
+          <p>
+            Переключите режимы и сравните, какие элементы остаются на месте.
+            Здесь используются только демонстрационные значения.
+          </p>
+        </div>
+      </article>
+      <div class="stage">
+        <div
+          class="product-demo"
+          data-product-demo="gift-roulette"
+          data-compact="false"
+          aria-busy="true"
+        >
+          Загружаю демо…
+        </div>
+      </div>
+    </main>
+    <footer>
+      <a class="contact" href="https://t.me/LancerManager"
+        >Обсудить похожий проект ↗</a
+      ><a href="loyalty.html" class="more"
+        ><small>Следующий проект</small><strong>12К ↗</strong></a
+      >
+    </footer>
+    <dialog id="zoom"><button aria-label="Закрыть">×</button></dialog>
+    <script src="story.js"></script>
+    <script src="demos.js"></script>
+    <script src="../polish.js"></script>
+  </body>
+</html>

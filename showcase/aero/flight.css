@@ -202,3 +202,50 @@ body.free #view {
     opacity: 0;
   }
 }
+main button,
+header small,
+footer {
+  transition:
+    opacity 0.42s,
+    visibility 0.42s;
+}
+body.flying main button,
+body.flying footer,
+body.flying header small {
+  opacity: 0;
+}
+aside:not([hidden]) {
+  animation: deliver 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes deliver {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+    rotate: -6deg;
+  }
+}
+section div:has([aria-pressed="true"]):after {
+  content: "✦";
+  position: absolute;
+  top: -18px;
+  right: 4%;
+  border: 4px double;
+  border-radius: 100%;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  font: 32px Georgia;
+  background: #fff2b0;
+  color: #a43614;
+  animation: mark 0.5s both;
+}
+@keyframes mark {
+  from {
+    opacity: 0;
+    transform: scale(2.4) rotate(-35deg);
+  }
+  65% {
+    transform: scale(0.88);
+  }
+}

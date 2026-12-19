@@ -4,6 +4,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>FORMA — наушники H1</title>
+  <link rel="stylesheet" href="../polish.css" />
   <style>
     * {
       box-sizing: border-box;
@@ -181,6 +182,7 @@
   <div id="parts">
     <main>
       <h1>FORMA</h1>
+      <div class="promise">Глушат гул в пути. До 32 ч с шумоподавлением.</div>
       <header>
         <b>((( H1 )))</b><small>ПОЛНОРАЗМЕРНЫЕ НАУШНИКИ</small
         ><a href="#spec">Характеристики ↓</a>
@@ -192,7 +194,7 @@
           ><button aria-label="Лаванда" style="--tone: #ada1db"></button>
         </nav>
         <small id="hint">↔ &nbsp; ПОТЯНИТЕ ДЛЯ ВРАЩЕНИЯ</small
-        ><button id="buy">Купить за 19 900 ₽</button>
+        ><button id="buy">Заказать · 19 900 ₽</button>
       </footer>
       <div class="inside">
         <b>40 мм　/　01</b
@@ -210,6 +212,16 @@
       Всего 245 граммов. Широкая дуга распределяет вес, а поворотные чашки
       подстраиваются под форму головы. Амбушюры можно снять и заменить.
     </p>
+  </article>
+  <article class="driver">
+    <div>
+      <small>АКУСТИКА　/　40 ММ</small>
+      <h2>Слой за слоем.</h2>
+      <p id="partInfo"></p>
+      <div id="chips">
+        <button>Сетка</button><button>Катушка</button><button>Мембрана</button>
+      </div>
+    </div>
   </article>
   <article class="audio">
     <small>03　/　ЗВУКОВАЯ КОМНАТА</small>
@@ -236,8 +248,9 @@
     <button id="quiet">С шумоподавлением</button>
     <p id="watt"></p>
   </article>
+  <div class="guide"><div class="questions"></div></div>
   <section id="spec">
-    <h2>Слышать паузы.</h2>
+    <h2>До покупки.</h2>
     <details open>
       <summary>01　Тишина в метро</summary>
       <p>
@@ -259,13 +272,32 @@
         сеткой каждой чашки стоит 40-миллиметровый динамик.
       </p>
     </details>
+    <details>
+      <summary>04　Подойдут ли для ноутбука?</summary>
+      <p>
+        Для беспроводного подключения понадобится Bluetooth. Если на ноутбуке
+        есть выход 3,5 мм, используйте комплектный кабель. Для смартфона без
+        аудиоразъёма удобнее беспроводное подключение.
+      </p>
+    </details>
+    <details>
+      <summary>05　Что делать, если давят?</summary>
+      <p>
+        Раздвиньте дугу так, чтобы вес приходился на макушку, а чашки полностью
+        охватывали уши. Если носите очки, лучше проверить посадку на примерке.
+        Укажите это в заявке.
+      </p>
+    </details>
+    <details>
+      <summary>06　Как получить и вернуть?</summary>
+      <p>
+        Укажите город и способ получения. Перед оплатой уточните у продавца
+        стоимость доставки, доступность примерки и сроки возврата. В цену 19 900
+        ₽ входит комплект без доставки.
+      </p>
+    </details>
+    <button id="fitting">Уточнить примерку ↗</button>
   </section>
-  <dialog>
-    <b>FORMA H1</b>
-    <p></p>
-    <p>Это демонстрация выбора комплектации. Заказ и оплата отключены.</p>
-    <button onclick="this.parentNode.close()">Продолжить просмотр</button>
-  </dialog>
   <script src="../three.js"></script>
   <script src="../world.js"></script>
   <script src="h1.js"></script>
@@ -277,7 +309,13 @@
       FORMA H1, защитный чехол, кабель USB-C для зарядки и аудиокабель 3,5 мм
       для подключения в самолёте.
     </p>
-    <button id="cart"></button> <a href="#">Сменить цвет ↑</a>
+    <div id="swatches">
+      <button>Апельсин</button><button>Графит</button><button>Лаванда</button>
+    </div>
+    <button id="cart"></button>
   </article>
   <script src="sound.js"></script>
+  <script src="../client.js"></script>
+  <script src="offer.js"></script>
+  <script src="../polish.js"></script>
 </html>

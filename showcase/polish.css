@@ -1,0 +1,163 @@
+:where(button, summary, a, select) {
+  transition:
+    background 0.28s,
+    color 0.28s,
+    box-shadow 0.3s,
+    translate 0.32s ease;
+  touch-action: manipulation;
+}
+@media (hover: hover) {
+  :where(button, a, summary):hover {
+    translate: 0 -2px;
+  }
+}
+:focus-visible {
+  outline: 3px solid #45a0ff;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+.guide {
+  padding: 10vh 6vw;
+  text-align: center;
+  overflow: hidden;
+  background: var(--quiz, #18191b);
+  color: var(--type, #fff);
+}
+.guide .questions {
+  max-width: 950px;
+  margin: auto;
+  min-height: 290px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+.guide h3 {
+  margin: 24px auto;
+  font: 600 clamp(31px, 4.8vw, 82px)/1 Arial;
+  letter-spacing: -0.055em;
+}
+.guide p {
+  max-width: 560px;
+  line-height: 1.55;
+  font-size: 17px;
+  margin: 0 auto 30px;
+  color: inherit;
+}
+.guide button,
+#request button {
+  padding: 15px 23px;
+  font: 600 15px Arial;
+  border-radius: 40px;
+  border: 0;
+  background: var(--action);
+  color: var(--on, #121212);
+  margin: 4px;
+  cursor: pointer;
+}
+.guide button:hover,
+#request button:hover {
+  box-shadow: 0 6px 25px #0002;
+  filter: brightness(1.09);
+}
+.guide .back,
+#request .edit {
+  background: transparent;
+  color: inherit;
+  font-weight: 400;
+}
+.count,
+.eyebrow {
+  letter-spacing: 0.13em;
+  font: 13px monospace;
+}
+html:has(#request[open]) {
+  overflow: hidden;
+}
+dialog#request {
+  width: min(92vw, 510px);
+  max-height: 91svh;
+  border: 0;
+  padding: clamp(22px, 4vw, 40px);
+  border-radius: 26px;
+  text-align: left;
+  background: var(--quiz, #18191b);
+  color: var(--type, #fff);
+  font: 15px Arial;
+}
+#request[open] {
+  animation: sheet 0.45s cubic-bezier(0.16, 0.88, 0.17, 1);
+}
+#request::backdrop {
+  background: #0009;
+  backdrop-filter: blur(10px);
+}
+@keyframes sheet {
+  from {
+    opacity: 0;
+    transform: translateY(38px) scale(0.96);
+  }
+}
+#request form:not([hidden]),
+#request label {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  text-align: left;
+  position: static;
+  width: 100%;
+  margin: 0;
+  pointer-events: auto;
+  font: 15px Arial;
+  color: inherit;
+}
+#request h3 {
+  font-size: clamp(32px, 3vw, 48px);
+  letter-spacing: -0.06em;
+  line-height: 1.02;
+  margin: 24px 0 16px;
+}
+#request .selection,
+#request pre {
+  font: 16px/1.45 Arial;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  padding: 14px 0;
+  border-top: 1px solid #8886;
+  margin-bottom: 8px;
+}
+#request input,
+#request textarea {
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  background: #8882;
+  border: 1px solid #8888;
+  border-radius: 11px;
+  color: inherit;
+  font: 16px Arial;
+  cursor: text;
+  resize: vertical;
+}
+#request .warning {
+  font: 13px/1.46 Arial;
+  margin-top: 16px;
+  opacity: 0.8;
+}
+#request .dismiss {
+  position: absolute;
+  right: 13px;
+  top: 10px;
+  padding: 3px 11px;
+  background: transparent;
+  color: inherit;
+  font-size: 25px;
+}

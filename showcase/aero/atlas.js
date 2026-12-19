@@ -1,3 +1,4 @@
+let spin = 0.52;
 let free = false;
 const pins = [...stage.querySelectorAll("button")],
   info = document.querySelector("aside"),
@@ -256,7 +257,7 @@ run(
     }
     if (free) reset.onclick();
   },
-  (t, ease) => {
+  (t, ease, dt) => {
     if (typeof fly !== "function") return;
     fly(t, ease);
     x += (tx - x) * ease;
@@ -279,8 +280,12 @@ run(
       poster.style.top = h / 2 - poster.height / 2 + y * u * z + "px";
       poster.style.transform = "scale(" + z + ")";
     }
-    blades.rotation.z += t ? (done[1] ? 0.087 : 0.009) : 0;
-    scope.rotation.z = done[2] ? -0.44 : -1.05 + Math.sin(t * 0.6) * 0.16;
+    spin += ((done[1] ? 3.35 : 0.52) - spin) * ease * 0.65;
+    blades.rotation.z += spin * dt;
+    scope.rotation.z +=
+      ((done[2] ? -0.44 : -1.05 + Math.sin(t * 0.6) * 0.16) -
+        scope.rotation.z) *
+      ease;
 
     isles.forEach((p, i) => {
       let [a, b] = coords[i];

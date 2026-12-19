@@ -86,12 +86,6 @@ function select(i) {
 }
 buttons.forEach((b, i) => (b.onclick = () => select(i)));
 select(0);
-const dialog = document.querySelector("dialog");
-buy.onclick = () => {
-  dialog.querySelector("p").textContent =
-    buttons[choice].ariaLabel + " · 1 шт. · 19 900 ₽";
-  dialog.showModal();
-};
 stage.onpointerdown = (e) => {
   if (e.target.tagName === "CANVAS") {
     last = e.x;

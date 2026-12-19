@@ -27,17 +27,7 @@ cycle.forEach(
     (b.onclick = () => {
       hour = i;
       cycle.forEach((c) => c.setAttribute("aria-pressed", c === b));
-      stage.style.background =
-        "linear-gradient(" +
-        sky[i] +
-        "," +
-        ["#f5d7ba", "#ffb365", "#314568"][i] +
-        " 58%," +
-        water[i] +
-        ")";
-      if (!renderer)
-        stage.style.background =
-          "linear-gradient(" + sky[i] + "aa,#0003),url(lake.webp) center/cover";
+      stage.dataset.time = i;
       timecopy.textContent = [
         "Вёсла лежат под навесом. В восемь утра с воды поднимается туман, и сосны на дальнем берегу будто парят.",
         "Проведите последние полчаса до темноты у причала. Свет за дальним мысом тянется до самого борта лодки.",
@@ -46,184 +36,85 @@ cycle.forEach(
     }),
 );
 cycle[0].click();
-const uniforms = {
-  clockTime: { value: 0 },
-  darkness: { value: 0 },
-  tint: { value: new T.Color(water[0]) },
-  sunX: { value: 0 },
+const tex = new T.TextureLoader().load(reflection);
+const params = {
+  photo: { value: tex },
+  time: { value: 0 },
+  ratio: { value: 1 },
+  hit: { value: new T.Vector3(-3, -3, -9) },
+  sunset: { value: 0 },
+  night: { value: 0 },
 };
-const lake = mesh(
-  scene,
-  new T.PlaneGeometry(90, 80, 120, 105),
-  new T.ShaderMaterial({
-    uniforms,
-    vertexShader: `varying vec3 pos;
-void main(){pos=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);}`,
-    fragmentShader: `varying vec3 pos;uniform float clockTime,sunX,darkness;uniform vec3 tint;
-float hash(vec2 p){return fract(sin(dot(mod(p,1000.),vec2(23.17,78.91)))*5843.71);}
-float noise(vec2 p){
- vec2 f=fract(p);p=floor(p);f=f*f*(3.-2.*f);
- return mix(mix(hash(p),hash(p+vec2(1,0)),f.x),mix(hash(p+vec2(0,1)),hash(p+vec2(1)),f.x),f.y);}
+const material = new T.ShaderMaterial({
+  uniforms: params,
+  vertexShader: `varying vec2 v;uniform float time;
+void main(){v=uv;vec3 p=position;p.z=.012*sin(uv.y*310.+time+sin(uv.x*25.));gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+  fragmentShader:
+    `varying vec2 v;uniform sampler2D photo;uniform float time,night,sunset,ratio;uniform vec3 hit;
 void main(){
- vec2 uv=pos.xz*vec2(1.7,6.);
- float t=clockTime*.72;
- float a=noise(uv+vec2(t,t*.47))+.6*noise(uv*2.4-vec2(t*.3,t))+.3*noise(uv*6.+t);
- if(pos.z < -12.) discard;
- float depth=smoothstep(-10.,14.,pos.z);
- float shine=exp(-abs(pos.x-sunX+.45*sin(pos.z*2.)+.54*(a-.9))*.99);
- vec3 col=tint*(.48+a*.58)*(1.36-depth)+vec3(.11,.12,.1)*(1.-depth);
- col+=vec3(1.,.66,.25)*shine*(.22+1.8*smoothstep(1.07,1.39,a));
- col+=vec3(.19)*smoothstep(1.32,1.61,a);
- gl_FragColor=vec4(mix(col,col*vec3(.11,.18,.4),darkness),1.);
- #include <colorspace_fragment>
-}`,
-  }),
-  0,
-  0,
-  1,
-);
-lake.rotation.x = -Math.PI / 2;
-const attr = lake.geometry.attributes.position;
-const sun = ball(
-  scene,
-  new T.MeshBasicMaterial({ color: 0xffe6af }),
-  0.66,
-  3,
-  2,
-  -12,
-);
-const boat = group(scene, 0, 0.15, 1);
-for (let j = -1; j <= 1; j++) {
-  const hull = mesh(
-    boat,
-    new T.SphereGeometry(1, 24, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
-    new T.MeshStandardMaterial({
-      color: j === 1 ? 0x391c16 : 0xba542c,
-      side: T.DoubleSide,
-    }),
-    0,
-    j * 0.06,
-    0,
-  );
-  hull.scale.set(1.63, 0.37, 0.53);
-  box(boat, 0xd78e50, 0.22, 0.07, 0.87, j * 0.64, 0.09, 0);
-}
-for (let s of [-1, 1])
-  box(boat, 0xd39456, 2.1, 0.07, 0.08, 0, 0.2, s * 0.26).rotation.y = s * 0.18;
-for (let j = 0; j < 175; j++) {
-  const x = (j - 87) * 0.41,
-    z = -8 - Math.random() * 7,
-    h = 0.55 + Math.random() * 0.92 + 0.32 * Math.cos(x * 0.69);
-  cyl(scene, j % 2 ? 0x173b38 : 0x224743, 0, 0.8, h, x, h / 2 - 0.07, z, 6);
-}
-for (let s of [-1, 1])
-  for (let j = 0; j < 11; j++) {
-    let x = s * (7 + j * 0.4),
-      z = 5 - j * 1.1;
-    cyl(scene, 0x151f1b, 0.12, 0.17, 6, x, 3, z);
-    for (let k = 0; k < 4; k++)
-      cyl(scene, 0x12322a, 0, 1.35 - 0.16 * k, 3, x, 2 + k, z, 8);
-  }
-let bugs = Array.from({ length: 44 }, () =>
-  mesh(
-    scene,
-    new T.IcosahedronGeometry(0.034),
-    new T.MeshBasicMaterial({ color: 0xffef91 }),
-  ),
-);
-const ripple = Array.from({ length: 4 }, () =>
-  mesh(
-    scene,
-    new T.RingGeometry(0.98, 1, 80),
-    new T.MeshBasicMaterial({
-      color: 0xfdfad6,
-      transparent: true,
-      side: T.DoubleSide,
-    }),
-  ),
-);
-let click = -20,
-  clock = 0,
-  aim = 0;
-stage.onpointermove = (e) => (aim = e.clientX / innerWidth - 0.5);
+vec2 s=vec2(min(1.,ratio/1.777),min(1.,1.777/ratio));
+vec2 p=(v-.5)*s+.5;
+float w=smoothstep(.435,.32,p.y)*smoothstep(.02,.135,p.y)*smoothstep(.035,.22,min(p.x,1.-p.x));
+float wave=sin(p.y*494.+time*2.+3.*sin(21.*p.x+time))+.48*sin(p.y*1012.-time*2.7+sin(63.*p.x-time));
+float age=time-hit.z;vec2 d=(v-hit.xy)*vec2(ratio,.5);float r=length(d);
+float ring=sin(187.*r-11.*age)*exp(-25.*abs(r-age*.115))*max(0.,1.-age*.37);
+p.y+=w*(.0028*wave+.024*ring);p.x+=.0018*w*sin(p.y*340.+time);
+float wind=smoothstep(.69,.94,p.y);p.x+=wind*.0035*sin(time*1.25+p.y*14.+sin(p.x*30.));
+vec3 c=texture2D(photo,p).rgb;
+c=mix(c*vec3(.88,1.,1.11),c*vec3(1.19,.88,.72),sunset);
+c=mix(c,vec3(.025,.056,.12)+c*vec3(.16,.29,.49),night);
+c+=w*(max(0.,ring)*.26+.021*wave);
+gl_FragColor=vec4(c,1.);}`.replace(
+      "smoothstep(.435,.32,p.y)",
+      "(1.-smoothstep(.32,.435,p.y))",
+    ),
+});
+camera.position.z = 4;
+mesh(scene, new T.PlaneGeometry(2, 2, 64, 96), material);
+let now = 0;
 stage.onpointerdown = (e) => {
-  if (e.target.tagName === "CANVAS") {
-    click = clock;
-    let v = new T.Vector3(
-        (2 * e.clientX) / stage.clientWidth - 1,
-        1 -
-          (2 * (e.clientY - stage.getBoundingClientRect().top)) /
-            stage.clientHeight,
-        0,
-      ).unproject(camera),
-      d = camera.getWorldDirection(new T.Vector3());
-    v.addScaledVector(d, -v.y / d.y);
-    ripple.forEach((r) => r.position.set(v.x, 0.1, v.z));
-  }
+  if (e.target.closest("button")) return;
+  let r = stage.getBoundingClientRect();
+  params.hit.value.set(
+    (e.clientX - r.left) / r.width,
+    Math.min(0.38, 1 - (e.clientY - r.top) / r.height),
+    now,
+  );
 };
+const sparks = Array.from({ length: 42 }, (_, i) =>
+  mesh(
+    scene,
+    new T.IcosahedronGeometry(0.004),
+    new T.MeshBasicMaterial({
+      color: i % 2 ? 0xffe98a : 0xfffce0,
+      transparent: true,
+    }),
+  ),
+);
 run(
   (w, h) => {
-    let r = 5.8;
-    Object.assign(camera, {
-      top: r,
-      bottom: -r,
-      left: (-r * w) / h,
-      right: (r * w) / h,
-    });
+    params.ratio.value = w / h;
+    Object.assign(camera, { top: 1, bottom: -1, left: -1, right: 1 });
   },
-  (t, e) => {
-    clock = t;
-    const progress = Math.min(
-      1,
-      Math.max(
-        0,
-        (-stage.parentElement.getBoundingClientRect().top /
-          stage.clientHeight) *
-          2,
-      ),
-    );
-    camera.position.set(3 * aim, 6.42 + progress * 1.3, 34);
-    camera.lookAt(0, 2.38, 0);
-    sun.position.x = Math.min(4, camera.right * 0.53);
-    sun.position.y = hour === 2 ? 2.02 : 1.82;
-    sun.material.color.setHex(hour === 2 ? 0xd4eaff : 0xffe6af);
-    uniforms.darkness.value = hour === 2 ? 1 : 0;
-    uniforms.clockTime.value = t;
-    uniforms.sunX.value = sun.position.x;
-    uniforms.tint.value.lerp(new T.Color(water[hour]), e);
-    light.position.set(2, 3, -8);
-    light.intensity = [2, 1.4, 0.15][hour];
-    rim.intensity = 0.45;
-    for (let j = 0; j < attr.count; j++)
-      attr.setZ(
-        j,
-        0.043 *
-          Math.sin(attr.getY(j) * 5 + t * 2 + Math.cos(attr.getX(j) * 2)) +
-          0.026 * Math.sin(attr.getX(j) * 3 + t),
+  (t, k) => {
+    now = t;
+    params.time.value = t;
+    for (const [key, n] of [
+      ["night", 2],
+      ["sunset", 1],
+    ])
+      params[key].value +=
+        ((hour === n ? 1 : 0) - params[key].value) * k * 0.32;
+    sparks.forEach((s, i) => {
+      s.position.set(
+        0.9 * Math.sin(i * 1.2 + t * 0.18),
+        -0.15 + 0.37 * Math.sin(i * 4.9 + t * 0.43),
+        0.2 + Math.cos(i) * 0.07,
       );
-    attr.needsUpdate = true;
-    boat.rotation.set(
-      0.07 * Math.sin(t * 2),
-      -0.38 + progress * 0.9,
-      0.04 * Math.cos(t * 2),
-    );
-    boat.position.x = Math.sin(t * 0.38) * 0.65;
-    bugs.forEach((m, j) => {
-      m.position.set(
-        6 * Math.sin(j * 35 + t * 0.25),
-        1.2 + Math.sin(j + t),
-        2 + 5 * Math.sin(j * 3),
-      );
-      m.scale.setScalar(
-        (hour === 2 ? 1.7 : 0.75) * (0.68 + 0.55 * Math.sin(t * 2 + j)),
-      );
-    });
-    ripple.forEach((r, j) => {
-      let life = t - click - j * 0.16;
-      r.rotation.x = -Math.PI / 2;
-      r.visible = life >= 0 && life < 2;
-      r.scale.setScalar(life * 1.75);
-      r.material.opacity = 0.6 - life * 0.3;
+      s.scale.x = 1 / params.ratio.value;
+      s.material.opacity =
+        (0.28 + 0.72 * params.night.value) *
+        Math.pow(0.5 + 0.5 * Math.sin(i + t * 2), 2);
     });
   },
 );

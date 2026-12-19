@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>12К — проект Lancer</title>
+    <meta
+      name="description"
+      content="Кэшбэк можно потратить на покупку, а баллы активности — на награды. Участнику важно сразу понять разницу. Владельцу бизнеса нужен другой взгляд на те же события."
+    />
+    <link rel="stylesheet" href="../../demos/interactive.css" />
+    <link rel="stylesheet" href="story.css" />
+    <link rel="stylesheet" href="../polish.css" />
+  </head>
+  <body style="--key: #64baff">
+    <div id="progress"></div>
+    <nav class="bar">
+      <a id="home" href="/#works">✳ Lancer</a><a href="#read">История</a
+      ><a href="#try">Попробовать ↘</a>
+    </nav>
+    <header>
+      <div class="eyeline">01　/　04 　✳　 Программа лояльности</div>
+      <h1>12К</h1>
+      <div class="cover">
+        <img
+          src="../../assets/scenes/loyalty-cover.webp"
+          width="1536"
+          height="1024"
+          alt="12К — обложка проекта"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </header>
+    <main>
+      <article id="read">
+        <div class="chapter">
+          <small>01　/　Задача</small>
+          <h2>Как показать два баланса и не запутать покупателя</h2>
+          <p>
+            Кэшбэк можно потратить на покупку, а баллы активности — на награды.
+            Участнику важно сразу понять разницу. Владельцу бизнеса нужен другой
+            взгляд на те же события.
+          </p>
+        </div>
+        <ol>
+          <li>Кэшбэк в рублях</li>
+          <li>Баллы за задания</li>
+          <li>Товары за баллы</li>
+        </ol>
+        <div class="chapter">
+          <small>02　/　Первый экран</small>
+          <h2>У кассы есть несколько секунд</h2>
+          <p>
+            Представьте очередь. Покупатель открывает Telegram одной рукой и
+            ищет карту. Поэтому на первом экране я собрал только то, что
+            пригодится у кассы. Рублёвый кэшбэк виден на карте, а QR-код
+            открывается отдельной кнопкой.
+          </p>
+          <p>
+            Задания живут ниже. У них свой счётчик, понятная единица измерения и
+            срок. Когда человек забирает ежедневный бонус, меняется прогресс
+            активности. Сумма кэшбэка остаётся прежней.
+          </p>
+        </div>
+        <figure>
+          <button aria-label="Увеличить изображение">
+            <img
+              src="../../assets/case-visuals/loyalty-member.webp"
+              width="1440"
+              height="960"
+              loading="lazy"
+              decoding="async"
+              alt="Карта, задания и магазин наград"
+            />
+          </button>
+          <figcaption>Карта, задания и магазин наград　＋</figcaption>
+        </figure>
+        <blockquote>
+          Карта нужна прямо сейчас. Задания пригодятся после покупки.
+        </blockquote>
+        <div class="chapter">
+          <small>03　/　Детали</small>
+          <h2>Что видит управляющий</h2>
+          <p>
+            Участника интересует конкретная покупка. Управляющий начинает с
+            другого вопроса — как часто люди возвращаются и что происходит со
+            средним чеком. Для этого я вынес сводные показатели в веб-кабинет.
+          </p>
+          <p>
+            Из сводки можно перейти к операциям и клиентам. Правила начислений и
+            рассылки находятся здесь же. Так сотрудники работают с программой, а
+            в телефоне покупателя остаются только нужные ему действия.
+          </p>
+        </div>
+        <figure>
+          <button aria-label="Увеличить изображение">
+            <img
+              src="../../assets/case-visuals/loyalty-business.webp"
+              width="1440"
+              height="960"
+              loading="lazy"
+              decoding="async"
+              alt="Кабинет бизнеса"
+            />
+          </button>
+          <figcaption>Кабинет бизнеса　＋</figcaption>
+        </figure>
+        <div id="try" class="chapter">
+          <small>04　/　Интерактивное демо</small>
+          <h2>Проверьте сами</h2>
+          <p>
+            Откройте QR-код карты, затем заберите ежедневный бонус. Обратите
+            внимание, какой из двух балансов изменился.
+          </p>
+        </div>
+      </article>
+      <div class="stage">
+        <div
+          class="product-demo"
+          data-product-demo="loyalty"
+          data-compact="false"
+          aria-busy="true"
+        >
+          Загружаю демо…
+        </div>
+      </div>
+    </main>
+    <footer>
+      <a class="contact" href="https://t.me/LancerManager"
+        >Обсудить похожий проект ↗</a
+      ><a href="maverick.html" class="more"
+        ><small>Следующий проект</small><strong>Maverick ↗</strong></a
+      >
+    </footer>
+    <dialog id="zoom"><button aria-label="Закрыть">×</button></dialog>
+    <script src="story.js"></script>
+    <script src="demos.js"></script>
+    <script src="../polish.js"></script>
+  </body>
+</html>

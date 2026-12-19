@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TailCare — проект Lancer</title>
+    <meta
+      name="description"
+      content="Когда потерялась собака, человеку нужен быстрый поиск по району. Когда семья выбирает питомца, ей нужно время на знакомство. Оба сценария начинаются на одной странице."
+    />
+    <link rel="stylesheet" href="../../demos/interactive.css" />
+    <link rel="stylesheet" href="story.css" />
+    <link rel="stylesheet" href="../polish.css" />
+  </head>
+  <body style="--key: #a1eaac">
+    <div id="progress"></div>
+    <nav class="bar">
+      <a id="home" href="/#works">✳ Lancer</a><a href="#read">История</a
+      ><a href="#try">Попробовать ↘</a>
+    </nav>
+    <header>
+      <div class="eyeline">03　/　04 　✳　 Веб-сервис и Telegram-бот</div>
+      <h1>TailCare</h1>
+      <div class="cover">
+        <img
+          src="../../assets/scenes/tailcare-cover.webp"
+          width="1536"
+          height="1024"
+          alt="TailCare — обложка проекта"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </header>
+    <main>
+      <article id="read">
+        <div class="chapter">
+          <small>01　/　Задача</small>
+          <h2>Три разных причины открыть один сайт</h2>
+          <p>
+            Когда потерялась собака, человеку нужен быстрый поиск по району.
+            Когда семья выбирает питомца, ей нужно время на знакомство. Оба
+            сценария начинаются на одной странице.
+          </p>
+        </div>
+        <ol>
+          <li>Выбор ситуации</li>
+          <li>Поиск по району</li>
+          <li>Контакт с автором</li>
+        </ol>
+        <div class="chapter">
+          <small>02　/　Первый экран</small>
+          <h2>С чего начать в тревожный момент</h2>
+          <p>
+            На главной я развёл действия по намерению. Тот, кто нашёл животное,
+            может сообщить об этом. Хозяин — перейти к объявлениям. А будущий
+            владелец — посмотреть, кто сейчас ищет дом.
+          </p>
+          <p>
+            Человек узнаёт свою ситуацию по короткой фразе. Дальше можно
+            уточнять детали. Такой порядок особенно важен с телефона, когда
+            одной рукой держишь поводок, а второй пытаешься заполнить форму.
+          </p>
+        </div>
+        <figure>
+          <button aria-label="Увеличить изображение">
+            <img
+              src="../../assets/case-visuals/tailcare-home.webp"
+              width="1440"
+              height="960"
+              loading="lazy"
+              decoding="async"
+              alt="Главная страница сервиса"
+            />
+          </button>
+          <figcaption>Главная страница сервиса　＋</figcaption>
+        </figure>
+        <blockquote>
+          Первая кнопка должна говорить на языке человека, который ищет своего
+          друга.
+        </blockquote>
+        <div class="chapter">
+          <small>03　/　Детали</small>
+          <h2>Поиск начинается с места</h2>
+          <p>
+            Для потерявшегося питомца город и район важнее длинной анкеты. В
+            каталоге я поставил рядом фотографию, категорию и место. Объявление
+            можно сохранить и вернуться к нему позже.
+          </p>
+          <p>
+            Новая публикация проходит через Telegram-бота и модерацию. Для
+            приютов и волонтёров есть отдельные профили с контактами. Так даже
+            человек, который пока не может взять животное, видит, чем помочь.
+          </p>
+        </div>
+        <figure>
+          <button aria-label="Увеличить изображение">
+            <img
+              src="../../assets/case-visuals/tailcare-catalog.webp"
+              width="1440"
+              height="960"
+              loading="lazy"
+              decoding="async"
+              alt="Каталог питомцев и фильтры"
+            />
+          </button>
+          <figcaption>Каталог питомцев и фильтры　＋</figcaption>
+        </figure>
+        <div id="try" class="chapter">
+          <small>04　/　Интерактивное демо</small>
+          <h2>Проверьте сами</h2>
+          <p>
+            Выберите питомца в каталоге, откройте его анкету и сохраните
+            объявление.
+          </p>
+        </div>
+      </article>
+      <div class="stage">
+        <div
+          class="product-demo"
+          data-product-demo="tailcare"
+          data-compact="false"
+          aria-busy="true"
+        >
+          Загружаю демо…
+        </div>
+      </div>
+    </main>
+    <footer>
+      <a class="contact" href="https://t.me/LancerManager"
+        >Обсудить похожий проект ↗</a
+      ><a href="gift-roulette.html" class="more"
+        ><small>Следующий проект</small><strong>Gift Roulette ↗</strong></a
+      >
+    </footer>
+    <dialog id="zoom"><button aria-label="Закрыть">×</button></dialog>
+    <script src="story.js"></script>
+    <script src="demos.js"></script>
+    <script src="../polish.js"></script>
+  </body>
+</html>

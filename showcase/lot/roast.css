@@ -30,83 +30,6 @@ article a {
   background: var(--ink);
   color: #fff7e2;
 }
-.wheel {
-  margin: 8vh auto;
-  width: min(60vw, 490px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  position: relative;
-  background: repeating-conic-gradient(
-    var(--ink) 0deg 0.45deg,
-    transparent 0.45deg 4deg
-  );
-  display: grid;
-  place-items: center;
-}
-.cup {
-  width: 93%;
-  height: 93%;
-  background:
-    radial-gradient(
-      circle,
-      #28130d,
-      #321504 43%,
-      #8d4616 46%,
-      #d99849 47%,
-      #fff5d5 48%,
-      white 52%,
-      #0001 53%,
-      transparent 55%
-    ),
-    var(--paper);
-  border-radius: 50%;
-  box-shadow:
-    0 12px 0 var(--ink),
-    0 25px 24px #32150429;
-}
-.cup:before {
-  content: "";
-  position: absolute;
-  left: 48%;
-  top: 30%;
-  border-radius: 100%;
-  border: 5px solid #fff3;
-  border-width: 5px 0 0;
-  width: 30%;
-  height: 35%;
-  transform: rotate(55deg);
-}
-.aromas {
-  position: absolute;
-  inset: 0;
-  animation: rotate 30s linear infinite;
-}
-.aromas span {
-  background: var(--ink);
-  color: white;
-  position: absolute;
-  font: bold clamp(14px, 2.4vw, 36px) Arial;
-  border-radius: 4em;
-  padding: 0.35em 0.72em;
-  animation: rotate 30s linear infinite reverse;
-}
-.aromas span:first-child {
-  top: -3%;
-  left: 28%;
-}
-.aromas span:nth-child(2) {
-  left: 72%;
-  top: 63%;
-}
-.aromas span:last-child {
-  right: 74%;
-  top: 63%;
-}
-@keyframes rotate {
-  to {
-    transform: rotate(360deg);
-  }
-}
 .roast {
   height: 100svh;
   min-height: 570px;
@@ -231,4 +154,186 @@ details p {
   .tape div {
     animation: none;
   }
+}
+:root {
+  --quiz: #221610;
+  --type: #fff2da;
+  --action: #ffc357;
+}
+.tin {
+  border-radius: 50% / 8%;
+  box-shadow:
+    0 36px 36px -12px #37100255,
+    inset 0 -7px #443735;
+  transition:
+    rotate 0.45s,
+    background 0.34s;
+  transform-style: flat;
+}
+.tin:before {
+  inset: -0.2% 0 auto;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    #a8a39f 0%,
+    #d1cdc6 51%,
+    #635953 54%,
+    #ece9e6 56%,
+    #908b84 61%,
+    #e0dbd9 65%,
+    #4c4542 69%,
+    transparent 71%
+  );
+  box-shadow:
+    0 3px #312c29,
+    0 6px #b8afa7,
+    0 9px #30241c;
+}
+.tin:after {
+  background: linear-gradient(
+    90deg,
+    #09010091,
+    #fff1 10%,
+    #fff4 21%,
+    transparent 47%,
+    #0002 68%,
+    #0006 88%,
+    #fff3 98%,
+    #0007
+  );
+  border-bottom: 5px solid #b5a99f;
+  pointer-events: none;
+}
+.tin label {
+  transform: none;
+}
+#choose {
+  background: var(--ink);
+  color: var(--paper);
+  --action: var(--paper);
+  --on: var(--ink);
+}
+#choose .back {
+  color: inherit;
+}
+.lab {
+  padding: 9vh 4vw;
+  background: #fff8e6;
+  color: #241915;
+}
+.fruit {
+  position: relative;
+  max-width: 1160px;
+  height: min(60vw, 62vh);
+  margin: 38px auto 26px;
+  overflow: hidden;
+  border-radius: 4vw;
+  background: var(--paper);
+}
+.fruit img {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.23) rotate(4deg);
+  opacity: 0;
+  transition:
+    opacity 0.55s,
+    transform 1.15s cubic-bezier(0.15, 0.83, 0.31, 1);
+}
+.fruit .show {
+  opacity: 1;
+  transform: none;
+}
+#flavour {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  translate: -50%;
+  font: 900 clamp(16px, 3vw, 40px) Arial;
+  letter-spacing: -0.06em;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 24px;
+  border-radius: 99px;
+  margin: 0;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+.profile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+  justify-content: center;
+}
+.profile meter {
+  display: block;
+  width: 145px;
+  height: 20px;
+  margin-top: 8px;
+}
+.profile meter::-webkit-meter-bar {
+  background: #e5ddcb;
+  border: 0;
+}
+.profile meter::-webkit-meter-optimum-value {
+  background: var(--ink);
+  transition: width 0.52s;
+}
+#portion {
+  font-size: 16px;
+  font-weight: 400;
+}
+.delivery details:first-child {
+  margin-bottom: 0;
+}
+.delivery h2 {
+  margin: 8vh auto;
+}
+#pick small {
+  display: block;
+}
+@media (max-width: 600px) {
+  .profile meter {
+    width: 80px;
+  }
+  .profile {
+    font-size: 12px;
+    gap: 12px;
+  }
+  .fruit {
+    height: 83vw;
+  }
+  .tin {
+    height: min(40svh, 79vw);
+  }
+  .price {
+    left: 69%;
+  }
+}
+.serve {
+  position: absolute;
+  bottom: 15%;
+  font: 600 clamp(13px, 1.35vw, 22px) Arial;
+  letter-spacing: -0.03em;
+}
+@media (max-height: 700px) {
+  .serve {
+    bottom: 16%;
+    font-size: 12px;
+  }
+  .tin {
+    height: 36svh;
+  }
+}
+.tin:after {
+  z-index: 1;
+}
+.tin label {
+  z-index: 1;
+}
+.tin svg {
+  max-height: 53%;
 }

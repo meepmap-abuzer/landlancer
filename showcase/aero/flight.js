@@ -128,7 +128,8 @@ for (const p of isles)
     );
     smoke.push(puff);
   }
-let progress = 0;
+let progress = 0,
+  smoothTrip = 0;
 function measureTrip() {
   progress =
     (scrollY + innerHeight * 0.5 - journey.offsetTop) /
@@ -154,7 +155,8 @@ function fly(t, ease) {
       v.style.top =
         h / 2 + (coords[i][1] + y - [3.1, 2.4, 3.55][i]) * u * z + "px";
     });
-  const s = free ? 0 : Math.min(4, Math.max(0, progress));
+  smoothTrip += (progress - smoothTrip) * ease;
+  const s = free ? 0 : Math.min(4, Math.max(0, smoothTrip));
   const phone = mobile || w < 721,
     night = Math.min(1, Math.max(0, s - 1.85));
   document.body.classList.toggle("flying", s > 0.36);
@@ -162,12 +164,12 @@ function fly(t, ease) {
   if (!free && s > 0) {
     const focus = coords.map(([a, b], i) => [
       -a + (phone ? 0 : (((i === 1 ? -1 : 1) * w) / u) * 0.123),
-      -b - (phone ? 1.84 : 0.56),
-      phone ? 1.34 : 1.57,
+      -b - (phone ? 1.52 : -0.56),
+      phone ? 1.23 : 1.47,
     ]);
     const stops = [[0, 0, 1], ...focus, [0, 0, 0.87]],
       j = Math.min(3, Math.floor(s)),
-      f = Math.min(1, Math.max(0, (s - j - 0.22) / 0.56)),
+      f = Math.min(1, Math.max(0, (s - j - 0.12) / 0.76)),
       k = f * f * (3 - 2 * f);
     [tx, ty, target] = stops[j].map((v, i) => v + (stops[j + 1][i] - v) * k);
   }
@@ -177,11 +179,18 @@ function fly(t, ease) {
   }
   light.intensity = 2.4 - night * 1.6;
   beam.visible = done[0];
+  beam.scale.x += ((done[0] ? 1 : 0.01) - beam.scale.x) * ease;
   beam.rotation.y = t * 1.8;
   constellation.visible = done[2];
+  constellation.scale.setScalar(
+    constellation.scale.x +
+      ((done[2] ? 1 : 0.01) - constellation.scale.x) * ease,
+  );
   air.position.set(
-    free ? 3 + Math.sin(t * 0.27) : -tx + 2.55 + 0.53 * Math.cos(t * 0.43),
-    ty / 0.864 + 1.6 + Math.cos(t * 0.75) * 0.57,
+    free
+      ? 3 + Math.sin(t * 0.27)
+      : -x + (phone ? 2.45 : 3.98) + 0.32 * Math.cos(t * 0.43),
+    y / 0.864 + 1.6 + Math.cos(t * 0.75) * 0.57,
     1.5,
   );
   birds.forEach((p, i) => {
@@ -247,3 +256,52 @@ const fallbackFx = pins.map((_, i) => {
   if (!renderer) stage.append(el);
   return el;
 });
+// Bake static triangles into one coloured buffer per island, in island space.
+function bake(root, skip) {
+  const vertices = [],
+    colors = [],
+    normals = [],
+    parts = [];
+  root.updateWorldMatrix(true, true);
+  const inverse = root.matrixWorld.clone().invert();
+  function collect(node) {
+    if (skip.includes(node)) return;
+    if (node.isMesh && !node.material.transparent) {
+      const g = node.geometry.index
+        ? node.geometry.toNonIndexed()
+        : node.geometry.clone();
+      g.applyMatrix4(
+        new T.Matrix4().multiplyMatrices(inverse, node.matrixWorld),
+      );
+      const { position, normal } = g.attributes;
+      for (let i = 0; i < position.count; i++) {
+        vertices.push(position.getX(i), position.getY(i), position.getZ(i));
+        normals.push(normal.getX(i), normal.getY(i), normal.getZ(i));
+        colors.push(...node.material.color.toArray());
+      }
+      parts.push(node);
+      g.dispose();
+    }
+    node.children.forEach(collect);
+  }
+  collect(root);
+  for (const m of parts) {
+    m.removeFromParent();
+    m.geometry.dispose();
+    m.material.dispose();
+  }
+  const g = new T.BufferGeometry();
+  for (const [name, array] of Object.entries({
+    position: vertices,
+    normal: normals,
+    color: colors,
+  }))
+    g.setAttribute(name, new T.Float32BufferAttribute(array, 3));
+  mesh(root, g, new T.MeshStandardMaterial({ vertexColors: true }));
+}
+if (renderer) {
+  isles.forEach((p) => bake(p, [scope, blades, beam, constellation, ...drops]));
+  bake(blades, []);
+  bake(air, []);
+  clouds.forEach((g) => bake(g, []));
+}

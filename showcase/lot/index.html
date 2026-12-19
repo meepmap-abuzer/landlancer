@@ -4,6 +4,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>LOT — обжарочная кофе</title>
+  <link rel="stylesheet" href="../polish.css" />
   <style>
     * {
       box-sizing: border-box;
@@ -104,6 +105,7 @@
     }
     .tin:before {
       bottom: 84%;
+      border-radius: 50%;
       background: radial-gradient(
         ellipse,
         #888,
@@ -246,7 +248,7 @@
   <header>
     <nav>
       <b>LOT✳</b><span>КОФЕ МАЛЫМИ ПАРТИЯМИ</span
-      ><a href="#pick">Подобрать зерно ↓</a>
+      ><a href="#choose">Подобрать зерно ↓</a>
     </nav>
     <h1></h1>
     <div class="tin">
@@ -262,6 +264,7 @@
       ></label>
     </div>
     <div class="price"></div>
+    <div class="serve">250 г　·　помол на выбор</div>
     <footer>
       <button id="prev" aria-label="Предыдущий сорт">←</button><span></span
       ><button id="next" aria-label="Следующий сорт">→</button>
@@ -269,15 +272,24 @@
   </header>
   <div class="tape"><div></div></div>
   <link rel="stylesheet" href="roast.css" />
+  <div class="guide" id="choose"><div class="questions"></div></div>
   <article class="lab">
     <div class="stamp">01 / ЛАБОРАТОРИЯ ВКУСА</div>
     <h2>Что в чашке?</h2>
     <div class="selector">
       <button>Кения</button><button>Перу</button><button>Руанда</button>
     </div>
-    <div class="wheel">
-      <div class="cup"></div>
-      <div class="aromas"><span></span><span></span><span></span></div>
+    <div class="fruit">
+      <img src="berry.webp" alt="Вишня и мёд" /><img
+        src="cocoa.webp"
+        alt="Шоколад и фундук"
+      /><img src="lime.webp" alt="Лайм и грейпфрут" />
+      <h3 id="flavour"></h3>
+    </div>
+    <div class="profile">
+      <div>Кислотность <meter min="0" max="5"></meter></div>
+      <div>Плотность <meter min="0" max="5"></meter></div>
+      <div>Сладость <meter min="0" max="5"></meter></div>
     </div>
     <p id="farm"></p>
     <a href="#pick">Хочу этот сорт ↓</a>
@@ -309,7 +321,7 @@
     <p id="processText"></p>
   </article>
   <article class="brew">
-    <div class="stamp">04 / ДОМАШНЯЯ БАРИСТА</div>
+    <div class="stamp">04 / ДОМАШНЯЯ КОФЕЙНЯ</div>
     <h2>Время варить.</h2>
     <div class="method">
       <button>Воронка</button> <button>Френч-пресс</button>
@@ -335,6 +347,7 @@
         <option>Для турки</option>
         <option>Для фильтра</option>
         <option>Для эспрессо</option>
+        <option>Для френч-пресса</option>
       </select>
     </div>
     <div class="row">
@@ -345,6 +358,7 @@
         <option>4</option>
       </select>
     </div>
+    <p id="portion"></p>
     <button id="buy"></button><output id="order"></output
     ><small>Демо обжарочной · без оплаты и доставки</small>
   </main>
@@ -436,6 +450,22 @@
     show(0);
   </script>
   <article class="delivery">
+    <details>
+      <summary>Если у меня нет кофемолки?</summary>
+      <p>
+        Выбери помол под свой способ заваривания. Для турки нужен самый мелкий,
+        для воронки средний, а для френч-пресса крупный. Подготовим зерно перед
+        отправкой.
+      </p>
+    </details>
+    <details>
+      <summary>Сколько стоит доставка?</summary>
+      <p>
+        В сумме заказа учтён только кофе. Укажи город в заявке, чтобы уточнить
+        стоимость и срок до подтверждения. Для первой пробы можно взять одну
+        банку.
+      </p>
+    </details>
     <h2>Из ростера<br />к тебе.</h2>
     <details open>
       <summary>Когда отправляете кофе?</summary>
@@ -461,4 +491,7 @@
     <a href="#">LOT✳　Наверх ↑</a>
   </article>
   <script src="roast.js"></script>
+  <script src="../client.js"></script>
+  <script src="offer.js"></script>
+  <script src="../polish.js"></script>
 </html>

@@ -108,99 +108,324 @@ summary {
 details p {
   margin-left: 0;
 }
-#bug {
-  position: relative;
-  margin: 5vh auto;
-  width: min(70vw, 510px);
-  height: 260px;
-  perspective: 500px;
-  transform: rotate(-18deg);
-  filter: drop-shadow(12px 34px 11px #2344);
+:root {
+  --quiz: #122823;
+  --type: #fff9de;
+  --action: #e7bc70;
+  --on: #162c25;
 }
-#bug b {
-  position: absolute;
-  top: 15%;
-  bottom: 0;
-  left: 48%;
-  width: 4%;
-  border-radius: 60% 60% 100% 100%;
-  background:
-    repeating-linear-gradient(#14302d 0 2px, transparent 3px 14px),
-    linear-gradient(90deg, #153f38, #66b8a7, #132d37);
+body {
+  background: #10231f;
+  color: #f5efd7;
 }
-#bug b:before {
-  content: "";
-  position: absolute;
-  top: -9px;
-  left: -42%;
-  width: 180%;
-  aspect-ratio: 1.6;
-  border-radius: 48%;
-  background: radial-gradient(#224232, #122);
+#river,
+#river.still {
+  background: url(wildlake.webp) center/cover;
 }
-#bug i {
-  position: absolute;
-  left: 50%;
-  width: 50%;
-  height: 19%;
-  top: 19%;
-  background:
-    repeating-linear-gradient(45deg, #45675244 0 1px, transparent 1px 5px),
-    linear-gradient(#409c9466, #cefaff55, #8aba9f99);
-  border: 1px solid #49726277;
-  border-radius: 100% 28% 80% 10%;
-  transform-origin: left center;
-  animation: flutter 0.24s ease-in-out infinite alternate;
+#river.still[data-time="2"] {
+  background-image: linear-gradient(#021735bc, #001c33c9), url(wildlake.webp);
 }
-#bug i:nth-child(even) {
-  scale: -1 1;
-}
-#bug i:nth-child(n + 3) {
-  top: 25%;
-  rotate: 19deg;
-  animation-delay: -0.1s;
-  width: 42%;
-}
-@keyframes flutter {
-  to {
-    transform: rotateY(-48deg);
-  }
-}
-@media (max-width: 600px) {
-  .sky h2 {
-    margin: 18px auto;
-  }
-  .wood p {
-    min-height: 125px;
-  }
-  #bug {
-    height: 180px;
-  }
-  .times button,
-  #route button {
-    padding: 11px 15px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #bug i {
-    animation: none;
-  }
+#river.still[data-time="1"] {
+  background-image: linear-gradient(#e4691633, #51210c22), url(wildlake.webp);
 }
 .sky {
   pointer-events: none;
+  top: 5%;
+  text-shadow: 0 2px 12px #000;
 }
-#river.still:after {
+.sky h2 {
+  margin: 18px auto;
+}
+.sky p {
+  font-size: clamp(14px, 1.2vw, 20px);
+}
+.sun,
+#book,
+nav button,
+#steam {
+  display: inline-block;
+  background: var(--action);
+  border: 0;
+  border-radius: 4em;
+  padding: 16px 25px;
+  color: #192f25;
+  margin: 14px auto;
+}
+#rate {
+  position: absolute;
+  bottom: 17%;
+  left: 50%;
+  translate: -50%;
+  width: max-content;
+  border-bottom: 1px solid;
+  padding: 7px;
+  text-shadow: 0 1px 5px #000;
+}
+#house,
+.insidehome {
+  padding: 9vh 6%;
+  background: radial-gradient(ellipse at top, #2b4535, #10231f);
+}
+.amenities {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding: 4vh 5% 11vh;
+}
+.amenities em {
+  display: block;
+  color: #e7bc70;
+  font: italic clamp(34px, 4vw, 70px) Georgia;
+  letter-spacing: -0.05em;
+  margin-bottom: 12px;
+}
+.guide {
+  background:
+    linear-gradient(#081d19a8, #051612ad),
+    url(forest.webp) center 80% / cover;
+}
+.guide h3,
+#request h3 {
+  font-family: Georgia;
+  font-weight: 400;
+}
+figure,
+.heat {
+  margin: 0;
+  width: 100%;
+}
+.journal {
+  background: radial-gradient(ellipse at 30% 60%, #334525, #11211c);
+}
+#macro {
+  display: block;
+  margin: auto;
+  position: relative;
+  width: min(93%, 1040px);
+  aspect-ratio: 1.75;
+  border-radius: 50% / 49%;
+  background: url(azure.webp) center / 100% auto;
+  transition:
+    background-size 1.2s cubic-bezier(0.15, 0.83, 0.2, 1),
+    border-radius 1s;
+  cursor: zoom-in;
+}
+#macro[aria-pressed="true"] {
+  background-size: 169%;
+  background-position: 30% 43%;
+  cursor: zoom-out;
+  border-radius: 30px;
+}
+#macro span {
+  position: absolute;
+  bottom: 7%;
+  left: 50%;
+  translate: -50%;
+  padding: 10px 18px;
+  border-radius: 40px;
+  background: #10231fbb;
+  color: white;
+  white-space: nowrap;
+}
+.guidehead {
+  margin: 11vh auto 5vh;
+}
+details {
+  border-color: #e4e6d951;
+}
+details p {
+  color: #c6d3bf;
+}
+#stay {
+  margin: 9vh auto 0;
+  background:
+    linear-gradient(#06181788, #061817e6),
+    url(lake.webp) center/cover;
+}
+#stay select,
+#stay input {
+  background: #122823dd;
+  color: #fff9de;
+  color-scheme: dark;
+  max-width: 95vw;
+}
+#stay button {
+  margin: 0;
+}
+#stay output,
+#stay small {
+  width: 100%;
+}
+#stay button:not(.sun) {
+  color: ivory;
+  background: #09201bb8;
+  border: 1px solid;
+}
+.wood,
+.heat,
+header,
+#river,
+figure {
+  isolation: isolate;
+}
+.heat:before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle, #fff374 1px, transparent 3px) 25%
-    35%/197px 177px;
-  animation: swarm 5s infinite alternate ease-in-out;
+  background: radial-gradient(ellipse at 30% 60%, #fff2, transparent 40%);
+  animation: fog 9s infinite alternate;
 }
-@keyframes swarm {
+@keyframes fog {
   to {
-    transform: translate(4%, 6%);
-    opacity: 0.28;
+    translate: 18% -30%;
+    scale: 1.3;
+  }
+}
+.moth,
+.dust {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  animation: drift var(--dur) ease-in-out infinite alternate;
+  animation-delay: var(--lag);
+}
+.dust {
+  width: 4px;
+  height: 4px;
+  border-radius: 100%;
+  background: #ffdf8a;
+  box-shadow: 0 0 9px 3px #ffd66088;
+}
+.moth {
+  width: 2px;
+  height: 13px;
+  border-radius: 50%;
+  background: #493327;
+  perspective: 70px;
+  rotate: -24deg;
+}
+.moth:after,
+.moth:before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -8px;
+  width: 16px;
+  height: 24px;
+  border-radius: 70% 27% 84% 38%;
+  background: radial-gradient(
+    ellipse at 28% 25%,
+    #fff9c9 5%,
+    #553723 10%,
+    #ecaa4a 18%,
+    #f7d593 57%,
+    #352114 65%
+  );
+  transform-origin: right;
+  animation: beat 0.18s ease-in-out infinite alternate;
+}
+.moth:after {
+  scale: -1 1;
+}
+@keyframes beat {
+  to {
+    transform: rotateY(79deg);
+  }
+}
+@keyframes drift {
+  0% {
+    translate: -4vw 13vh;
+    opacity: 0.25;
+  }
+  45% {
+    translate: 4vw -3vh;
+    opacity: 0.95;
+  }
+  100% {
+    translate: -3vw -18vh;
+    opacity: 0.42;
+    rotate: 30deg;
+  }
+}
+@media (max-width: 620px) {
+  .times button,
+  #route button {
+    padding: 10px 14px;
+  }
+  .sky h2 {
+    font-size: 37px;
+  }
+  .wood p {
+    min-height: 120px;
+  }
+  .amenities {
+    display: grid;
+  }
+  .guidehead {
+    font-size: 37px;
+  }
+  #macro {
+    width: 100%;
+    aspect-ratio: 1.25;
+    background-size: 128%;
+    border-radius: 40%;
+  }
+  #stay label {
+    font-size: 14px;
+  }
+}
+.directions {
+  padding: 10vh 6%;
+  background:
+    linear-gradient(90deg, #0d241dd9, #0d241d55),
+    url(forest.webp) center 82% / cover;
+}
+.directions > div {
+  max-width: 760px;
+  text-align: left;
+}
+.directions p {
+  margin-left: 0;
+}
+#top:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 24%;
+  background: repeating-linear-gradient(
+    175deg,
+    transparent 0 6px,
+    #ffdf900d 8px,
+    transparent 10px
+  );
+  mask-image: radial-gradient(ellipse, #000, transparent 68%);
+  animation: glow 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes glow {
+  from {
+    transform: translateX(-13%) scaleY(0.95);
+  }
+  to {
+    transform: translateX(10%) scaleY(1.3);
+  }
+}
+@media (max-width: 540px) {
+  #stay {
+    padding-inline: 6%;
+  }
+  #stay label {
+    width: calc(50% - 10px);
+  }
+  #stay input,
+  #stay select {
+    width: 100%;
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+  .directions h2 {
+    font-size: 38px;
   }
 }

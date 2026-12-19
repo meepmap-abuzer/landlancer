@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Maverick — проект Lancer</title>
+    <meta
+      name="description"
+      content="Покупка уже состоялась. Что заставит человека достать телефон, отсканировать код и вернуться в приложение завтра? Я собрал этот путь вокруг понятной награды за каждое действие."
+    />
+    <link rel="stylesheet" href="../../demos/interactive.css" />
+    <link rel="stylesheet" href="story.css" />
+    <link rel="stylesheet" href="../polish.css" />
+  </head>
+  <body style="--key: #ff8267">
+    <div id="progress"></div>
+    <nav class="bar">
+      <a id="home" href="/#works">✳ Lancer</a><a href="#read">История</a
+      ><a href="#try">Попробовать ↘</a>
+    </nav>
+    <header>
+      <div class="eyeline">02　/　04 　✳　 Telegram Mini App</div>
+      <h1>Maverick</h1>
+      <div class="cover">
+        <img
+          src="../../assets/scenes/maverick-cover.webp"
+          width="1536"
+          height="1024"
+          alt="Maverick — обложка проекта"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </header>
+    <main>
+      <article id="read">
+        <div class="chapter">
+          <small>01　/　Задача</small>
+          <h2>Путь от кода на упаковке до мерча</h2>
+          <p>
+            Покупка уже состоялась. Что заставит человека достать телефон,
+            отсканировать код и вернуться в приложение завтра? Я собрал этот
+            путь вокруг понятной награды за каждое действие.
+          </p>
+        </div>
+        <ol>
+          <li>Активация QR</li>
+          <li>Ключи и задания</li>
+          <li>Мерч за баллы</li>
+        </ol>
+        <div class="chapter">
+          <small>02　/　Первый экран</small>
+          <h2>У камеры есть запасной путь</h2>
+          <p>
+            Блик на упаковке или запрет на доступ к камере могут прервать
+            знакомство с продуктом. Поэтому рядом со сканером сразу виден ручной
+            ввод. Оба пути ведут к одной проверке кода.
+          </p>
+          <p>
+            После активации участник видит обновлённый баланс. У каждого кода
+            одна активация. Если попытаться использовать его повторно, важно
+            объяснить причину отказа и оставить возможность ввести следующий.
+          </p>
+        </div>
+        <figure>
+          <button aria-label="Увеличить изображение">
+            <img
+              src="../../assets/case-visuals/maverick-activation.webp"
+              width="1440"
+              height="960"
+              loading="lazy"
+              decoding="async"
+              alt="Активация кода и награды"
+            />
+          </button>
+          <figcaption>Активация кода и награды　＋</figcaption>
+        </figure>
+        <blockquote>
+          После сканирования человеку должно быть ясно, что он получил и где это
+          найти.
+        </blockquote>
+        <div class="chapter">
+          <small>03　/　Детали</small>
+          <h2>Что делать с баллами</h2>
+          <p>
+            В магазине я показал стоимость мерча в тех же баллах, которые
+            человек получает за действия. Теперь можно сравнить остаток с ценой
+            вещи и решить, стоит ли пройти ещё одно задание.
+          </p>
+          <p>
+            Серия посещений показывает уже пройденный путь. В профиле
+            сохраняются достижения и заказы, а синхронизация с МойСклад
+            связывает витрину с остатками. Пользователь может проверить статус
+            заказа внутри Mini App.
+          </p>
+        </div>
+        <figure>
+          <button aria-label="Увеличить изображение">
+            <img
+              src="../../assets/case-visuals/maverick-engagement.webp"
+              width="1440"
+              height="960"
+              loading="lazy"
+              decoding="async"
+              alt="Ежедневные задания и магазин"
+            />
+          </button>
+          <figcaption>Ежедневные задания и магазин　＋</figcaption>
+        </figure>
+        <div id="try" class="chapter">
+          <small>04　/　Интерактивное демо</small>
+          <h2>Проверьте сами</h2>
+          <p>
+            Откройте рулетку и используйте ключ. После вращения проверьте, где
+            сохранилась награда.
+          </p>
+        </div>
+      </article>
+      <div class="stage">
+        <div
+          class="product-demo"
+          data-product-demo="maverick"
+          data-compact="false"
+          aria-busy="true"
+        >
+          Загружаю демо…
+        </div>
+      </div>
+    </main>
+    <footer>
+      <a class="contact" href="https://t.me/LancerManager"
+        >Обсудить похожий проект ↗</a
+      ><a href="tailcare.html" class="more"
+        ><small>Следующий проект</small><strong>TailCare ↗</strong></a
+      >
+    </footer>
+    <dialog id="zoom"><button aria-label="Закрыть">×</button></dialog>
+    <script src="story.js"></script>
+    <script src="demos.js"></script>
+    <script src="../polish.js"></script>
+  </body>
+</html>
