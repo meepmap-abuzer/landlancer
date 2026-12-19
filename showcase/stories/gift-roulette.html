@@ -3,141 +3,288 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Gift Roulette — проект Lancer</title>
+    <title>Gift Roulette — Четыре режима. Один инвентарь. · Lancer</title>
     <meta
       name="description"
-      content="В одном режиме человек следит за лентой предметов, в другом — за графиком. Я искал способ сохранить привычное расположение управления при каждой смене экрана."
+      content="Четыре способа показать ход раунда и результат в одном приложении Telegram."
     />
     <link rel="stylesheet" href="../../demos/interactive.css" />
     <link rel="stylesheet" href="story.css" />
-    <link rel="stylesheet" href="../polish.css" />
   </head>
-  <body style="--key: #c8a8ff">
+  <body class="gift-roulette">
     <div id="progress"></div>
-    <nav class="bar">
-      <a id="home" href="/#works">✳ Lancer</a><a href="#read">История</a
-      ><a href="#try">Попробовать ↘</a>
+    <nav class="bar" aria-label="Навигация по проекту">
+      <a id="home" href="/#works"><b>✳</b> Lancer</a><a href="#read">Разбор</a
+      ><a href="#design">Интерфейс</a><a href="#try">Открыть демо ↗</a>
     </nav>
-    <header>
-      <div class="eyeline">04　/　04 　✳　 Telegram Mini App</div>
-      <h1>Gift Roulette</h1>
-      <div class="cover">
-        <img
-          src="../../assets/scenes/gift-roulette-cover.webp"
-          width="1536"
-          height="1024"
-          alt="Gift Roulette — обложка проекта"
-          loading="eager"
-          decoding="async"
-        />
+    <header class="hero">
+      <div class="plasma"></div>
+      <h1><span>Gift</span> <span>Roulette</span></h1>
+      <img
+        class="twin"
+        width="760"
+        height="620"
+        src="media/hero-phone-cluster-v4.webp"
+        alt="Два экрана приложения Gift Roulette"
+        loading="eager"
+        decoding="async"
+      />
+      <div class="comets" aria-hidden="true"></div>
+      <div class="signature">
+        <div>
+          <small>04 / 04　·　Telegram Mini App</small>
+          <p>Четыре режима. Один инвентарь.</p>
+        </div>
+        <a href="#read" aria-label="Читать статью">↓</a>
       </div>
     </header>
     <main>
       <article id="read">
-        <div class="chapter">
-          <small>01　/　Задача</small>
-          <h2>Четыре режима с общей навигацией</h2>
+        <div class="copy" data-enter>
+          <small>Gift Roulette　 /　Telegram Mini App</small>
+          <h2>Куда смотрит игрок <em>после нажатия?</em></h2>
           <p>
-            В одном режиме человек следит за лентой предметов, в другом — за
-            графиком. Я искал способ сохранить привычное расположение управления
-            при каждой смене экрана.
+            В «Кейсах» взгляд следует за движущейся лентой. В «Минах» остаётся
+            на одной клетке. В «Краше» бежит за линией графика. Если выводить
+            результат в одном и том же углу, его придётся каждый раз искать.
+          </p>
+          <p>
+            Я оставил профиль и нижнюю навигацию на привычных местах. А для
+            каждого режима отдельно решил, где показать выбор, ход раунда и его
+            финал.
           </p>
         </div>
-        <ol>
-          <li>Выбор режима</li>
-          <li>Состояние раунда</li>
-          <li>Общий профиль</li>
-        </ol>
-        <div class="chapter">
-          <small>02　/　Первый экран</small>
-          <h2>Где сейчас внимание</h2>
-          <p>
-            В разделе кейсов взгляд движется по горизонтальной ленте. В «Минах»
-            всё внимание занимает поле из 25 ячеек. Я оставил постоянными
-            профиль, баланс и переходы между разделами, а центр экрана отдал
-            текущему действию.
-          </p>
-          <p>
-            Состояния поля различаются визуально. После выбора ячейки её вид
-            меняется, а по завершении раунда результат остаётся на экране. Можно
-            спокойно увидеть, чем закончилась попытка.
-          </p>
-        </div>
-        <figure>
-          <button aria-label="Увеличить изображение">
-            <img
-              src="../../assets/case-visuals/gift-games.webp"
-              width="1440"
-              height="960"
-              loading="lazy"
-              decoding="async"
-              alt="Коллекция предметов и поле 5 × 5"
-            />
-          </button>
-          <figcaption>Коллекция предметов и поле 5 × 5　＋</figcaption>
+        <section id="design" class="arcade">
+          <div class="switch" data-switch>
+            <div class="choices">
+              <button aria-pressed="true">Кейсы</button
+              ><button aria-pressed="false">Мины</button
+              ><button aria-pressed="false">Апгрейд</button
+              ><button aria-pressed="false">Краш</button>
+            </div>
+            <div class="panel">
+              <div class="plate">
+                <button
+                  type="button"
+                  class="inspect"
+                  aria-label="Увеличить — Лента и указатель"
+                >
+                  <img
+                    class=""
+                    width="719"
+                    height="1280"
+                    src="media/case_detail.webp"
+                    alt="Лента и указатель"
+                    loading="lazy"
+                    decoding="async"
+                  /><i aria-hidden="true">↗</i>
+                </button>
+              </div>
+              <div>
+                <small>01　/　04</small>
+                <h3>Лента и указатель</h3>
+                <p>
+                  Сначала виден состав кейса. После запуска предметы движутся
+                  под неподвижной отметкой. Когда лента останавливается, уже
+                  понятно, какой предмет оказался под указателем.
+                </p>
+              </div>
+            </div>
+            <div class="panel" hidden>
+              <div class="plate">
+                <button
+                  type="button"
+                  class="inspect"
+                  aria-label="Увеличить — Поле 5 × 5"
+                >
+                  <img
+                    class=""
+                    width="719"
+                    height="1280"
+                    src="media/gift-mines-active.webp"
+                    alt="Поле 5 × 5"
+                    loading="lazy"
+                    decoding="async"
+                  /><i aria-hidden="true">↗</i>
+                </button>
+              </div>
+              <div>
+                <small>02　/　04</small>
+                <h3>Поле 5 × 5</h3>
+                <p>
+                  У каждой клетки свой ответ на касание. Открытые звёзды
+                  остаются на поле, а текущее значение раунда видно сверху. Не
+                  нужно запоминать, какие клетки уже проверены.
+                </p>
+              </div>
+            </div>
+            <div class="panel" hidden>
+              <div class="plate">
+                <button
+                  type="button"
+                  class="inspect"
+                  aria-label="Увеличить — Между двумя предметами"
+                >
+                  <img
+                    class=""
+                    width="749"
+                    height="1262"
+                    src="media/gift-upgrade-active.webp"
+                    alt="Между двумя предметами"
+                    loading="lazy"
+                    decoding="async"
+                  /><i aria-hidden="true">↗</i>
+                </button>
+              </div>
+              <div>
+                <small>03　/　04</small>
+                <h3>Между двумя предметами</h3>
+                <p>
+                  Исходный предмет слева, выбранный справа. Между ними круговой
+                  индикатор. При смене предмета он обновляется в той же точке,
+                  где человек сравнивает варианты.
+                </p>
+              </div>
+            </div>
+            <div class="panel" hidden>
+              <div class="plate">
+                <button
+                  type="button"
+                  class="inspect"
+                  aria-label="Увеличить — Момент остановки"
+                >
+                  <img
+                    class=""
+                    width="749"
+                    height="1262"
+                    src="media/gift-crash-active.webp"
+                    alt="Момент остановки"
+                    loading="lazy"
+                    decoding="async"
+                  /><i aria-hidden="true">↗</i>
+                </button>
+              </div>
+              <div>
+                <small>04　/　04</small>
+                <h3>Момент остановки</h3>
+                <p>
+                  Пока линия растёт, главное число находится в центре графика.
+                  Когда раунд заканчивается, оно переходит в историю. Предыдущий
+                  результат можно проверить уже во время следующего раунда.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <figure class="treasure">
+          <img
+            class=""
+            width="1536"
+            height="1024"
+            src="media/prizes.webp"
+            alt="Визуализация коллекционных подарков"
+            loading="lazy"
+            decoding="async"
+          />
         </figure>
-        <blockquote>
-          При смене режима меняется действие. Дорогу к своим предметам заново
-          искать не приходится.
-        </blockquote>
-        <div class="chapter">
-          <small>03　/　Детали</small>
-          <h2>Два способа показать изменение</h2>
-          <p>
-            В «Апгрейде» важно одновременно видеть исходный и выбранный
-            предметы. Между ними я поставил круговой индикатор. В режиме с
-            графиком главное — изменение во времени, поэтому история отделена от
-            текущего значения.
-          </p>
-          <p>
-            События раунда приходят через WebSocket. После завершения можно
-            вернуться в профиль, посмотреть историю или открыть инвентарь. Во
-            всех четырёх режимах путь к этим разделам остаётся одинаковым.
-          </p>
-        </div>
-        <figure>
-          <button aria-label="Увеличить изображение">
-            <img
-              src="../../assets/case-visuals/gift-rounds.webp"
-              width="1440"
-              height="960"
-              loading="lazy"
-              decoding="async"
-              alt="Круговой индикатор и график раунда"
-            />
-          </button>
-          <figcaption>Круговой индикатор и график раунда　＋</figcaption>
-        </figure>
-        <div id="try" class="chapter">
-          <small>04　/　Интерактивное демо</small>
-          <h2>Проверьте сами</h2>
-          <p>
-            Переключите режимы и сравните, какие элементы остаются на месте.
-            Здесь используются только демонстрационные значения.
-          </p>
-        </div>
+        <section class="vault">
+          <div class="pair">
+            <button
+              type="button"
+              class="inspect phone"
+              aria-label="Увеличить — Витрина кейсов"
+            >
+              <img
+                class=""
+                width="750"
+                height="1259"
+                src="media/home_cases_grid.webp"
+                alt="Витрина кейсов"
+                loading="lazy"
+                decoding="async"
+              /><i aria-hidden="true">↗</i></button
+            ><button
+              type="button"
+              class="inspect phone"
+              aria-label="Увеличить — Личный инвентарь"
+            >
+              <img
+                class=""
+                width="749"
+                height="1270"
+                src="media/inventory.webp"
+                alt="Личный инвентарь"
+                loading="lazy"
+                decoding="async"
+              /><i aria-hidden="true">↗</i>
+            </button>
+          </div>
+          <div class="copy" data-enter>
+            <small>Коллекция　 /　Инвентарь</small>
+            <h2>Что осталось после анимации</h2>
+            <p>
+              Лента остановилась, предмет показан. Если человек в этот момент
+              свернул Telegram, где он найдёт свою награду завтра?
+            </p>
+            <p>
+              Я разделил витрину и инвентарь. В первой можно посмотреть состав
+              кейсов. Во втором собраны предметы конкретного участника. Для
+              проверки прошлых действий есть история в профиле.
+            </p>
+            <p>
+              Для графика я использовал WebSocket. Новые значения приходят по
+              мере игры, поэтому страницу не нужно обновлять. Последние
+              результаты остаются под графиком даже после старта следующего
+              раунда.
+            </p>
+          </div>
+        </section>
       </article>
-      <div class="stage">
-        <div
-          class="product-demo"
-          data-product-demo="gift-roulette"
-          data-compact="false"
-          aria-busy="true"
-        >
-          Загружаю демо…
+      <section id="try">
+        <div class="demo-intro" data-enter>
+          <small>Интерактивное демо</small>
+          <h2>Смените режим</h2>
+          <p>
+            Переключайтесь между вкладками и сравните, как меняется центр
+            экрана. В этой версии раунды демонстрационные, без ставок и реальных
+            призов.
+          </p>
+          <a class="contact" href="https://t.me/LancerManager"
+            >Обсудить похожий проект ↗</a
+          >
         </div>
-      </div>
+        <div class="stage">
+          <div
+            class="product-demo"
+            data-product-demo="gift-roulette"
+            data-compact="false"
+            aria-busy="true"
+          >
+            Загружаю демо…
+          </div>
+        </div>
+      </section>
     </main>
     <footer>
-      <a class="contact" href="https://t.me/LancerManager"
-        >Обсудить похожий проект ↗</a
-      ><a href="loyalty.html" class="more"
-        ><small>Следующий проект</small><strong>12К ↗</strong></a
+      <a href="loyalty.html" class="more"
+        ><img
+          class=""
+          width="1536"
+          height="1024"
+          src="../../assets/scenes/loyalty-cover.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <small>Следующий проект　/　01</small><strong>12К ↗</strong>
+        </div></a
       >
     </footer>
     <dialog id="zoom"><button aria-label="Закрыть">×</button></dialog>
+    <script src="../three.js"></script>
+    <script src="objects.js"></script>
     <script src="story.js"></script>
     <script src="demos.js"></script>
-    <script src="../polish.js"></script>
   </body>
 </html>

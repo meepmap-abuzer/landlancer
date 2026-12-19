@@ -3,139 +3,259 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>TailCare — проект Lancer</title>
+    <title>TailCare — Помочь собаке найти дом. · Lancer</title>
     <meta
       name="description"
-      content="Когда потерялась собака, человеку нужен быстрый поиск по району. Когда семья выбирает питомца, ей нужно время на знакомство. Оба сценария начинаются на одной странице."
+      content="Как я разделил поиск потерявшихся собак и знакомство с питомцами из приютов."
     />
     <link rel="stylesheet" href="../../demos/interactive.css" />
     <link rel="stylesheet" href="story.css" />
-    <link rel="stylesheet" href="../polish.css" />
   </head>
-  <body style="--key: #a1eaac">
+  <body class="tailcare">
     <div id="progress"></div>
-    <nav class="bar">
-      <a id="home" href="/#works">✳ Lancer</a><a href="#read">История</a
-      ><a href="#try">Попробовать ↘</a>
+    <nav class="bar" aria-label="Навигация по проекту">
+      <a id="home" href="/#works"><b>✳</b> Lancer</a><a href="#read">Разбор</a
+      ><a href="#design">Интерфейс</a><a href="#try">Открыть демо ↗</a>
     </nav>
-    <header>
-      <div class="eyeline">03　/　04 　✳　 Веб-сервис и Telegram-бот</div>
-      <h1>TailCare</h1>
-      <div class="cover">
-        <img
-          src="../../assets/scenes/tailcare-cover.webp"
-          width="1536"
-          height="1024"
-          alt="TailCare — обложка проекта"
-          loading="eager"
-          decoding="async"
-        />
+    <header class="hero">
+      <img
+        class="backdrop"
+        width="1672"
+        height="941"
+        src="media/tail-run.webp"
+        alt="Собака в цветущем поле"
+        loading="eager"
+        decoding="async"
+      />
+      <h1 aria-label="TailCare"><span>Tail</span><span>Care</span></h1>
+      <div class="petals" aria-hidden="true"></div>
+      <div class="signature">
+        <div>
+          <small>03 / 04　·　Сервис помощи питомцам</small>
+          <p>Помочь собаке найти дом.</p>
+        </div>
+        <a href="#read" aria-label="Читать статью">↓</a>
       </div>
     </header>
     <main>
       <article id="read">
-        <div class="chapter">
-          <small>01　/　Задача</small>
-          <h2>Три разных причины открыть один сайт</h2>
+        <div class="copy" data-enter>
+          <small>TailCare　 /　Веб-сервис и Telegram-бот</small>
+          <h2>Кто кого <em>ищет?</em></h2>
           <p>
-            Когда потерялась собака, человеку нужен быстрый поиск по району.
-            Когда семья выбирает питомца, ей нужно время на знакомство. Оба
-            сценария начинаются на одной странице.
+            «Я ищу собаку» может написать и тот, у кого вчера убежал пёс, и тот,
+            кто хочет забрать щенка из приюта. Одна и та же фраза ведёт к
+            совершенно разным объявлениям.
+          </p>
+          <p>
+            Поэтому на главной я начал с вопроса «Что вы хотите сделать?». Для
+            человека, который ищет свою собаку, важны район и свежие находки.
+            Для будущего хозяина — возраст, характер и возможность
+            познакомиться.
           </p>
         </div>
-        <ol>
-          <li>Выбор ситуации</li>
-          <li>Поиск по району</li>
-          <li>Контакт с автором</li>
-        </ol>
-        <div class="chapter">
-          <small>02　/　Первый экран</small>
-          <h2>С чего начать в тревожный момент</h2>
-          <p>
-            На главной я развёл действия по намерению. Тот, кто нашёл животное,
-            может сообщить об этом. Хозяин — перейти к объявлениям. А будущий
-            владелец — посмотреть, кто сейчас ищет дом.
-          </p>
-          <p>
-            Человек узнаёт свою ситуацию по короткой фразе. Дальше можно
-            уточнять детали. Такой порядок особенно важен с телефона, когда
-            одной рукой держишь поводок, а второй пытаешься заполнить форму.
-          </p>
-        </div>
-        <figure>
-          <button aria-label="Увеличить изображение">
+        <section id="design" class="paths">
+          <small>Выберите свою ситуацию</small>
+          <div class="switch shelter" data-switch>
+            <div class="choices">
+              <button aria-pressed="true">Хочу взять</button
+              ><button aria-pressed="false">Потерял</button
+              ><button aria-pressed="false">Нашёл</button>
+            </div>
+            <div class="panel">
+              <div class="plate">
+                <button
+                  type="button"
+                  class="inspect"
+                  aria-label="Увеличить — Кому нужен дом"
+                >
+                  <img
+                    class=""
+                    width="1440"
+                    height="1100"
+                    src="media/catalog.webp"
+                    alt="Кому нужен дом"
+                    loading="lazy"
+                    decoding="async"
+                  /><i aria-hidden="true">↗</i>
+                </button>
+              </div>
+              <div>
+                <small>01　/　03</small>
+                <h3>Кому нужен дом</h3>
+                <p>
+                  В каталоге остаются собаки с отметкой «Ищет дом». На
+                  фотографии легко заметить знакомую морду, а под ней сразу
+                  видны имя, возраст и город.
+                </p>
+              </div>
+            </div>
+            <div class="panel" hidden>
+              <div class="plate">
+                <button
+                  type="button"
+                  class="inspect"
+                  aria-label="Увеличить — Где видели в последний раз"
+                >
+                  <img
+                    class=""
+                    width="1440"
+                    height="1100"
+                    src="media/home.webp"
+                    alt="Где видели в последний раз"
+                    loading="lazy"
+                    decoding="async"
+                  /><i aria-hidden="true">↗</i>
+                </button>
+              </div>
+              <div>
+                <small>02　/　03</small>
+                <h3>Где видели в последний раз</h3>
+                <p>
+                  С главной можно сообщить о пропаже и посмотреть найденных
+                  собак. Сначала стоит проверить район и время находки. Человек,
+                  который нашёл собаку, может не знать ни её имени, ни породы.
+                </p>
+              </div>
+            </div>
+            <div class="panel" hidden>
+              <div class="plate">
+                <button
+                  type="button"
+                  class="inspect"
+                  aria-label="Увеличить — Как помочь хозяину"
+                >
+                  <img
+                    class=""
+                    width="1280"
+                    height="720"
+                    src="media/post.webp"
+                    alt="Как помочь хозяину"
+                    loading="lazy"
+                    decoding="async"
+                  /><i aria-hidden="true">↗</i>
+                </button>
+              </div>
+              <div>
+                <small>03　/　03</small>
+                <h3>Как помочь хозяину</h3>
+                <p>
+                  Человек на улице может сфотографировать собаку и отправить
+                  данные через Telegram. Для публикации нужны место и способ
+                  связи. После проверки объявление попадает в каталог.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="luna">
+          <div class="portrait">
             <img
-              src="../../assets/case-visuals/tailcare-home.webp"
-              width="1440"
-              height="960"
+              class=""
+              width="900"
+              height="560"
+              src="../../assets/demos/riyadom-luna.jpg"
+              alt="Белая собака Луна"
               loading="lazy"
               decoding="async"
-              alt="Главная страница сервиса"
-            />
-          </button>
-          <figcaption>Главная страница сервиса　＋</figcaption>
-        </figure>
-        <blockquote>
-          Первая кнопка должна говорить на языке человека, который ищет своего
-          друга.
-        </blockquote>
-        <div class="chapter">
-          <small>03　/　Детали</small>
-          <h2>Поиск начинается с места</h2>
-          <p>
-            Для потерявшегося питомца город и район важнее длинной анкеты. В
-            каталоге я поставил рядом фотографию, категорию и место. Объявление
-            можно сохранить и вернуться к нему позже.
-          </p>
-          <p>
-            Новая публикация проходит через Telegram-бота и модерацию. Для
-            приютов и волонтёров есть отдельные профили с контактами. Так даже
-            человек, который пока не может взять животное, видит, чем помочь.
-          </p>
-        </div>
+            /><span>Луна　♡</span>
+          </div>
+          <div class="copy" data-enter>
+            <small>Анкета　 /　Алматы</small>
+            <h2>Знакомьтесь,<br /><em>это Луна</em></h2>
+            <p>
+              В общей выдаче Луна — одна из нескольких собак. Внутри анкеты я
+              оставил ей почти половину экрана. По большому снимку можно
+              разглядеть отметины на морде, а в соседней колонке — проверить
+              возраст и район.
+            </p>
+            <p>
+              Дальше у человека есть выбор. Можно связаться с автором сейчас или
+              сохранить анкету, чтобы вечером показать семье. Поэтому эти две
+              кнопки стоят рядом.
+            </p>
+          </div>
+        </section>
         <figure>
-          <button aria-label="Увеличить изображение">
+          <button
+            type="button"
+            class="inspect"
+            aria-label="Увеличить — Анкета Луны с фотографией и контактами автора"
+          >
             <img
-              src="../../assets/case-visuals/tailcare-catalog.webp"
+              class=""
               width="1440"
-              height="960"
+              height="1100"
+              src="media/card-detail.webp"
+              alt="Анкета Луны с фотографией и контактами автора"
               loading="lazy"
               decoding="async"
-              alt="Каталог питомцев и фильтры"
-            />
+            /><i aria-hidden="true">↗</i>
           </button>
-          <figcaption>Каталог питомцев и фильтры　＋</figcaption>
+          <figcaption>Так выглядит анкета на большом экране</figcaption>
         </figure>
-        <div id="try" class="chapter">
-          <small>04　/　Интерактивное демо</small>
-          <h2>Проверьте сами</h2>
-          <p>
-            Выберите питомца в каталоге, откройте его анкету и сохраните
-            объявление.
-          </p>
-        </div>
+        <section class="bot">
+          <div class="copy" data-enter>
+            <small>Публикация　 /　За кадром</small>
+            <h2>Как объявление попадает на сайт</h2>
+            <p>
+              Сайт и бот решают разные части одной задачи. В Telegram удобно
+              добавить снимок с телефона и отправить геолокацию. На сайте —
+              сравнить несколько объявлений и вернуться к сохранённым. Между
+              ними есть ещё один участник — модератор.
+            </p>
+          </div>
+          <ol class="papertrail">
+            <li><b>Автор</b>Добавляет фото, описание и место встречи.</li>
+            <li><b>Модератор</b>Проверяет карточку перед публикацией.</li>
+            <li>
+              <b>Посетитель</b>Находит объявление и связывается с автором.
+            </li>
+          </ol>
+        </section>
       </article>
-      <div class="stage">
-        <div
-          class="product-demo"
-          data-product-demo="tailcare"
-          data-compact="false"
-          aria-busy="true"
-        >
-          Загружаю демо…
+      <section id="try">
+        <div class="demo-intro" data-enter>
+          <small>Интерактивное демо</small>
+          <h2>Найдёте Луну?</h2>
+          <p>
+            Введите имя или выберите тех, кто ищет дом. Откройте анкету Луны,
+            нажмите на сердце и вернитесь к списку.
+          </p>
+          <a class="contact" href="https://t.me/LancerManager"
+            >Обсудить похожий проект ↗</a
+          >
         </div>
-      </div>
+        <div class="stage">
+          <div
+            class="product-demo"
+            data-product-demo="tailcare"
+            data-compact="false"
+            aria-busy="true"
+          >
+            Загружаю демо…
+          </div>
+        </div>
+      </section>
     </main>
     <footer>
-      <a class="contact" href="https://t.me/LancerManager"
-        >Обсудить похожий проект ↗</a
-      ><a href="gift-roulette.html" class="more"
-        ><small>Следующий проект</small><strong>Gift Roulette ↗</strong></a
+      <a href="gift-roulette.html" class="more"
+        ><img
+          class=""
+          width="1536"
+          height="1024"
+          src="../../assets/scenes/gift-roulette-cover.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <small>Следующий проект　/　04</small><strong>Gift Roulette ↗</strong>
+        </div></a
       >
     </footer>
     <dialog id="zoom"><button aria-label="Закрыть">×</button></dialog>
     <script src="story.js"></script>
     <script src="demos.js"></script>
-    <script src="../polish.js"></script>
   </body>
 </html>

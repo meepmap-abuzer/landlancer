@@ -3,140 +3,277 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Maverick — проект Lancer</title>
+    <title>Maverick — От кода на упаковке до мерча. · Lancer</title>
     <meta
       name="description"
-      content="Покупка уже состоялась. Что заставит человека достать телефон, отсканировать код и вернуться в приложение завтра? Я собрал этот путь вокруг понятной награды за каждое действие."
+      content="Как устроены активация QR, игровые награды и каталог мерча в Telegram-приложении Maverick."
     />
     <link rel="stylesheet" href="../../demos/interactive.css" />
     <link rel="stylesheet" href="story.css" />
-    <link rel="stylesheet" href="../polish.css" />
   </head>
-  <body style="--key: #ff8267">
+  <body class="maverick">
     <div id="progress"></div>
-    <nav class="bar">
-      <a id="home" href="/#works">✳ Lancer</a><a href="#read">История</a
-      ><a href="#try">Попробовать ↘</a>
+    <nav class="bar" aria-label="Навигация по проекту">
+      <a id="home" href="/#works"><b>✳</b> Lancer</a><a href="#read">Разбор</a
+      ><a href="#design">Интерфейс</a><a href="#try">Открыть демо ↗</a>
     </nav>
-    <header>
-      <div class="eyeline">02　/　04 　✳　 Telegram Mini App</div>
+    <header class="hero">
+      <div class="streak"></div>
       <h1>Maverick</h1>
-      <div class="cover">
+      <div class="reel">
         <img
-          src="../../assets/scenes/maverick-cover.webp"
-          width="1536"
-          height="1024"
-          alt="Maverick — обложка проекта"
+          class=""
+          width="640"
+          height="1248"
+          src="media/phone-daily-v3.webp"
+          alt=""
+          loading="eager"
+          decoding="async"
+        /><img
+          class=""
+          width="640"
+          height="1248"
+          src="media/phone-home-v3.webp"
+          alt=""
+          loading="eager"
+          decoding="async"
+        /><img
+          class=""
+          width="640"
+          height="1248"
+          src="media/phone-roulette-v3.webp"
+          alt=""
           loading="eager"
           decoding="async"
         />
       </div>
+      <div class="badge">★</div>
+      <div class="signature">
+        <div>
+          <small>02 / 04　·　Программа лояльности</small>
+          <p>От кода на упаковке до мерча.</p>
+        </div>
+        <a href="#read" aria-label="Читать статью">↓</a>
+      </div>
     </header>
     <main>
       <article id="read">
-        <div class="chapter">
-          <small>01　/　Задача</small>
-          <h2>Путь от кода на упаковке до мерча</h2>
+        <div class="copy" data-enter>
+          <small>Maverick　 /　Путь покупателя</small>
+          <h2>Зачем возвращаться, если код уже <em>использован?</em></h2>
           <p>
-            Покупка уже состоялась. Что заставит человека достать телефон,
-            отсканировать код и вернуться в приложение завтра? Я собрал этот
-            путь вокруг понятной награды за каждое действие.
+            Код с упаковки можно отсканировать один раз. Для бренда это точка
+            входа в программу. Для покупателя — лишнее действие, пока он не
+            понимает, что получит взамен.
+          </p>
+          <p>
+            Внутри Telegram я связал разовую покупку с целью на несколько дней.
+            Человек видит, сколько баллов ему не хватает до худи, и может
+            добрать их в ежедневных заданиях.
           </p>
         </div>
-        <ol>
-          <li>Активация QR</li>
-          <li>Ключи и задания</li>
-          <li>Мерч за баллы</li>
-        </ol>
-        <div class="chapter">
-          <small>02　/　Первый экран</small>
-          <h2>У камеры есть запасной путь</h2>
-          <p>
-            Блик на упаковке или запрет на доступ к камере могут прервать
-            знакомство с продуктом. Поэтому рядом со сканером сразу виден ручной
-            ввод. Оба пути ведут к одной проверке кода.
-          </p>
-          <p>
-            После активации участник видит обновлённый баланс. У каждого кода
-            одна активация. Если попытаться использовать его повторно, важно
-            объяснить причину отказа и оставить возможность ввести следующий.
-          </p>
+        <section class="ticket" id="design">
+          <div class="stub">
+            <span>MAVERICK　★　CLUB</span><strong>1 QR</strong>
+            <div class="lines"></div>
+            ОДНА АКТИВАЦИЯ
+          </div>
+          <div class="copy" data-enter>
+            <small>01　 /　Вход</small>
+            <h2>Камера не считывает код. Что дальше?</h2>
+            <p>
+              Плёнка бликует, камера не в фокусе или у Telegram нет доступа к
+              ней. Я поместил ручной ввод сразу под сканером. Если один способ
+              не сработал, перейти ко второму можно на том же экране.
+            </p>
+            <p>
+              Оба пути ведут к проверке кода. Успешная активация меняет баланс,
+              а уже использованный код нельзя зачесть второй раз.
+            </p>
+          </div>
+        </section>
+        <div class="switch merch" data-switch>
+          <div class="choices">
+            <button aria-pressed="true">Ключ</button
+            ><button aria-pressed="false">Задания</button
+            ><button aria-pressed="false">Мерч</button>
+          </div>
+          <div class="panel">
+            <div class="plate">
+              <button
+                type="button"
+                class="inspect"
+                aria-label="Увеличить — Зачем нужен ключ"
+              >
+                <img
+                  class=""
+                  width="640"
+                  height="1248"
+                  src="media/phone-roulette-v3.webp"
+                  alt="Зачем нужен ключ"
+                  loading="lazy"
+                  decoding="async"
+                /><i aria-hidden="true">↗</i>
+              </button>
+            </div>
+            <div>
+              <small>01　/　03</small>
+              <h3>Зачем нужен ключ</h3>
+              <p>
+                Один ключ запускает ленту. Я поместил цену прямо на кнопку
+                вращения, а остаток ключей — над лентой. Когда она
+                останавливается, награда попадает в профиль.
+              </p>
+            </div>
+          </div>
+          <div class="panel" hidden>
+            <div class="plate">
+              <button
+                type="button"
+                class="inspect"
+                aria-label="Увеличить — Ещё два шага"
+              >
+                <img
+                  class=""
+                  width="640"
+                  height="1248"
+                  src="media/phone-daily-v3.webp"
+                  alt="Ещё два шага"
+                  loading="lazy"
+                  decoding="async"
+                /><i aria-hidden="true">↗</i>
+              </button>
+            </div>
+            <div>
+              <small>02　/　03</small>
+              <h3>Ещё два шага</h3>
+              <p>
+                Счётчик «1 из 3» показывает, сколько заданий уже закрыто. У
+                каждого пункта своё состояние. Можно сразу отличить выполненное
+                действие от следующего.
+              </p>
+            </div>
+          </div>
+          <div class="panel" hidden>
+            <div class="plate">
+              <button
+                type="button"
+                class="inspect"
+                aria-label="Увеличить — Хватит ли на худи?"
+              >
+                <img
+                  class=""
+                  width="375"
+                  height="812"
+                  src="media/club-shop.webp"
+                  alt="Хватит ли на худи?"
+                  loading="lazy"
+                  decoding="async"
+                /><i aria-hidden="true">↗</i>
+              </button>
+            </div>
+            <div>
+              <small>03　/　03</small>
+              <h3>Хватит ли на худи?</h3>
+              <p>
+                На балансе 1 250 баллов. Худи стоит 1 000, футболка — 600. На
+                одну вещь хватает, на обе сразу — нет. Я оставил сумму над
+                каталогом, чтобы не приходилось возвращаться в профиль.
+              </p>
+            </div>
+          </div>
         </div>
-        <figure>
-          <button aria-label="Увеличить изображение">
-            <img
-              src="../../assets/case-visuals/maverick-activation.webp"
-              width="1440"
-              height="960"
-              loading="lazy"
-              decoding="async"
-              alt="Активация кода и награды"
-            />
-          </button>
-          <figcaption>Активация кода и награды　＋</figcaption>
-        </figure>
-        <blockquote>
-          После сканирования человеку должно быть ясно, что он получил и где это
-          найти.
-        </blockquote>
-        <div class="chapter">
-          <small>03　/　Детали</small>
-          <h2>Что делать с баллами</h2>
-          <p>
-            В магазине я показал стоимость мерча в тех же баллах, которые
-            человек получает за действия. Теперь можно сравнить остаток с ценой
-            вещи и решить, стоит ли пройти ещё одно задание.
-          </p>
-          <p>
-            Серия посещений показывает уже пройденный путь. В профиле
-            сохраняются достижения и заказы, а синхронизация с МойСклад
-            связывает витрину с остатками. Пользователь может проверить статус
-            заказа внутри Mini App.
-          </p>
-        </div>
-        <figure>
-          <button aria-label="Увеличить изображение">
-            <img
-              src="../../assets/case-visuals/maverick-engagement.webp"
-              width="1440"
-              height="960"
-              loading="lazy"
-              decoding="async"
-              alt="Ежедневные задания и магазин"
-            />
-          </button>
-          <figcaption>Ежедневные задания и магазин　＋</figcaption>
-        </figure>
-        <div id="try" class="chapter">
-          <small>04　/　Интерактивное демо</small>
-          <h2>Проверьте сами</h2>
-          <p>
-            Откройте рулетку и используйте ключ. После вращения проверьте, где
-            сохранилась награда.
-          </p>
-        </div>
+        <section class="canyon">
+          <img
+            class=""
+            width="770"
+            height="1610"
+            src="media/phone-game-telegram-v5.webp"
+            alt="Игра Maverick Jump в Telegram"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="copy" data-enter>
+            <small>02　 /　Maverick Jump</small>
+            <h2>Ещё один прыжок</h2>
+            <p>
+              Мне хотелось, чтобы в Maverick можно было зайти и без новой
+              упаковки. Так в Mini App появился отдельный игровой экран.
+            </p>
+            <p>
+              На узком дисплее я отдал высоту самому каньону. Герой стартует
+              внизу, следующая платформа видна заранее, а счёт остаётся наверху.
+              Для возвращения в клуб достаточно закрыть игру.
+            </p>
+          </div>
+        </section>
+        <section class="cap">
+          <img
+            class=""
+            width="1536"
+            height="1024"
+            src="media/club-cap.webp"
+            alt="Визуализация фирменного мерча Maverick"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="copy" data-enter>
+            <small>03　 /　Заказ</small>
+            <h2>От баллов до посылки</h2>
+            <p>
+              Здесь заканчивается игра и начинается обычная покупка. У вещи
+              должен быть остаток, у заказа — статус. Я связал каталог с
+              МойСклад и вывел историю заказов в профиль. Там же участник видит
+              свои баллы и достижения.
+            </p>
+          </div>
+        </section>
       </article>
-      <div class="stage">
-        <div
-          class="product-demo"
-          data-product-demo="maverick"
-          data-compact="false"
-          aria-busy="true"
-        >
-          Загружаю демо…
+      <section id="try">
+        <div class="demo-intro" data-enter>
+          <small>Интерактивное демо</small>
+          <h2>Испытайте ленту</h2>
+          <p>
+            Запустите ленту и откройте профиль. Сумма изменится на размер
+            выпавшей награды. В демо ключи не заканчиваются, а баланс
+            сбрасывается при обновлении.
+          </p>
+          <a class="contact" href="https://t.me/LancerManager"
+            >Обсудить похожий проект ↗</a
+          >
         </div>
-      </div>
+        <div class="stage">
+          <div
+            class="product-demo"
+            data-product-demo="maverick"
+            data-compact="false"
+            aria-busy="true"
+          >
+            Загружаю демо…
+          </div>
+        </div>
+      </section>
     </main>
     <footer>
-      <a class="contact" href="https://t.me/LancerManager"
-        >Обсудить похожий проект ↗</a
-      ><a href="tailcare.html" class="more"
-        ><small>Следующий проект</small><strong>TailCare ↗</strong></a
+      <a href="tailcare.html" class="more"
+        ><img
+          class=""
+          width="1536"
+          height="1024"
+          src="../../assets/scenes/tailcare-cover.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <small>Следующий проект　/　03</small><strong>TailCare ↗</strong>
+        </div></a
       >
     </footer>
     <dialog id="zoom"><button aria-label="Закрыть">×</button></dialog>
+    <script src="../three.js"></script>
+    <script src="objects.js"></script>
     <script src="story.js"></script>
     <script src="demos.js"></script>
-    <script src="../polish.js"></script>
   </body>
 </html>
