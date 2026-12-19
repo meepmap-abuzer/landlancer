@@ -418,7 +418,7 @@ h1 svg {
   color: var(--lime);
 }
 #works {
-  --run: 260svh;
+  --run: 510svh;
 }
 h2 {
   font-size: min(6.7svh, 6.6vw);

@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>LOT — обжарочная кофе</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #241915;
+      font: bold 16px Arial;
+      background: var(--paper);
+      transition: background 0.42s;
+    }
+    header,
+    nav,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header {
+      height: 92svh;
+      min-height: 570px;
+      position: relative;
+      overflow: hidden;
+      flex-direction: column;
+      padding: 3vh 4vw;
+    }
+    nav,
+    footer {
+      width: 100%;
+      z-index: 3;
+    }
+    b {
+      font: 1000 36px/0.9 Arial;
+      letter-spacing: -0.08em;
+    }
+    button,
+    a,
+    select {
+      background: none;
+      color: inherit;
+      text-decoration: none;
+      border: 2px solid;
+      border-radius: 60px;
+      font: inherit;
+      padding: 14px 22px;
+      cursor: pointer;
+    }
+    button:hover,
+    a:hover,
+    .active,
+    #buy {
+      background: #241915;
+      color: white;
+      border-color: #241915;
+    }
+    h1 {
+      font: 1000 18vw/0.9 Arial;
+      letter-spacing: -0.09em;
+      margin: 0;
+      transform: scaleY(1.44);
+      text-transform: uppercase;
+      position: absolute;
+      top: 48%;
+      translate: 0 -50%;
+    }
+    .tin {
+      height: min(53svh, 51vw);
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      translate: -50% -50%;
+      aspect-ratio: 0.69;
+      border-radius: 50% / 8%;
+      background: var(--ink);
+      transform: rotate(13deg);
+      box-shadow:
+        inset 0 -7px #171310,
+        0 30px 45px #35140244;
+      container-type: inline-size;
+    }
+    .tin:after,
+    .tin:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        90deg,
+        #0007,
+        transparent 11%,
+        #fff3 26%,
+        transparent 53%,
+        #0004 86%,
+        #fff2 96%,
+        #0005
+      );
+    }
+    .tin:before {
+      bottom: 84%;
+      background: radial-gradient(
+        ellipse,
+        #888,
+        #ccc 62%,
+        #555 63%,
+        silver 67%,
+        #333 69%
+      );
+      box-shadow: 0 6px #282422;
+      z-index: 1;
+    }
+    label {
+      position: absolute;
+      inset: 18% 0 7%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+      font-size: 5cqw;
+      color: var(--paper);
+      pointer-events: none;
+    }
+    strong {
+      font: 1000 36cqw/0.85 Arial;
+      letter-spacing: -0.1em;
+      padding-right: 0.09em;
+    }
+    svg {
+      width: 57%;
+      transform: rotate(-17deg);
+    }
+    .price {
+      position: absolute;
+      left: 62%;
+      top: 61%;
+      background: #fffaf0;
+      border: 2px solid;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      width: clamp(90px, 10vw, 165px);
+      font-size: clamp(19px, 2.4vw, 36px);
+      transform: rotate(-14deg);
+      box-shadow: 3px 5px;
+    }
+    footer button {
+      border-radius: 50%;
+      font-size: 28px;
+      padding: 0;
+      width: 58px;
+      height: 58px;
+    }
+    footer {
+      text-align: center;
+    }
+    footer span {
+      font-size: clamp(18px, 2.3vw, 40px);
+      letter-spacing: -0.05em;
+    }
+    .tape {
+      white-space: nowrap;
+      overflow: hidden;
+      background: #241915;
+      color: var(--paper);
+      font-size: 4vh;
+      line-height: 8svh;
+      display: block;
+    }
+    main {
+      padding: 9vh 6%;
+      text-align: center;
+    }
+    h2 {
+      font-size: clamp(46px, 8vw, 130px);
+      letter-spacing: -0.08em;
+      margin: 10px auto 36px;
+    }
+    .row {
+      max-width: 780px;
+      padding: 22px 0;
+      border-bottom: 2px solid;
+      margin: auto;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    p {
+      font-size: 20px;
+      max-width: 530px;
+      margin: 32px auto;
+      line-height: 1.4;
+    }
+    #buy {
+      margin: 28px 0;
+    }
+    #order {
+      display: block;
+    }
+    .tape div {
+      width: max-content;
+      animation: move 65s linear infinite;
+    }
+    @keyframes move {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+    @media (max-width: 680px) {
+      nav span {
+        display: none;
+      }
+      .tin {
+        height: 42svh;
+      }
+      h1 {
+        top: 26%;
+        font-size: 19vw;
+      }
+      .tin {
+        top: 53%;
+      }
+      .price {
+        left: 66%;
+        top: 65%;
+      }
+      footer button {
+        width: 42px;
+        height: 42px;
+      }
+      footer span {
+        max-width: 62%;
+      }
+      button,
+      select {
+        font-size: 13px;
+        padding: 12px;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <b>LOT✳</b><span>КОФЕ МАЛЫМИ ПАРТИЯМИ</span
+      ><a href="#pick">Подобрать зерно ↓</a>
+    </nav>
+    <h1></h1>
+    <div class="tin">
+      <label
+        ><strong>LOT</strong
+        ><svg viewBox="0 0 100 100">
+          <path id="flower" fill="currentColor" />
+          <g stroke="var(--ink)" stroke-width="4" fill="none">
+            <path d="M25 51Q50 95 75 51" />
+            <path stroke-width="7" d="M40 31v15m20-15v15" />
+          </g></svg
+        ><span id="origin"></span
+      ></label>
+    </div>
+    <div class="price"></div>
+    <footer>
+      <button id="prev" aria-label="Предыдущий сорт">←</button><span></span
+      ><button id="next" aria-label="Следующий сорт">→</button>
+    </footer>
+  </header>
+  <div class="tape"><div></div></div>
+  <main id="pick">
+    <h2>Какой вкус любишь?</h2>
+    <section>
+      <button>Ягодный</button> <button>Шоколадный</button>
+      <button>Цитрусовый</button>
+    </section>
+    <p id="notes"></p>
+    <div class="row">
+      <span id="nameLot"></span
+      ><select id="grind" aria-label="Помол">
+        <option>В зёрнах</option>
+        <option>Для турки</option>
+        <option>Для фильтра</option>
+        <option>Для эспрессо</option>
+      </select>
+    </div>
+    <div class="row">
+      Банок по 250 г<select aria-label="Количество" id="qty">
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+      </select>
+    </div>
+    <button id="buy"></button><output id="order"></output
+    ><small>Демо обжарочной · без оплаты и доставки</small>
+  </main>
+  <script>
+    const lots = [
+      [
+        "Кения",
+        "#ffadc6",
+        "#c51c09",
+        1290,
+        "Смородина, вишня и мёд",
+        "Сочная мытая арабика из Ньери. Заваривай в воронке по 16 г на 250 мл воды при 94 °C.",
+      ],
+      [
+        "Перу",
+        "#ffbf43",
+        "#462410",
+        990,
+        "Какао, фундук и ирис",
+        "Округлый кофе из Кахамарки. Для плотного эспрессо возьми 18 г и получи 36 г напитка за 27 секунд.",
+      ],
+      [
+        "Руанда",
+        "#daef60",
+        "#164d39",
+        1190,
+        "Грейпфрут, лайм и чай",
+        "Лёгкая обжарка из региона Хуе. Для холодного фильтра возьми 20 г кофе, 180 мл горячей воды и 100 г льда.",
+      ],
+    ];
+    let index = 0;
+    flower.setAttribute(
+      "d",
+      Array.from({ length: 40 }, (_, i) => {
+        let r = i % 2 ? 40 : 50;
+        return (
+          (i ? "L" : "M") +
+          (50 + r * Math.cos((i * Math.PI) / 20)) +
+          "," +
+          (50 + r * Math.sin((i * Math.PI) / 20))
+        );
+      }).join("") + "Z",
+    );
+    function show(i) {
+      index = (i + 3) % 3;
+      let [country, paper, ink, cost, taste, note] = lots[index];
+      document.body.style.cssText = "--paper:" + paper + ";--ink:" + ink;
+      document.querySelector("h1").textContent = country;
+      document.querySelector("footer span").textContent = taste;
+      document.querySelector(".price").textContent = cost + " ₽";
+      document.querySelector("#origin").textContent =
+        country.toUpperCase() + " / 250 Г";
+      document.querySelector(".tape div").textContent = (
+        " ✳ СВЕЖАЯ ОБЖАРКА ✳ 100% АРАБИКА ✳ LOT 0" +
+        (index + 1)
+      ).repeat(8);
+      notes.textContent = note;
+      nameLot.textContent = country + " · " + taste;
+      document.querySelectorAll("section button").forEach((b, j) => {
+        b.classList.toggle("active", j === index);
+        b.onclick = () => show(j);
+      });
+      document
+        .querySelector(".tin")
+        .animate(
+          [
+            { transform: "translateY(-120%) rotate(-40deg)" },
+            { transform: "rotate(13deg)" },
+          ],
+          { duration: 540, easing: "cubic-bezier(.2,.8,.2,1)" },
+        );
+      update();
+    }
+    function update() {
+      order.value = "";
+      buy.textContent = "Собрать заказ · " + qty.value * lots[index][3] + " ₽";
+    }
+    qty.onchange = grind.onchange = update;
+    next.onclick = () => show(index + 1);
+    prev.onclick = () => show(index - 1);
+    buy.onclick = () =>
+      (order.value = [
+        lots[index][0],
+        grind.value,
+        qty.value + " × 250 г",
+        qty.value * lots[index][3] + " ₽",
+      ].join(" · "));
+    show(0);
+  </script>
+</html>

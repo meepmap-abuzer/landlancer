@@ -278,7 +278,7 @@ function ball(p, c, x, y, z, w, h = w, d = w) {
 function band(p, c, r, h, y, x = 0, z = 0) {
   return mesh(p, new T.CylinderGeometry(r, r, h, 56), c, x, y, z);
 }
-function astronaut(p) {
+function robot(p) {
   const body = group(p, 0, -0.55, 0);
   box(body, alloy, 1.55, 1.7, 0.74, 0, 0, -0.59, 0.23);
   box(body, cobalt, 1.61, 1.13, 0.6, 0, 0, -0.65, 0.18);
@@ -301,17 +301,15 @@ function astronaut(p) {
       0.743,
     );
   const head = group(p, 0, 1.01, 0);
-  ball(head, shell, 0, 0, 0, 1.53, 1.33, 1.36);
-  ball(head, chrome, 0, -0.04, 0.45, 1.44, 1.15, 1.125);
-  ball(head, cobalt, 0, -0.05, 0.51, 1.405, 1.104, 1.085);
-  ball(head, rubber, 0, -0.055, 0.565, 1.372, 1.074, 1.09);
-  const visor = new T.MeshStandardMaterial({
-    color: 0x030507,
-    roughness: 0.195,
-    metalness: 0.59,
-    envMapIntensity: 0.35,
-  });
-  ball(head, visor, 0, -0.057, 0.608, 1.333, 1.034, 1.096);
+  box(head,shell,3,2.1,1.82,0,0,0,.32);
+  box(head,alloy,2.63,1.82,.78,0,0,-.8,.22);
+  box(head,rubber,2.76,1.76,.39,0,.065,.82,.19);
+  box(head,0x080e13,2.58,1.59,.36,0,.065,.91,.17);
+  for(let i=0;i<8;i++){
+    box(head,rubber,.05,.07,.02,-1+i*.086,-.916,.908,.009);
+    box(head,alloy,.068,.025,.59,-.76+i*.22,1.047,-.2,.01);
+  }
+  box(head,led,.2,.05,.02,1,-.916,.908);
   const eyes = [];
   const glow = paint(128, 128, (c) => {
     const g = c.createRadialGradient(64, 64, 2, 64, 64, 64);
@@ -326,10 +324,11 @@ function astronaut(p) {
   const arms = [],
     gloves = [];
   for (const k of [-1, 1]) {
-    const eye = group(head, k * 0.45, 0.0, 1.624);
-    eye.rotation.y = k * 0.29;
-    panel(eye, glow, 0.9, 1.43, 0, 0, 0.07);
-    mesh(eye, new T.CapsuleGeometry(0.103, 0.302, 10, 24), led);
+    const eye=group(head,k*.49,.08,1.1);
+    panel(eye,glow,1,1.44,0,0,.005);
+    ['01110','11111','11111','11111','11111','11111','01110'].forEach((row,i)=>{
+      [...row].forEach((v,j)=>{if(v==='1')mesh(eye,new T.BoxGeometry(.091,.091,.012),led,(j-2)*.103,(3-i)*.103,.015)});
+    });
     eyes.push(eye);
     const ear = group(head, 1.44 * k, 0.02, -0.02);
     ear.rotation.z = (-k * Math.PI) / 2;
@@ -659,7 +658,7 @@ function makeModel(scene, type) {
     update = rocket(root);
     size = 6.2;
   } else if (type === 'astro') {
-    update = astronaut(root);
+    update = robot(root);
     size = 6.35;
   } else if (type === 'pointer') {
     const a = cursor(root);
@@ -720,7 +719,7 @@ function makeModel(scene, type) {
 }
 
 // All mesh coordinates are in CSS pixels. One camera, one depth buffer,
-// one astronaut throughout the flight.
+// one robot throughout the flight.
 export function flight(host) {
   const scene = new T.Scene(),
     camera = new T.OrthographicCamera(0, 1, 0, -1, 0.1, 12000);

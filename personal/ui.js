@@ -495,7 +495,7 @@ const runs = [...all('#works,#services,#approach')].map((node, k) => {
     const small = innerWidth < 681;
     items.forEach((item, i) => {
       let d = i - value;
-      if (k === 0 && Math.abs(d) > 2) d -= Math.sign(d) * 4;
+      if (k === 0 && Math.abs(d) > n / 2) d -= Math.sign(d) * n;
       const a = Math.abs(d),
         on = i === index;
       item.style.zIndex = String(10 - Math.round(a * 5));
@@ -733,14 +733,14 @@ function flightPath(w, h, t) {
     : Math.min(w * 0.44, h * 0.4);
   const homePose = [w * 0.5, h * (narrow ? 0.5 : 0.51), big, 0, 0, 0];
   const cardWidth = measures.card;
-  const sweep = Math.sin(atWork * 3 * Math.PI);
+  const sweep = Math.sin(atWork * (shots.length - 1) * Math.PI);
   const galleryPose = [
     Math.min(
       w - small * 0.4,
       w * 0.5 + cardWidth * 0.5 + small * 0.27 + Math.abs(sweep) * small * 0.29,
     ),
     h * (narrow ? 0.25 : 0.31) +
-      small * (narrow ? 0.36 : 0.78) * (1 - Math.cos(atWork * 3 * Math.PI)),
+      small * (narrow ? 0.36 : 0.78) * (1 - Math.cos(atWork * (shots.length - 1) * Math.PI)),
     small * (1 + 0.25 * sweep * sweep),
     -0.15 - sweep * 0.36,
     -0.46,
@@ -874,7 +874,7 @@ function advance(t) {
   beam = launch = null;
   shards.length = 0;
   flightPath(w, h, t);
-  const v = works.progress * 3,
+  const v = works.progress * (shots.length - 1),
     tug = Math.sin(Math.PI * v) ** 2;
   if (works.entry < 0.45 && works.exit < 0.45) {
     const shot = shots[works.index || 0].getBoundingClientRect();

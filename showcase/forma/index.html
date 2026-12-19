@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>FORMA — наушники H1</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #242525;
+      font: 16px Arial;
+      background: #e6e5e3;
+    }
+    main {
+      height: 100svh;
+      min-height: 530px;
+      position: relative;
+      background: radial-gradient(ellipse at 53% 35%, #fff, #d1d1d1);
+      overflow: hidden;
+    }
+    main:after {
+      content: "";
+      position: absolute;
+      bottom: 15%;
+      width: 35%;
+      left: 33%;
+      height: 4%;
+      background: radial-gradient(ellipse, #0005, transparent 65%);
+      filter: blur(10px);
+    }
+    h1 {
+      font: 900 23vw/0.95 Arial;
+      letter-spacing: -0.095em;
+      position: absolute;
+      left: 48.6%;
+      top: 44%;
+      transform: translate(-50%, -50%);
+      margin: 0;
+      color: white;
+    }
+    canvas,
+    .still img {
+      position: absolute;
+      inset: 0;
+      cursor: grab;
+      z-index: 1;
+      touch-action: pan-y;
+    }
+    .still img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    header,
+    footer {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      left: 4%;
+      right: 4%;
+      z-index: 3;
+      top: 4%;
+    }
+    footer {
+      top: auto;
+      bottom: 5%;
+    }
+    b {
+      font: 900 28px Arial;
+      letter-spacing: -0.07em;
+    }
+    button,
+    a {
+      cursor: pointer;
+      background: #222;
+      color: white;
+      border: 0;
+      text-decoration: none;
+      padding: 17px 26px;
+      border-radius: 48px;
+      font: inherit;
+    }
+    button:hover,
+    a:hover {
+      background: #e14713;
+    }
+    nav button {
+      padding: 0;
+      width: 34px;
+      height: 34px;
+      background: var(--tone);
+      border: 1px solid #0002;
+      margin: 5px;
+    }
+    nav button:hover,
+    nav button[aria-pressed="true"] {
+      background: var(--tone);
+      outline: 1px solid;
+      outline-offset: 3px;
+      color: #444;
+    }
+    small {
+      font: 12px monospace;
+      letter-spacing: 1px;
+    }
+    section {
+      background: #171719;
+      color: #fff;
+      padding: 10vh 6%;
+    }
+    h2 {
+      font-size: clamp(44px, 9vw, 160px);
+      letter-spacing: -0.07em;
+      line-height: 0.98;
+      margin: 0 auto 6vh;
+    }
+    details {
+      border-top: 1px solid #555;
+      padding: 25px 0;
+      line-height: 1.55;
+    }
+    summary {
+      cursor: pointer;
+      font-size: clamp(24px, 3vw, 54px);
+      letter-spacing: -0.04em;
+    }
+    p {
+      max-width: 530px;
+      color: #aaa;
+    }
+    dialog {
+      border: none;
+      border-radius: 26px;
+      padding: 34px;
+    }
+    dialog::backdrop {
+      background: #0007;
+      backdrop-filter: blur(8px);
+    }
+    dialog p {
+      color: #444;
+    }
+    @media (max-width: 680px) {
+      header small {
+        display: none;
+      }
+      header b {
+        font-size: 22px;
+      }
+      footer {
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+      }
+      footer small {
+        order: 3;
+        width: 100%;
+        text-align: center;
+      }
+      button,
+      a {
+        font-size: 13px;
+        padding: 15px;
+      }
+      h1 {
+        top: 26%;
+      }
+      main:after {
+        bottom: 23%;
+      }
+    }
+  </style>
+  <main>
+    <h1>FORMA</h1>
+    <header>
+      <b>((( H1 )))</b><small>ПОЛНОРАЗМЕРНЫЕ НАУШНИКИ</small
+      ><a href="#spec">Характеристики ↓</a>
+    </header>
+    <footer>
+      <nav>
+        <button aria-label="Апельсин" style="--tone: #fc5116"></button
+        ><button aria-label="Графит" style="--tone: #333"></button
+        ><button aria-label="Лаванда" style="--tone: #ada1db"></button>
+      </nav>
+      <small id="hint">↔ &nbsp; ПОТЯНИТЕ ДЛЯ ВРАЩЕНИЯ</small
+      ><button id="buy">Купить за 19 900 ₽</button>
+    </footer>
+  </main>
+  <section id="spec">
+    <h2>Слышать паузы.</h2>
+    <details open>
+      <summary>01　Тишина в метро</summary>
+      <p>
+        Микрофоны внутри и снаружи чашек улавливают гул. Активное шумоподавление
+        приглушает его, чтобы слышать тихие фрагменты на комфортной громкости.
+      </p>
+    </details>
+    <details>
+      <summary>02　До 48 часов музыки</summary>
+      <p>
+        До 48 часов без шумоподавления или до 32 часов с ним. Зарядка по USB-C
+        занимает два часа.
+      </p>
+    </details>
+    <details>
+      <summary>03　Посадка и звук</summary>
+      <p>
+        Вес 245 г. Сменные мягкие амбушюры и регулируемая дуга. Под тканевой
+        сеткой каждой чашки стоит 40-миллиметровый динамик.
+      </p>
+    </details>
+  </section>
+  <dialog>
+    <b>FORMA H1</b>
+    <p></p>
+    <p>Это демонстрация выбора комплектации. Заказ и оплата отключены.</p>
+    <button onclick="this.parentNode.close()">Продолжить просмотр</button>
+  </dialog>
+  <script src="../three.js"></script>
+  <script src="../world.js"></script>
+  <script src="h1.js"></script>
+</html>
