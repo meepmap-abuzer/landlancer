@@ -284,7 +284,8 @@ export function createDeck(mount, press) {
       press(key);
     }
   };
-  let song = 0,
+  let duration = 22,
+    song = 0,
     ticks = 0,
     playing = false;
   const names = ["Август", "Балкон", "Дворы"];
@@ -322,11 +323,11 @@ export function createDeck(mount, press) {
       d.strokeStyle = "#15396c";
       d.lineWidth = 4;
       d.strokeRect(40, 284, 432, 26);
-      d.fillRect(42, 286, (ticks % 64) * 6.7, 22);
+      d.fillRect(42, 286, Math.min(1, ticks / (duration * 10)) * 428, 22);
       d.font = "30px monospace";
       d.fillText(
         "0:" +
-          String(Math.floor((ticks % 64) * 0.345)).padStart(2, "0") +
+          String(Math.floor(ticks / 10)).padStart(2, "0") +
           "                 ↻",
         256,
         356,
@@ -336,7 +337,8 @@ export function createDeck(mount, press) {
   }
   mount.append(el);
   let width, height;
-  function update(t, amount, x, y, index, step, isPlaying) {
+  function update(t, amount, x, y, index, step, isPlaying, length) {
+    duration = Number.isFinite(length) ? length : 22;
     const w = mount.clientWidth,
       h = mount.clientHeight;
     if (!w || !h) return;

@@ -161,3 +161,72 @@ dialog#request {
   color: inherit;
   font-size: 25px;
 }
+@font-face {
+  font-family: Manrope;
+  src: url(../portfolio-assets/fonts/manrope-cyrillic-v20.woff2);
+  font-weight: 200 800;
+  unicode-range: U+0400-052F;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(../portfolio-assets/fonts/manrope-latin-v20.woff2);
+  font-weight: 200 800;
+}
+@font-face {
+  font-family: Os;
+  src: url(stories/media/oswald-cyrillic-v57.woff2);
+  font-weight: 200 700;
+  unicode-range: U+0400-052F;
+}
+@font-face {
+  font-family: Os;
+  src: url(stories/media/oswald-latin-v57.woff2);
+  font-weight: 200 700;
+}
+html {
+  scroll-behavior: smooth;
+}
+body .portfolio-return {
+  position: fixed;
+  left: 15px;
+  bottom: 16px;
+  z-index: 11;
+  background: #101116b8;
+  color: white;
+  border: 1px solid #fff6;
+  padding: 10px 15px;
+  backdrop-filter: blur(10px);
+  font:
+    600 13px Manrope,
+    Arial;
+  text-decoration: none;
+  border-radius: 22px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+body .portfolio-return:is(:focus-visible, .show, :hover) {
+  opacity: 1;
+  pointer-events: auto;
+  background: #11141ad6;
+}
+@media (max-width: 680px) {
+  body .portfolio-return {
+    font-size: 11px;
+    padding: 8px 11px;
+    bottom: 9px;
+    left: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  body .portfolio-return {
+    position: relative;
+    display: inline-block;
+    margin: 36px 0;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

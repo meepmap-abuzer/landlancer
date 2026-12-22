@@ -10,12 +10,14 @@
     />
     <link rel="stylesheet" href="../../demos/interactive.css" />
     <link rel="stylesheet" href="story.css" />
+    <link rel="stylesheet" href="edition.css" />
   </head>
   <body class="loyalty">
     <div id="progress"></div>
     <nav class="bar" aria-label="Навигация по проекту">
-      <a id="home" href="/#works"><b>✳</b> Lancer</a><a href="#read">Разбор</a
-      ><a href="#design">Интерфейс</a><a href="#try">Открыть демо ↗</a>
+      <a id="home" href="../../#works"><b>←</b> Lancer</a
+      ><a href="#read">Разбор</a><a href="#design">Интерфейс</a
+      ><a href="#try">Демо ↓</a>
     </nav>
     <header class="hero">
       <h1 class="sr">12К</h1>
@@ -29,14 +31,25 @@
         decoding="async"
       />
       <div class="orbit"><i>₽</i><i>+25</i></div>
-      <div class="signature">
-        <div>
-          <small>01 / 04　·　Telegram Mini App + веб-кабинет</small>
-          <p>Одна покупка. Два баланса.</p>
-        </div>
-        <a href="#read" aria-label="Читать статью">↓</a>
+      <div class="cartridge">
+        <img
+          src="../../summer/loyalty-cover.webp"
+          alt=""
+          width="1200"
+          height="500"
+          fetchpriority="high"
+        />
+        <div class="sparks" aria-hidden="true"></div>
       </div>
+      <button class="flip" aria-pressed="false">Сменить обложку ⇄</button>
     </header>
+    <div class="jacket">
+      <div>
+        <small>01 / 04　·　Telegram Mini App + веб-кабинет</small>
+        <p>Как отличить рубли от баллов за один взгляд</p>
+      </div>
+      <a href="#read">Читать кейс ↓</a>
+    </div>
     <main>
       <article id="read">
         <div class="copy" data-enter>
@@ -166,6 +179,74 @@
           </figure>
         </section>
       </article>
+      <section class="study" data-enter>
+        <div class="copy">
+          <small>12К　 /　 Под лупой</small>
+          <h2>У кассы нет времени на инструкцию</h2>
+          <div class="stepper">
+            <div>
+              <button aria-expanded="true">
+                <b>01</b>Показать карту<i aria-hidden="true"></i>
+              </button>
+              <div>
+                <p>
+                  Покупатель уже у кассы. Я вынес QR-код в верхний угол, чтобы
+                  не пришлось искать его в меню.
+                </p>
+              </div>
+            </div>
+            <div>
+              <button aria-expanded="false">
+                <b>02</b>Проверить кэшбэк<i aria-hidden="true"></i>
+              </button>
+              <div>
+                <p>
+                  Сумму в рублях вынес на лицевую сторону карты. Так видно,
+                  сколько можно списать при покупке.
+                </p>
+              </div>
+            </div>
+            <div>
+              <button aria-expanded="false">
+                <b>03</b>Вернуться за бонусом<i aria-hidden="true"></i>
+              </button>
+              <div>
+                <p>
+                  Баллы за визит живут отдельно от денег. Получить их можно
+                  здесь же, а выбрать награду — в магазине.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="device">
+          <div>
+            <img
+              src="media/12k-home.webp"
+              loading="lazy"
+              alt="Главный экран 12К"
+            /><button
+              style="left: 87%; top: 6%"
+              aria-label="Показать карту"
+              aria-pressed="true"
+            >
+              1</button
+            ><button
+              style="left: 71%; top: 23%"
+              aria-label="Проверить кэшбэк"
+              aria-pressed="false"
+            >
+              2</button
+            ><button
+              style="left: 75%; top: 70%"
+              aria-label="Вернуться за бонусом"
+              aria-pressed="false"
+            >
+              3
+            </button>
+          </div>
+        </div>
+      </section>
       <section id="try">
         <div class="demo-intro" data-enter>
           <small>Интерактивное демо</small>
@@ -194,18 +275,18 @@
     <footer>
       <a href="maverick.html" class="more"
         ><img
-          class=""
-          width="1536"
-          height="1024"
-          src="../../assets/scenes/maverick-cover.webp"
-          alt=""
+          width="1200"
+          height="500"
+          src="../../summer/maverick-cover.webp"
           loading="lazy"
-          decoding="async"
+          alt="Maverick"
         />
-        <div>
-          <small>Следующий проект　/　02</small><strong>Maverick ↗</strong>
-        </div></a
+        <div>Следующий кейс　↗</div></a
       >
+      <div class="end">
+        <a href="../index.html">← Все проекты</a
+        ><a href="https://t.me/LancerManager">Написать мне ↗</a>
+      </div>
     </footer>
     <dialog id="zoom"><button aria-label="Закрыть">×</button></dialog>
     <script src="../three.js"></script>

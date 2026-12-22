@@ -9,6 +9,7 @@ const types = {
   ".mjs": "text/javascript",
   ".svg": "image/svg+xml",
   ".webp": "image/webp",
+  ".mp3": "audio/mpeg",
   ".png": "image/png",
   ".woff2": "font/woff2",
   ".xml": "application/xml",

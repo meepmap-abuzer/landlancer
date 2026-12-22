@@ -1,214 +1,49 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><title>Aeria — атлас воздушных островов</title>
-  <link rel="stylesheet" href="../polish.css" />
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      height: 100svh;
-      margin: 0;
-      color: #163353;
-      font: 15px Arial;
-      overflow: hidden;
-      background: linear-gradient(170deg, #7cc5ed, #d8f6ff 67%, #ffeaaf);
-    }
-    main {
-      position: absolute;
-      inset: 0;
-      touch-action: none;
-      cursor: grab;
-      overflow: hidden;
-    }
-    main:active {
-      cursor: grabbing;
-    }
-    header,
-    footer {
-      position: absolute;
-      left: 4%;
-      right: 4%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      pointer-events: none;
-    }
-    header {
-      top: 4%;
-    }
-    footer {
-      bottom: 4%;
-    }
-    h1 {
-      font: italic bold clamp(35px, 5vw, 86px)/0.95 Georgia;
-      letter-spacing: -0.07em;
-      margin: 0;
-    }
-    button,
-    nav {
-      pointer-events: auto;
-      font: 600 14px Arial;
-      cursor: pointer;
-      background: #fffcf2;
-      color: inherit;
-      padding: 14px 20px;
-      border: 0;
-      border-radius: 32px;
-      box-shadow: 0 4px 12px #16335324;
-      transition: background 0.25s;
-    }
-    button:hover {
-      background: #ffde72;
-    }
-    nav {
-      padding: 3px;
-      white-space: nowrap;
-    }
-    nav button {
-      box-shadow: none;
-      padding: 9px 14px;
-      font-size: 19px;
-    }
-    main button {
-      position: absolute;
-      transform: translate(-50%, 0);
-      white-space: nowrap;
-      font-size: 14px;
-      padding: 10px 16px;
-    }
-    main button:before {
-      content: "✦";
-      color: #ed7728;
-      margin-right: 8px;
-    }
-    aside {
-      position: absolute;
-      left: 4%;
-      bottom: 16%;
-      width: min(355px, 92%);
-      background: ivory;
-      padding: 26px;
-      border-radius: 24px;
-      box-shadow: 0 10px 60px #1233;
-    }
-    h2 {
-      font: italic 36px Georgia;
-      margin: 12px 0;
-    }
-    aside button {
-      float: right;
-    }
-    p {
-      line-height: 1.55;
-    }
-    .still img {
-      position: absolute;
-      transform-origin: center;
-    }
-    small {
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-    @media (max-width: 680px) {
-      small {
-        display: none;
-      }
-      main button {
-        font-size: 12px;
-        padding: 7px 10px;
-      }
-      footer {
-        font-size: 12px;
-        bottom: 2%;
-      }
-      header {
-        top: 2%;
-      }
-      nav button {
-        padding: 7px 11px;
-      }
-      footer span {
-        max-width: 145px;
-      }
-    }
-  </style>
-  <link rel="stylesheet" href="flight.css" />
-  <div id="view">
-    <main>
-      <button>Маяк</button><button>Мельница</button
-      ><button>Обсерватория</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Aeria — воздушная почта</title>
+    <link rel="stylesheet" href="flight.css" />
+  </head>
+  <body>
+    <main
+      id="atlas"
+      tabindex="0"
+      aria-label="Архипелаг. Для перемещения используйте стрелки, для масштаба плюс и минус."
+    >
+      <div id="print" hidden></div>
+      <div class="markers">
+        <button>Маяк</button><button>Мельница</button
+        ><button>Обсерватория</button><button>Порт</button>
+      </div>
     </main>
     <header>
-      <h1>Aeria</h1>
-      <small>Воздушная почта　·　Рейс 07</small
-      ><button id="tour">Карта ⤢</button>
+      <div>
+        <h1>Aeria</h1>
+        <span>Воздушная почта</span>
+      </div>
+      <a class="return" href="../index.html#concepts">Все проекты ↗</a>
     </header>
+    <nav aria-label="Камера">
+      <button id="plus" aria-label="Приблизить">+</button
+      ><button id="minus" aria-label="Отдалить">−</button
+      ><button id="turn" aria-label="Повернуть карту">⟳</button
+      ><button id="reset" aria-label="Общий вид">⌖</button>
+    </nav>
     <footer>
-      <span><button id="leave">Начать полёт ↓</button></span>
-      <nav>
-        <button aria-label="Отдалить" id="minus">−</button
-        ><button aria-label="Общий вид" id="reset">◎</button
-        ><button aria-label="Приблизить" id="plus">+</button>
-      </nav>
+      <button id="start">
+        <b>✉</b> <span>Начать рейс</span> <small>0 / 3</small></button
+      ><button id="help" aria-label="Управление">?</button>
     </footer>
     <aside hidden>
-      <button aria-label="Закрыть" id="closeInfo">×</button><b></b>
+      <button id="close" aria-label="Закрыть">×</button><small></small>
       <h2></h2>
       <p></p>
-      <button id="next">Дальше →</button>
+      <button id="action"></button>
     </aside>
-  </div>
-  <div id="journey">
-    <section>
-      <div>
-        01　/　Бухта фонарей
-        <h2>Свет в тумане</h2>
-        <p>
-          До рассвета нужно доставить письмо на самую высокую точку архипелага.
-          Но туман скрыл причал. Зажгите маяк, чтобы почтальон увидел взлётную
-          полосу.
-        </p>
-        <button>Зажечь маяк</button>
-      </div>
-    </section>
-    <section>
-      <div>
-        02　/　Перевал
-        <h2>Поймать ветер</h2>
-        <p>
-          За хребтом воздух стоит неподвижно. Мельник умеет направлять поток
-          вдоль скал. Запустите лопасти, чтобы аэростат поднялся над облаками.
-        </p>
-        <button>Раскрутить лопасти</button>
-      </div>
-    </section>
-    <section>
-      <div>
-        03　/　Северный купол
-        <h2>Звёздный адрес</h2>
-        <p>
-          В конверте лежит карта нового созвездия. Поверните телескоп на север,
-          и над обсерваторией загорится Почтовая птица.
-        </p>
-        <button>Найти созвездие</button>
-      </div>
-    </section>
-    <section class="end">
-      <div>
-        <strong>✧　✧　✧</strong>
-        <h2>Бортовой журнал</h2>
-        <p id="logbook"></p>
-        <button id="finish"></button>
-      </div>
-    </section>
-  </div>
-  <script src="../three.js"></script>
-  <script src="../world.js"></script>
-  <script src="atlas.js"></script>
-  <script src="flight.js"></script>
-  <script src="../polish.js"></script>
+    <script src="../three.js"></script>
+    <script src="atlas.js"></script>
+    <script src="flight.js"></script>
+  </body>
 </html>

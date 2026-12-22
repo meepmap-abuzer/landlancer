@@ -24,6 +24,12 @@ tasteLab();
 cooker.oninput = () => {
   const v = Number(cooker.value),
     i = v < 24 ? 0 : v < 55 ? 1 : v < 82 ? 2 : 3;
+  const trace = document.querySelector(".heatline");
+  const pos = trace.getPointAtLength((trace.getTotalLength() * v) / 100);
+  const dot = trace.nextElementSibling;
+  dot.setAttribute("cx", pos.x);
+  dot.setAttribute("cy", pos.y);
+  trace.style.strokeDasharray = v + " 100";
   grain.style.setProperty(
     "--bean",
     "hsl(" + (88 - 0.7 * v) + " 46% " + (62 - v * 0.52) + "%)",

@@ -4,6 +4,37 @@ let root = group(scene),
   soft = new T.MeshStandardMaterial({ roughness: 0.84 }),
   dark = 0x202126,
   metal = 0xa9adb3;
+// Fine-knit ear pads, cloth over the mesh, machined aluminium rim.
+function knit() {
+  const el = document.createElement("canvas");
+  el.width = el.height = 128;
+  const c = el.getContext("2d");
+  c.fillStyle = "#333";
+  c.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 16; i++)
+    for (let j = 0; j < 16; j++) {
+      c.strokeStyle = (i + j) % 2 ? "#eee" : "#aaa";
+      c.lineWidth = 2.7;
+      c.beginPath();
+      c.moveTo(i * 8, j * 8 + 1);
+      c.lineTo(i * 8 + 4, j * 8 + 6);
+      c.lineTo(i * 8 + 8, j * 8 + 1);
+      c.stroke();
+    }
+  const tex = new T.CanvasTexture(el);
+  tex.wrapS = tex.wrapT = T.RepeatWrapping;
+  tex.repeat.set(10, 4);
+  return tex;
+}
+soft.bumpMap = knit();
+soft.bumpScale = 0.023;
+coat.roughness = 0.32;
+coat.metalness = 0.14;
+const edge = new T.MeshStandardMaterial({
+  color: 0xb8babe,
+  roughness: 0.27,
+  metalness: 0.45,
+});
 function arc(r, thickness, color, flat) {
   let a = mesh(
     root,
@@ -59,6 +90,31 @@ for (let sign of [-1, 1]) {
     let a = j * 0.05 - 0.3;
     ball(cup, dark, 0.019, Math.sin(a) * 0.94, -1.117 * Math.cos(a), 0.31);
   }
+  ring(0.828, 0.317, edge, 0.009);
+  ring(0.987, 0.275, coat, 0.032);
+  const dial = cyl(
+    cup,
+    edge,
+    0.079,
+    0.079,
+    0.185,
+    sign * 0.84,
+    -0.74,
+    0.19,
+    32,
+  );
+  dial.rotation.x = Math.PI / 2;
+  for (let j = 0; j < 6; j++)
+    box(
+      cup,
+      dark,
+      0.018,
+      0.065,
+      0.016,
+      sign * 0.84 + (j - 2.5) * 0.021,
+      -0.745,
+      0.29,
+    );
   box(cup, metal, 0.32, 0.068, 0.12, 0.02, -1.27, 0.063);
 }
 let angle = -0.78,
@@ -74,6 +130,9 @@ if (!renderer) {
 let buttons = [...document.querySelectorAll("nav button")];
 function select(i) {
   choice = i;
+  document.querySelector("#finish").textContent =
+    "0" + (i + 1) + "　/　" + buttons[i].ariaLabel;
+  document.body.dataset.color = i;
   const pack = document.querySelector(".pack img");
   if (pack) {
     pack.src = i + ".webp";
@@ -110,10 +169,11 @@ run(
     });
   },
   (t, ease) => {
-    const scroll = Math.max(
+    const raw = Math.max(
       0,
       Math.min(1, -parts.getBoundingClientRect().top / stage.clientHeight),
     );
+    const scroll = raw * raw * (3 - 2 * raw);
     stage.style.setProperty("--s", scroll);
     stage.querySelector("footer").inert = scroll > 0.5;
     layers.forEach((cup) =>
@@ -136,10 +196,10 @@ run(
     rot += (angle - rot) * ease;
     root.rotation.set(
       0.18,
-      rot + Math.sin(0.61 * t) * 0.095 + scroll * 0.46,
+      rot + Math.sin(0.61 * t) * 0.08 + scroll * 1.15,
       -0.24 + scroll * 0.24,
     );
     root.position.y = 0.12 * Math.sin(1.5 * t) + scroll * 0.59;
-    root.scale.setScalar(1 - 0.17 * scroll);
+    root.scale.setScalar(1.09 - 0.27 * scroll);
   },
 );

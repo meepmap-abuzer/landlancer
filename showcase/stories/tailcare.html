@@ -10,12 +10,14 @@
     />
     <link rel="stylesheet" href="../../demos/interactive.css" />
     <link rel="stylesheet" href="story.css" />
+    <link rel="stylesheet" href="edition.css" />
   </head>
   <body class="tailcare">
     <div id="progress"></div>
     <nav class="bar" aria-label="Навигация по проекту">
-      <a id="home" href="/#works"><b>✳</b> Lancer</a><a href="#read">Разбор</a
-      ><a href="#design">Интерфейс</a><a href="#try">Открыть демо ↗</a>
+      <a id="home" href="../../#works"><b>←</b> Lancer</a
+      ><a href="#read">Разбор</a><a href="#design">Интерфейс</a
+      ><a href="#try">Демо ↓</a>
     </nav>
     <header class="hero">
       <img
@@ -29,14 +31,25 @@
       />
       <h1 aria-label="TailCare"><span>Tail</span><span>Care</span></h1>
       <div class="petals" aria-hidden="true"></div>
-      <div class="signature">
-        <div>
-          <small>03 / 04　·　Сервис помощи питомцам</small>
-          <p>Помочь собаке найти дом.</p>
-        </div>
-        <a href="#read" aria-label="Читать статью">↓</a>
+      <div class="cartridge">
+        <img
+          src="../../summer/tailcare-cover.webp"
+          alt=""
+          width="1200"
+          height="500"
+          fetchpriority="high"
+        />
+        <div class="sparks" aria-hidden="true"></div>
       </div>
+      <button class="flip" aria-pressed="false">Сменить обложку ⇄</button>
     </header>
+    <div class="jacket">
+      <div>
+        <small>03 / 04　·　Сервис помощи питомцам</small>
+        <p>Как одной фразой разделить два разных поиска</p>
+      </div>
+      <a href="#read">Читать кейс ↓</a>
+    </div>
     <main>
       <article id="read">
         <div class="copy" data-enter>
@@ -214,6 +227,74 @@
           </ol>
         </section>
       </article>
+      <section class="study" data-enter>
+        <div class="copy">
+          <small>TailCare　 /　 Под лупой</small>
+          <h2>Человек ищет собаку. С чего начать?</h2>
+          <div class="stepper">
+            <div>
+              <button aria-expanded="true">
+                <b>01</b>Рассказать о пропаже<i aria-hidden="true"></i>
+              </button>
+              <div>
+                <p>
+                  Когда пропал питомец, хочется сразу оставить объявление. Я
+                  поднял это действие на первый экран.
+                </p>
+              </div>
+            </div>
+            <div>
+              <button aria-expanded="false">
+                <b>02</b>Помочь в поисках<i aria-hidden="true"></i>
+              </button>
+              <div>
+                <p>
+                  Увидели собаку на улице? Можно свериться с объявлениями о
+                  пропаже и передать хозяину место встречи.
+                </p>
+              </div>
+            </div>
+            <div>
+              <button aria-expanded="false">
+                <b>03</b>Найти друга<i aria-hidden="true"></i>
+              </button>
+              <div>
+                <p>
+                  Вместо объявлений о пропаже будущему хозяину нужны животные из
+                  приютов. Для них есть отдельный каталог.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="device">
+          <div>
+            <img
+              src="media/home.webp"
+              loading="lazy"
+              alt="Главный экран TailCare"
+            /><button
+              style="left: 19%; top: 54%"
+              aria-label="Рассказать о пропаже"
+              aria-pressed="true"
+            >
+              1</button
+            ><button
+              style="left: 39%; top: 81%"
+              aria-label="Помочь в поисках"
+              aria-pressed="false"
+            >
+              2</button
+            ><button
+              style="left: 64%; top: 79%"
+              aria-label="Найти друга"
+              aria-pressed="false"
+            >
+              3
+            </button>
+          </div>
+        </div>
+      </section>
       <section id="try">
         <div class="demo-intro" data-enter>
           <small>Интерактивное демо</small>
@@ -241,18 +322,18 @@
     <footer>
       <a href="gift-roulette.html" class="more"
         ><img
-          class=""
-          width="1536"
-          height="1024"
-          src="../../assets/scenes/gift-roulette-cover.webp"
-          alt=""
+          width="1200"
+          height="500"
+          src="../../summer/gift-roulette-cover.webp"
           loading="lazy"
-          decoding="async"
+          alt="Gift Roulette"
         />
-        <div>
-          <small>Следующий проект　/　04</small><strong>Gift Roulette ↗</strong>
-        </div></a
+        <div>Следующий кейс　↗</div></a
       >
+      <div class="end">
+        <a href="../index.html">← Все проекты</a
+        ><a href="https://t.me/LancerManager">Написать мне ↗</a>
+      </div>
     </footer>
     <dialog id="zoom"><button aria-label="Закрыть">×</button></dialog>
     <script src="scroll.js"></script>

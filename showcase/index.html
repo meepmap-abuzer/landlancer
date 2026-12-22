@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Булат / Lancer — демосайты и разборы проектов</title>
+    <link rel="stylesheet" href="polish.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: #0b0c1a;
+        color: white;
+        font:
+          600 16px Manrope,
+          Arial;
+        scroll-padding-top: 56px;
+      }
+      body {
+        margin: 0 auto;
+        width: min(92%, 1400px);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      nav,
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 4vw;
+        border-bottom: 1px solid #fff3;
+        padding: 18px 0;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        background: #0b0c1af5;
+        z-index: 2;
+        font-size: 14px;
+      }
+      nav a:first-child,
+      footer a:first-child {
+        margin-right: auto;
+      }
+      nav a:first-child {
+        font-size: 20px;
+        letter-spacing: -0.05em;
+      }
+      a:hover {
+        color: #c3fe65;
+      }
+      h1,
+      h2 {
+        font-size: clamp(43px, 6.6vw, 108px);
+        line-height: 1;
+        letter-spacing: -0.07em;
+        margin: 8vh 0 4vh;
+      }
+      #concepts,
+      #cases {
+        display: flow-root;
+      }
+      h1 small,
+      h2 small {
+        color: #c3fe65;
+        font: 500 14px monospace;
+        letter-spacing: 0;
+        vertical-align: top;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4vw 2vw;
+      }
+      .grid a {
+        display: block;
+      }
+      .grid span {
+        display: block;
+        aspect-ratio: 2.4;
+        overflow: hidden;
+        background: #1a2134;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: scale 0.7s cubic-bezier(0.16, 0.78, 0.32, 1);
+      }
+      .grid a:hover img {
+        scale: 1.04;
+      }
+      .grid b {
+        display: flex;
+        font-size: clamp(26px, 3vw, 54px);
+        line-height: 1.2;
+        justify-content: space-between;
+        align-items: center;
+        letter-spacing: -0.055em;
+        margin: 14px 0 7px;
+      }
+      .grid b:after {
+        content: "↗";
+        color: #c3fe65;
+        font: 25px Arial;
+      }
+      .grid p {
+        color: #c9cbe3;
+        margin: 0;
+        text-wrap: pretty;
+        max-width: 36em;
+        font-weight: 500;
+        line-height: 1.48;
+      }
+      footer {
+        border-top: 1px solid #fff3;
+        margin: 9vh 0 4vh;
+      }
+      @media (max-width: 720px) {
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 34px;
+        }
+        nav,
+        footer {
+          font-size: 13px;
+        }
+        nav a:first-child {
+          font-size: 16px;
+        }
+        h1,
+        h2 {
+          margin: 5vh 0 3vh;
+        }
+        .grid p {
+          font-size: 15px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        img {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="../#works" id="home">← Lancer</a><a href="#concepts">Демосайты</a
+      ><a href="#cases">Кейсы</a>
+    </nav>
+    <main>
+      <section id="concepts">
+        <h1>Демосайты <small>[ 01 — 04 ]</small></h1>
+        <div class="grid">
+          <a href="aero/index.html"
+            ><span><img src="../summer/aero-cover.webp" alt="" /></span
+            ><b>Aeria</b>
+            <p>
+              Облетите архипелаг, зажгите маяк и доставьте письмо в
+              обсерваторию.
+            </p></a
+          >
+          <a href="forma/index.html"
+            ><span><img src="../summer/forma-cover.webp" alt="" /></span
+            ><b>FORMA</b>
+            <p>
+              Разберите наушники по слоям и послушайте, как меняется звук в
+              метро.
+            </p></a
+          >
+          <a href="lot/index.html"
+            ><span><img src="../summer/lot-cover.webp" alt="" /></span
+            ><b>LOT</b>
+            <p>
+              Подберите зерно по вкусу и заварите чашку кофе со встроенным
+              таймером.
+            </p></a
+          >
+          <a href="moss/index.html"
+            ><span><img src="../summer/moss-cover.webp" alt="" /></span
+            ><b>MOSS</b>
+            <p>
+              Пройдите от дома по лесной тропе к причалу и соберите план
+              поездки.
+            </p></a
+          >
+        </div>
+      </section>
+      <section id="cases">
+        <h2>Разборы проектов <small>[ 05 — 08 ]</small></h2>
+        <div class="grid">
+          <a href="stories/loyalty.html"
+            ><span
+              ><img
+                loading="lazy"
+                src="../summer/loyalty-cover.webp"
+                alt="" /></span
+            ><b>12К</b>
+            <p>
+              Кэшбэк и баллы в одной программе лояльности. Интерфейсы участника
+              и управляющего.
+            </p></a
+          >
+          <a href="stories/maverick.html"
+            ><span
+              ><img
+                loading="lazy"
+                src="../summer/maverick-cover.webp"
+                alt="" /></span
+            ><b>Maverick</b>
+            <p>
+              Как превратить сканирование кода на упаковке в повод вернуться в
+              клуб.
+            </p></a
+          >
+          <a href="stories/tailcare.html"
+            ><span
+              ><img
+                loading="lazy"
+                src="../summer/tailcare-cover.webp"
+                alt="" /></span
+            ><b>TailCare</b>
+            <p>
+              Как помочь найти и пропавшую собаку, и нового друга из приюта.
+            </p></a
+          >
+          <a href="stories/gift-roulette.html"
+            ><span
+              ><img
+                loading="lazy"
+                src="../summer/gift-roulette-cover.webp"
+                alt="" /></span
+            ><b>Gift Roulette</b>
+            <p>
+              Куда смотрит игрок и как показать результат раунда в четырёх
+              разных режимах.
+            </p></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="#concepts">К началу ↑</a
+      ><a href="https://t.me/LancerManager">Написать мне ↗</a>
+    </footer>
+    <script>
+      if (location.protocol === "file:")
+        document.querySelector("#home").href = "../../Lancer.html#works";
+    </script>
+  </body>
+</html>

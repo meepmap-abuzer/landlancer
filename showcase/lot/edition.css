@@ -1,0 +1,395 @@
+body {
+  font-family: Manrope, Arial;
+  overflow-x: clip;
+}
+header {
+  height: 94svh;
+  min-height: 580px;
+  background: radial-gradient(ellipse at center, #fff4, transparent 71%);
+}
+header.model .tin {
+  visibility: hidden;
+}
+header .product {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  filter: drop-shadow(14px 28px 14px #4f1b1b3d);
+  clip-path: inset(12% 0 12%);
+}
+header .product:active {
+  cursor: grabbing;
+}
+header h1 {
+  font: 700 29vw/0.95 Os;
+  letter-spacing: -0.06em;
+  transform: scaleX(1.07);
+  top: 45%;
+  color: #251415;
+}
+header[data-country="1"] h1 {
+  font-size: 35vw;
+}
+header[data-country="2"] h1 {
+  font-size: 25vw;
+}
+header .price {
+  z-index: 2;
+  pointer-events: none;
+  background: #fff3de;
+  border: none;
+  height: auto;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(
+    50% 0,
+    58% 7%,
+    68% 3%,
+    73% 13%,
+    85% 13%,
+    86% 25%,
+    97% 30%,
+    93% 42%,
+    100% 50%,
+    93% 58%,
+    97% 70%,
+    86% 75%,
+    85% 87%,
+    73% 87%,
+    68% 97%,
+    58% 93%,
+    50% 100%,
+    42% 93%,
+    32% 97%,
+    27% 87%,
+    15% 87%,
+    14% 75%,
+    3% 70%,
+    7% 58%,
+    0 50%,
+    7% 42%,
+    3% 30%,
+    14% 25%,
+    15% 13%,
+    27% 13%,
+    32% 3%,
+    42% 7%
+  );
+  width: clamp(100px, 13vw, 186px);
+  font: 700 clamp(19px, 2.25vw, 30px) Os;
+  left: 62%;
+  top: 58%;
+}
+header .serve {
+  z-index: 2;
+  pointer-events: none;
+}
+.tape {
+  height: 6svh;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+}
+.tape div {
+  font: 700 2.7vh Os;
+  letter-spacing: 0.015em;
+}
+.guide#choose {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-items: center;
+  padding: 0;
+  min-height: 76svh;
+  background: #ffefcd;
+  color: #251615;
+  --action: #251615;
+  --on: #fff5be;
+}
+#choose:before {
+  content: "";
+  background: url(tray.webp) center/cover;
+  align-self: stretch;
+  scale: 1.04;
+  transform: translateY(calc((var(--pace, 0.5) - 0.5) * 5%));
+}
+#choose .questions {
+  padding: 10vh 5vw;
+}
+#choose button {
+  color: inherit;
+  border: 2px solid currentColor;
+}
+#choose button:hover {
+  background: #251615;
+  color: #fff4cd;
+}
+.lab {
+  display: grid;
+  grid-template-columns: 54% 46%;
+  padding: 0;
+  text-align: left;
+  background: #f8efd9;
+}
+.labcopy,
+.profile,
+#farm,
+.lab > a {
+  grid-column: 2;
+  margin: 0 12%;
+}
+.labcopy {
+  padding-top: 10vh;
+}
+.lab h2,
+.brew h2,
+#pick h2,
+.curve h2,
+#choose h3 {
+  font: 700 clamp(42px, 5vw, 110px)/1.01 Manrope;
+  letter-spacing: -0.075em;
+  margin: 28px 0;
+}
+.selector {
+  justify-content: start;
+}
+.fruit {
+  grid-area: 1/1/5/2;
+  height: auto;
+  min-height: 88svh;
+  border-radius: 0;
+  width: 100%;
+  margin: 0;
+}
+#flavour {
+  bottom: 8%;
+  font: 700 clamp(19px, 2.3vw, 42px) Manrope;
+  letter-spacing: -0.04em;
+}
+.profile {
+  justify-content: space-between;
+  margin-block: 32px;
+  gap: 12px;
+}
+.profile > div {
+  flex: 1;
+}
+.profile meter {
+  width: 100%;
+}
+#farm {
+  max-width: none;
+  min-height: 6.5em;
+}
+.lab > a {
+  align-self: start;
+  justify-self: start;
+  margin-top: 24px;
+  margin-bottom: 9vh;
+}
+article p,
+#pick p {
+  font: 500 clamp(17px, 1.4vw, 25px)/1.45 Manrope;
+  letter-spacing: -0.016em;
+}
+.roast {
+  height: 92svh;
+}
+.curve {
+  background: #ffaa41;
+}
+.curve .stamp {
+  margin: auto;
+}
+.curve h2 {
+  margin: 28px auto;
+}
+.roaster {
+  max-width: 900px;
+  height: clamp(200px, 36svh, 405px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: auto;
+  background:
+    repeating-linear-gradient(#271a1625 0 1px, transparent 1px 20%),
+    repeating-linear-gradient(90deg, #271a1625 0 1px, transparent 1px 10%);
+  outline: 1px solid #271a1625;
+}
+.roaster svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 0 #fff8cc);
+}
+.roaster #grain {
+  height: 80%;
+  width: auto;
+  margin: 0;
+  aspect-ratio: 0.69;
+}
+.curve :is(input, .scale) {
+  width: min(900px, 100%);
+}
+.curve input {
+  margin-top: 24px;
+}
+.brew {
+  background: #1b1612;
+  display: grid;
+  grid-template-columns: 49% 51%;
+  align-items: center;
+  padding: 0;
+}
+.brew:after {
+  content: "";
+  background: url(pour.webp) center/cover;
+  align-self: stretch;
+  transform: scale(1.07) translateY(calc((var(--pace, 0.5) - 0.5) * 10%));
+}
+.timer {
+  padding: 8vh 4vw;
+}
+.clockface {
+  width: min(245px, 44vw);
+  margin: 32px auto;
+}
+.clockface #watch {
+  font-size: clamp(38px, 5vw, 66px);
+}
+#pick {
+  padding: 12vh 5%;
+  background: var(--paper);
+  color: #251615;
+  display: grid;
+  place-items: center;
+  background-image: repeating-linear-gradient(
+    130deg,
+    #ffffff21 0 1px,
+    transparent 1px 10px
+  );
+}
+.slip {
+  padding: 4vh 5vw 6vh;
+  width: min(100%, 925px);
+  background: #fff8e6;
+  box-shadow: 0 28px 72px #3a150b44;
+  position: relative;
+}
+.slip:before,
+.slip:after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 11px;
+  background:
+    linear-gradient(45deg, #fff8e6 50%, transparent 51%) 0 0/20px 20px,
+    linear-gradient(-45deg, #fff8e6 50%, transparent 51%) 0 0/20px 20px;
+}
+.slip:after {
+  top: auto;
+  bottom: -10px;
+  rotate: 180deg;
+}
+.slip .row {
+  border-top: 2px dashed #27151166;
+}
+#pick .row select {
+  background: #fff8e6;
+  max-width: 100%;
+}
+#pick button.active,
+#buy {
+  background: #251615;
+  color: #fff0d6;
+}
+@media (max-width: 850px) {
+  #choose.guide,
+  .brew,
+  .lab {
+    display: flex;
+    flex-direction: column;
+  }
+  #choose:before,
+  .brew:after {
+    min-height: 63vw;
+  }
+  #choose .questions {
+    padding: 48px 6%;
+  }
+  .lab {
+    padding-bottom: 50px;
+  }
+  .labcopy,
+  .lab .profile,
+  #farm,
+  .lab > a {
+    margin: 26px 6% 0;
+  }
+  .labcopy {
+    padding-top: 18px;
+  }
+  .fruit {
+    min-height: 0;
+    height: 73vw;
+    margin-top: 24px;
+  }
+  #farm {
+    min-height: 0;
+  }
+  .lab .profile {
+    font-size: 14px;
+  }
+  .lab a {
+    align-self: start;
+  }
+  .timer {
+    padding: 48px 5%;
+  }
+  .brew:after {
+    order: -1;
+  }
+  .slip section button,
+  .method button {
+    padding: 10px;
+    font-size: 13px;
+  }
+  #pick .row {
+    gap: 14px;
+    flex-wrap: wrap;
+    text-align: left;
+  }
+  #pick .row span {
+    max-width: 100%;
+  }
+}
+@media (max-width: 680px) {
+  header h1 {
+    top: 26%;
+    font-size: 30vw;
+  }
+  header .price {
+    left: auto;
+    right: 4%;
+    top: 60%;
+    width: 92px;
+  }
+  header .product {
+    clip-path: inset(17% 0 19%);
+  }
+  nav span {
+    display: none;
+  }
+  header .serve {
+    bottom: 16%;
+  }
+}

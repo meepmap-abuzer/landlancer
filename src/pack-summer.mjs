@@ -4,8 +4,12 @@ import { resolve } from "node:path";
 const output = resolve(process.argv[2] || "../Lancer.html");
 const read = (path) => file(path, "utf8");
 const url = (path) =>
-  "data:image/" +
-  (path.endsWith(".png") ? "png" : "webp") +
+  "data:" +
+  (path.endsWith(".mp3")
+    ? "audio/mpeg"
+    : path.endsWith(".png")
+      ? "image/png"
+      : "image/webp") +
   ";base64," +
   file(path).toString("base64");
 const assets = Object.fromEntries(
@@ -13,9 +17,19 @@ const assets = Object.fromEntries(
     "assets/pixel/maker-guide-stable-v6.png",
     "summer/day.webp",
     "summer/dusk.webp",
-    ...["loyalty", "maverick", "gift-roulette", "tailcare"].map(
-      (id) => "summer/" + id + "-cover.webp",
-    ),
+    "summer/august.mp3",
+    "summer/balcony.mp3",
+    "summer/yards.mp3",
+    ...[
+      "aero",
+      "forma",
+      "lot",
+      "moss",
+      "loyalty",
+      "maverick",
+      "gift-roulette",
+      "tailcare",
+    ].map((id) => "summer/" + id + "-cover.webp"),
   ].map((path) => [path, url(path)]),
 );
 const css = read("summer/style.css").replace(

@@ -455,13 +455,26 @@ function roomObjects(scene) {
   shade(scene, -0.46, 2.59, 6.85, 2.26);
   const keys = [],
     labels = [
-      "Esc1234567890",
-      "1234567890-=",
-      "QWERTYUIOP[]",
-      "ASDFGHJKL;",
-      "ZXCVBNM,./",
-      "",
+      [
+        "Esc",
+        ...Array.from({ length: 12 }, (_, i) => "F" + (i + 1)),
+        "Pr",
+        "Del",
+      ],
+      ["~", ..."1234567890-=", "←"],
+      ["Tab", ..."QWERTYUIOP[]", "↲"],
+      ["Caps", ..."ASDFGHJKL;'", "Enter"],
+      ["Shift", ..."ZXCVBNM,./", "Shift"],
+      ["Ctrl", "Alt", "◆", "", "◆", "Alt", "Ctrl"],
     ];
+  const extra = [
+    ["Ins", "Hm", "Pg", "N", "/", "*", "−"],
+    ["Del", "End", "Pg", "7", "8", "9", "+"],
+    ["", "", "", "4", "5", "6", "+"],
+    ["", "", "", "1", "2", "3", "↲"],
+    ["", "↑", "", "0", "0", ".", "↲"],
+    ["←", "↓", "→", "0", "0", ".", "↲"],
+  ];
   for (let j = 0; j < 6; j++) {
     const widths = [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -474,12 +487,7 @@ function roomObjects(scene) {
     let x = -2.32;
     for (let i = 0; i < widths.length; i++) {
       const w = widths[i] * 0.209;
-      keys.push([
-        x + w * 0.5,
-        j * 0.206 - 0.5,
-        w - 0.021,
-        j === 0 ? (i ? "F" + i : "Esc") : labels[j][i] || "",
-      ]);
+      keys.push([x + w * 0.5, j * 0.206 - 0.5, w - 0.021, labels[j][i] || ""]);
       x += w;
     }
     for (let i = 0; i < 7; i++)
@@ -488,7 +496,7 @@ function roomObjects(scene) {
           0.976 + i * 0.19 + (i > 2 ? 0.06 : 0),
           j * 0.206 - 0.5,
           0.174,
-          i > 2 ? String((24 - j * 4 + i) % 10) : "",
+          extra[j][i],
         ]);
   }
   const inst = new T.InstancedMesh(
@@ -510,7 +518,80 @@ function roomObjects(scene) {
       c.fillText(str, (x / 4.86 + 0.5) * 1024, 165 + (z / 1.48) * 320);
     });
   });
-  panel(keyboard, label, 4.86, 1.48, 0, 0.242, 0).rotation.x = -pi / 2;
+  // Share one glyph atlas and a single indexed draw across the keyboard.
+  const positions = [],
+    uv = [],
+    indices = [];
+  keys.forEach(([x, z, w], i) => {
+    for (const [dx, dz] of [
+      [-1, -1],
+      [-1, 1],
+      [1, 1],
+      [1, -1],
+    ]) {
+      const px = x + (dx * w) / 2,
+        pz = z + dz * 0.089;
+      positions.push(px, 0.244, pz);
+      uv.push(0.5 + px / 4.86, 0.5 - pz / 1.48);
+    }
+    const a = 4 * i;
+    indices.push(a, a + 1, a + 2, a, a + 2, a + 3);
+  });
+  const glyphs = new T.BufferGeometry();
+  const vertices = new T.Float32BufferAttribute(positions, 3);
+  glyphs.setAttribute("position", vertices);
+  glyphs.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+  glyphs.setIndex(indices);
+  keyboard.add(new T.Mesh(glyphs, label));
+  const held = new Map(),
+    tmp = new T.Matrix4(),
+    ink = new T.Color();
+  function press(id, down = true) {
+    if (down) held.set(id, { start: performance.now(), release: Infinity });
+    else if (held.has(id)) {
+      const hit = held.get(id);
+      hit.release = Math.max(hit.start + 105, performance.now());
+    }
+  }
+  function animateKeys() {
+    if (!held.size) return;
+    const now = performance.now();
+    for (const [i, state] of held) {
+      const amount =
+        ease(now - state.start, 0, 56) *
+        (1 - ease(now - state.release, 0, 145));
+      inst.getMatrixAt(i, tmp);
+      tmp.elements[13] = 0.174 - amount * 0.067;
+      inst.setMatrixAt(i, tmp);
+      inst.setColorAt(
+        i,
+        ink.setHex(i % 6 === 0 ? 0xc7bcb1 : 0xfff9ea).lerp(glow, amount),
+      );
+      for (let j = 0; j < 4; j++)
+        vertices.setY(i * 4 + j, 0.244 - 0.067 * amount);
+      if (now >= state.release + 145) held.delete(i);
+    }
+    inst.instanceMatrix.needsUpdate =
+      inst.instanceColor.needsUpdate =
+      vertices.needsUpdate =
+        true;
+  }
+  const glow = new T.Color(0x86e5ff),
+    localRay = new T.Ray(),
+    plane = new T.Plane(new T.Vector3(0, 1, 0), -0.244),
+    keyPoint = new T.Vector3();
+  function keyAt(ray) {
+    const point = localRay
+      .copy(ray)
+      .applyMatrix4(tmp.copy(keyboard.matrixWorld).invert())
+      .intersectPlane(plane, keyPoint);
+    if (!point || Math.abs(point.x) > 2.43 || Math.abs(point.z) > 0.72)
+      return -1;
+    return keys.findIndex(
+      ([x, z, w]) =>
+        Math.abs(x - point.x) <= w / 2 + 0.01 && Math.abs(z - point.z) <= 0.103,
+    );
+  }
   const mouse = group(scene, 2.8, 0.05, 2.49);
   mouse.rotation.y = 0.18;
   shade(scene, 2.8, 2.51, 1.42, 1.65);
@@ -568,7 +649,7 @@ function roomObjects(scene) {
   put(scene, new T.PointLight(0x8c88ff, 15, 12), 4, 5, 4);
   put(scene, new T.PointLight(0xb6b8ff, 1.75, 4), 0, 1.52, 1.3);
   put(scene, new T.PointLight(0xeca771, 10, 8), -1, 4, 6);
-  return { tv, pc };
+  return { tv, pc, keyboard, keyAt, press, animateKeys, held };
 }
 export function create(stage, sky, maker) {
   const renderer = new T.WebGLRenderer({
@@ -684,7 +765,8 @@ void main(){
     last = -1,
     ready = false,
     previous = null;
-  const { tv, pc } = roomObjects(office);
+  const { tv, pc, keyboard, keyAt, press, animateKeys, held } =
+    roomObjects(office);
   const screen = new T.ShaderMaterial({
     uniforms: {
       picture: { value: null },
@@ -756,7 +838,7 @@ void main(){
     toyShadow.scale.set(dim * 0.31, dim * 0.038, 1);
     toyShadow.position.set(0, -0.335 * h, -202);
   }
-  function draw(p, t, x, y, hi, wave, index, cover, name, stamp) {
+  function draw(p, t, x, y, hi, wave, index, cover, name, stamp, total, demo) {
     const u = screen.uniforms;
     if (p < 0.48) {
       const jump = toy.pose(t, x, y, wave);
@@ -825,9 +907,17 @@ void main(){
         c.fillRect(0, 0, 1200, 84);
         c.fillStyle = "white";
         c.font = "bold 44px Arial";
-        c.fillText("D:  /  Работы  /  " + name, 46, 59);
+        c.fillText(
+          (demo ? "D:  /  Демо  /  " : "D:  /  Кейсы  /  ") + name,
+          46,
+          59,
+        );
         c.font = "39px monospace";
-        c.fillText("0" + (index + 1) + " / 04", 970, 58);
+        c.fillText(
+          "0" + (index + 1) + " / " + String(total).padStart(2, "0"),
+          970,
+          58,
+        );
         if (cover) {
           const scale = Math.max(1200 / cover.width, 505 / cover.height);
           c.save();
@@ -845,33 +935,35 @@ void main(){
         }
         c.font = "bold 46px Arial";
         c.textAlign = "center";
-        ["←", "Открыть кейс ↗", "→"].forEach((label, i) => {
-          const start = [20, 214, 1000][i],
-            len = i === 1 ? 768 : 180;
-          c.fillStyle = "#fff";
-          c.fillRect(start, 602, len, 89);
-          c.fillStyle = "#504f5e";
-          c.fillRect(start + 5, 607, len, 89);
-          c.fillStyle = "#d5d4cb";
-          c.fillRect(start + 5, 607, len - 10, 79);
-          c.fillStyle = "#151333";
-          if (i === 1) c.fillText(label, start + len * 0.5, 661);
-          else {
-            c.save();
-            c.translate(start + len / 2, 648);
-            c.scale(i === 0 ? -1 : 1, 1);
-            c.beginPath();
-            c.moveTo(-29, -6);
-            c.lineTo(3, -6);
-            c.lineTo(3, -22);
-            c.lineTo(29, 0);
-            c.lineTo(3, 22);
-            c.lineTo(3, 6);
-            c.lineTo(-29, 6);
-            c.fill();
-            c.restore();
-          }
-        });
+        ["←", demo ? "Открыть сайт ↗" : "Открыть кейс ↗", "→"].forEach(
+          (label, i) => {
+            const start = [20, 214, 1000][i],
+              len = i === 1 ? 768 : 180;
+            c.fillStyle = "#fff";
+            c.fillRect(start, 602, len, 89);
+            c.fillStyle = "#504f5e";
+            c.fillRect(start + 5, 607, len, 89);
+            c.fillStyle = "#d5d4cb";
+            c.fillRect(start + 5, 607, len - 10, 79);
+            c.fillStyle = "#151333";
+            if (i === 1) c.fillText(label, start + len * 0.5, 661);
+            else {
+              c.save();
+              c.translate(start + len / 2, 648);
+              c.scale(i === 0 ? -1 : 1, 1);
+              c.beginPath();
+              c.moveTo(-29, -6);
+              c.lineTo(3, -6);
+              c.lineTo(3, -22);
+              c.lineTo(29, 0);
+              c.lineTo(3, 22);
+              c.lineTo(3, 6);
+              c.lineTo(-29, 6);
+              c.fill();
+              c.restore();
+            }
+          },
+        );
       });
       previous?.dispose();
       previous = tex;
@@ -906,6 +998,7 @@ void main(){
     camera.lookAt(0, cy, 0);
     u.shine.value = 1;
     u.flash.value = 0.032 * stamp;
+    animateKeys();
     renderer.render(office, camera);
   }
   function hit(x, y) {
@@ -921,7 +1014,11 @@ void main(){
             ? "next"
             : "open";
     screen.uniforms.focus.value = ["prev", "open", "next"].indexOf(button);
+    if (!button) {
+      const id = keyAt(ray.ray);
+      if (id >= 0) return "key-" + id;
+    }
     return button;
   }
-  return { resize, draw, hit };
+  return { resize, draw, hit, press, held };
 }

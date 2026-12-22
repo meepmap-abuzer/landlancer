@@ -10,12 +10,14 @@
     />
     <link rel="stylesheet" href="../../demos/interactive.css" />
     <link rel="stylesheet" href="story.css" />
+    <link rel="stylesheet" href="edition.css" />
   </head>
   <body class="gift-roulette">
     <div id="progress"></div>
     <nav class="bar" aria-label="Навигация по проекту">
-      <a id="home" href="/#works"><b>✳</b> Lancer</a><a href="#read">Разбор</a
-      ><a href="#design">Интерфейс</a><a href="#try">Открыть демо ↗</a>
+      <a id="home" href="../../#works"><b>←</b> Lancer</a
+      ><a href="#read">Разбор</a><a href="#design">Интерфейс</a
+      ><a href="#try">Демо ↓</a>
     </nav>
     <header class="hero">
       <div class="plasma"></div>
@@ -30,14 +32,25 @@
         decoding="async"
       />
       <div class="comets" aria-hidden="true"></div>
-      <div class="signature">
-        <div>
-          <small>04 / 04　·　Telegram Mini App</small>
-          <p>Четыре режима. Один инвентарь.</p>
-        </div>
-        <a href="#read" aria-label="Читать статью">↓</a>
+      <div class="cartridge">
+        <img
+          src="../../summer/gift-roulette-cover.webp"
+          alt=""
+          width="1200"
+          height="500"
+          fetchpriority="high"
+        />
+        <div class="sparks" aria-hidden="true"></div>
       </div>
+      <button class="flip" aria-pressed="false">Сменить обложку ⇄</button>
     </header>
+    <div class="jacket">
+      <div>
+        <small>04 / 04　·　Telegram Mini App</small>
+        <p>Как показать результат в четырёх игровых режимах</p>
+      </div>
+      <a href="#read">Читать кейс ↓</a>
+    </div>
     <main>
       <article id="read">
         <div class="copy" data-enter>
@@ -240,6 +253,74 @@
           </div>
         </section>
       </article>
+      <section class="study" data-enter>
+        <div class="copy">
+          <small>Gift Roulette　 /　 Под лупой</small>
+          <h2>Что видно до начала раунда</h2>
+          <div class="stepper">
+            <div>
+              <button aria-expanded="true">
+                <b>01</b>Сверить баланс<i aria-hidden="true"></i>
+              </button>
+              <div>
+                <p>
+                  Сумма остаётся над витриной. Участник может сопоставить её с
+                  ценой, пока выбирает кейс.
+                </p>
+              </div>
+            </div>
+            <div>
+              <button aria-expanded="false">
+                <b>02</b>Выбрать кейс<i aria-hidden="true"></i>
+              </button>
+              <div>
+                <p>
+                  Название, предмет и условие открытия собраны вместе.
+                  Ежедневный кейс можно отличить от промокейса ещё до нажатия.
+                </p>
+              </div>
+            </div>
+            <div>
+              <button aria-expanded="false">
+                <b>03</b>Найти предмет<i aria-hidden="true"></i>
+              </button>
+              <div>
+                <p>
+                  После раунда игроку важно понять, куда попал подарок.
+                  Инвентарь доступен из нижнего меню в каждом режиме.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="device">
+          <div>
+            <img
+              src="media/home_cases_grid.webp"
+              loading="lazy"
+              alt="Главный экран Gift Roulette"
+            /><button
+              style="left: 80%; top: 14%"
+              aria-label="Сверить баланс"
+              aria-pressed="true"
+            >
+              1</button
+            ><button
+              style="left: 23%; top: 35%"
+              aria-label="Выбрать кейс"
+              aria-pressed="false"
+            >
+              2</button
+            ><button
+              style="left: 22%; top: 95%"
+              aria-label="Найти предмет"
+              aria-pressed="false"
+            >
+              3
+            </button>
+          </div>
+        </div>
+      </section>
       <section id="try">
         <div class="demo-intro" data-enter>
           <small>Интерактивное демо</small>
@@ -268,18 +349,18 @@
     <footer>
       <a href="loyalty.html" class="more"
         ><img
-          class=""
-          width="1536"
-          height="1024"
-          src="../../assets/scenes/loyalty-cover.webp"
-          alt=""
+          width="1200"
+          height="500"
+          src="../../summer/loyalty-cover.webp"
           loading="lazy"
-          decoding="async"
+          alt="12К"
         />
-        <div>
-          <small>Следующий проект　/　01</small><strong>12К ↗</strong>
-        </div></a
+        <div>Следующий кейс　↗</div></a
       >
+      <div class="end">
+        <a href="../index.html">← Все проекты</a
+        ><a href="https://t.me/LancerManager">Написать мне ↗</a>
+      </div>
     </footer>
     <dialog id="zoom"><button aria-label="Закрыть">×</button></dialog>
     <script src="../three.js"></script>

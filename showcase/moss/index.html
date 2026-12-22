@@ -153,16 +153,23 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="wild.css" /><link
+    rel="stylesheet"
+    href="edition.css"
+  />
   <header id="top">
     <img src="lake.webp" alt="Дом с панорамными окнами у воды" />
+    <img class="night" src="night.webp" alt="" />
     <nav>
-      <b>△ &nbsp; КАРЕЛИЯ</b><span>61°47′ N &nbsp; 34°20′ E</span
+      <b>△ &nbsp; КАРЕЛИЯ</b
+      ><button id="dusk" aria-pressed="false">☾ &nbsp; Включить ночь</button
       ><button onclick="location.hash = 'stay'">Выбрать даты ↗</button>
     </nav>
     <h1>MOSS</h1>
     <a href="#stay" id="rate">Дом у озера · 12 000 ₽ за ночь ↓</a>
     <footer>
-      Один дом на берегу<a href="#house">Заглянуть внутрь ↓</a>Два гостя
+      <button id="sound" aria-pressed="false">▷ Звуки леса</button
+      ><a href="#house">Заглянуть внутрь ↓</a><span>61°47′ N　34°20′ E</span>
     </footer>
   </header>
   <article id="house" style="padding: 10vh 6%">
@@ -180,9 +187,14 @@
     <div><em>≈ 1 час</em>на машине от Петрозаводска</div>
   </div>
   <div class="guide"><div class="questions"></div></div>
-  <figure>
+  <figure data-pace>
     <img src="room.webp" alt="Спальня с видом на озеро" />
-    <figcaption>Утро в MOSS</figcaption>
+    <figcaption aria-live="polite">
+      <i>Утро в MOSS</i><small>Нажмите на метку, чтобы осмотреться</small>
+    </figcaption>
+    <button class="point" aria-label="У кровати" aria-pressed="false">+</button>
+    <button class="point" aria-label="За окном" aria-pressed="false">+</button>
+    <button class="point" aria-label="У кресла" aria-pressed="false">+</button>
   </figure>
   <article class="insidehome">
     <h2>Первые часы <i>в доме</i></h2>
@@ -196,7 +208,7 @@
     </p>
     <a href="#stay" class="sun">Посчитать поездку ↓</a>
   </article>
-  <link rel="stylesheet" href="wild.css" />
+
   <section class="embark">
     <main id="river">
       <div class="sky">
@@ -213,10 +225,35 @@
     </main>
   </section>
   <section class="wood">
+    <img loading="lazy" src="forest.webp" alt="" /><img
+      loading="lazy"
+      src="bridge.webp"
+      alt=""
+    /><img loading="lazy" src="pier.webp" alt="" />
+    <svg viewBox="0 0 360 470" aria-hidden="true">
+      <path
+        id="path"
+        pathLength="100"
+        d="M75 396Q152 394 119 332C58 232 316 353 245 224S43 190 135 111Q147 100 219 59"
+      />
+      <use href="#path" />
+      <g>
+        <circle cx="75" cy="396" r="7" />
+        <text x="92" y="410">Дом</text>
+      </g>
+      <g>
+        <circle cx="245" cy="224" r="7" />
+        <text x="265" y="230">Мост</text>
+      </g>
+      <g>
+        <circle cx="219" cy="59" r="7" />
+        <text x="237" y="65">Причал</text>
+      </g>
+    </svg>
     <div>
       <span>03　/　ЛЕСНАЯ ТРОПА</span>
       <h2>Идите <i>за светом</i></h2>
-      <p id="walk"></p>
+      <p id="walk" aria-live="polite"></p>
       <div id="route">
         <button>0 м</button><button>650 м</button><button>1,8 км</button>
       </div>
@@ -381,8 +418,10 @@
   <script src="../three.js"></script>
   <script src="../world.js"></script>
   <script src="texture.js"></script>
+  <script src="forest.js"></script>
   <script src="water.js"></script>
   <script src="../client.js"></script>
   <script src="offer.js"></script>
   <script src="../polish.js"></script>
+  <script src="../tour.js"></script>
 </html>

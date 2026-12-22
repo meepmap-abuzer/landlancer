@@ -178,11 +178,17 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="product.css" />
+  <link rel="stylesheet" href="product.css" /><link
+    rel="stylesheet"
+    href="edition.css"
+  />
+
   <div id="parts">
     <main>
+      <div class="scaleMarks" aria-hidden="true"></div>
+      <small id="finish" aria-live="polite"></small>
       <h1>FORMA</h1>
-      <div class="promise">Глушат гул в пути. До 32 ч с шумоподавлением.</div>
+      <div class="promise">До 32 часов музыки с шумоподавлением.</div>
       <header>
         <b>((( H1 )))</b><small>ПОЛНОРАЗМЕРНЫЕ НАУШНИКИ</small
         ><a href="#spec">Характеристики ↓</a>
@@ -197,7 +203,7 @@
         ><button id="buy">Заказать · 19 900 ₽</button>
       </footer>
       <div class="inside">
-        <b>40 мм　/　01</b
+        <b>H1　/　В разрезе</b
         ><span
           >Под мягкой амбушюрой — тканевая сетка и динамик. За ним спрятан
           модуль управления.</span
@@ -205,7 +211,7 @@
       </div>
     </main>
   </div>
-  <article class="editorial">
+  <article class="editorial" data-pace>
     <small>02　/　ПОСАДКА</small>
     <h2>В ритме<br />города.</h2>
     <p>
@@ -223,19 +229,25 @@
       </div>
     </div>
   </article>
-  <article class="audio">
-    <small>03　/　ЗВУКОВАЯ КОМНАТА</small>
-    <h2>Город на паузе.</h2>
-    <div id="waveform" aria-hidden="true"></div>
-    <p>Включите фрагмент и убавьте гул поезда. Мелодия сохранит громкость.</p>
-    <button id="play">▶　Слушать</button
-    ><button id="anc" aria-pressed="false">Шумоподавление выкл.</button
-    ><small>Синтезированная иллюстрация эффекта</small>
+  <article class="audio" data-pace>
+    <div class="console">
+      <small>03　/　ЗВУКОВАЯ КОМНАТА</small>
+      <h2>Город<br />на паузе.</h2>
+      <div id="waveform" aria-hidden="true"></div>
+      <p>Включите фрагмент и убавьте гул поезда. Мелодия сохранит громкость.</p>
+      <button id="play">▶　Слушать</button
+      ><button id="anc" aria-pressed="false">Шумоподавление выкл.</button
+      ><small>Синтезированная иллюстрация эффекта</small>
+    </div>
   </article>
   <article class="power">
     <small>04　/　БАТАРЕЯ</small>
-    <h2>На сколько хватит?</h2>
-    <div class="battery"><strong id="days"></strong></div>
+    <h2>Одного заряда хватит на…</h2>
+    <div class="battery">
+      <div class="dial">
+        <strong id="days"></strong><small>ДО ЗАРЯДКИ</small>
+      </div>
+    </div>
     <label
       >Слушаю <b id="hours"></b> в день<input
         aria-label="Часов в день"
@@ -301,9 +313,9 @@
   <script src="../three.js"></script>
   <script src="../world.js"></script>
   <script src="h1.js"></script>
-  <article class="pack">
+  <article class="pack" data-pace>
     <small>05　/　В КОРОБКЕ</small>
-    <h2>Всё с собой.</h2>
+    <h2>Ваши H1.</h2>
     <img src="0.webp" alt="Наушники выбранного цвета" />
     <p>
       FORMA H1, защитный чехол, кабель USB-C для зарядки и аудиокабель 3,5 мм
@@ -318,4 +330,5 @@
   <script src="../client.js"></script>
   <script src="offer.js"></script>
   <script src="../polish.js"></script>
+  <script src="../tour.js"></script>
 </html>

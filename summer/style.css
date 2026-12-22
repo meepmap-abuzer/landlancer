@@ -1093,7 +1093,6 @@ main #about > .record {
 #walkman {
   height: clamp(330px, min(59vh, 41vw), 675px);
   width: 100%;
-  filter: drop-shadow(3px 22px 14px #214a8c4d);
 }
 #walkman canvas {
   width: 100%;
@@ -1120,7 +1119,7 @@ main #about > .record {
   border-radius: 36px;
   margin: 6px auto 0;
   background: linear-gradient(#fff9, #c4ecff3d 56%, #deffff8c);
-  backdrop-filter: blur(7px) saturate(1.3);
+
   box-shadow:
     inset 1px 2px 2px white,
     inset 0 -3px 4px #fcffffcc,
@@ -1813,5 +1812,272 @@ mark {
   }
   .solution .action {
     padding: 12px 8px;
+  }
+}
+/* Let the composited scroll layer carry the desk out with the document. */
+#screen-run {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 300vh;
+  pointer-events: none;
+}
+#rig {
+  position: sticky;
+  top: 0;
+  height: calc(100% / 3 - var(--bar));
+}
+#stage,
+#gallery {
+  position: absolute;
+  inset: 0;
+}
+#stage {
+  pointer-events: auto;
+}
+/* Two sides of the album form a pair of trails. */
+main #about > .record {
+  width: min(94%, 1560px);
+  grid-template-columns: 34% 32% 34%;
+  padding: clamp(22px, 4vh, 74px) 0 calc(3vh + var(--bar));
+  row-gap: clamp(12px, 2.4vh, 34px);
+}
+#about .record h2 {
+  font-size: clamp(41px, min(5.3vw, 8.5vh), 90px);
+}
+.record h2 em {
+  color: #0a60db;
+}
+#about .sleeve,
+#about .tracklist {
+  align-self: center;
+  padding: 0;
+  position: relative;
+}
+#about .record h3 {
+  margin: 0 0 1.5vh 0;
+  font-size: clamp(24px, 2.15vw, 36px);
+  color: #08479f;
+}
+.record ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  --d: clamp(42px, 4vw, 70px);
+  --zig: clamp(25px, 3vw, 50px);
+}
+.record li {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.1vw, 22px);
+  position: relative;
+  min-height: clamp(86px, 12.2vh, 142px);
+  padding: 8px 0;
+}
+.record li:nth-child(even) {
+  padding-left: var(--zig);
+}
+.record li:nth-child(odd) {
+  padding-right: calc(var(--zig) * 0.55);
+}
+.record li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  height: 100%;
+  width: var(--zig);
+  left: calc(var(--d) * 0.5);
+  z-index: -1;
+
+  border-left: 2px dashed #3581cc;
+  border-bottom: 2px dashed #3581cc;
+  border-radius: 0 0 0 100%;
+}
+.record li:nth-child(even)::after {
+  scale: -1 1;
+}
+.record .pict {
+  width: var(--d);
+  flex: none;
+  position: relative;
+  background: linear-gradient(140deg, white 25%, #bbdfff);
+  border: 1px solid white;
+  border-radius: 12px;
+  box-shadow:
+    0 2px 0 #347ddc,
+    0 6px 11px #1157a425,
+    inset 0 -3px 8px #2c83f955;
+  transition:
+    rotate 0.35s,
+    scale 0.4s;
+}
+.pict svg {
+  display: block;
+  width: 100%;
+  padding: 11%;
+}
+.pict b {
+  position: absolute;
+  bottom: -6px;
+  right: -5px;
+  padding: 2px 4px;
+  color: white;
+  background: #0756be;
+  box-shadow: 0 1px 2px #0f2859;
+  border: 1px solid white;
+  font: 700 11px monospace;
+  border-radius: 4px;
+  text-shadow: none;
+}
+.record li:hover .pict {
+  rotate: -9deg;
+  scale: 1.13;
+}
+#about li strong {
+  display: block;
+  font: 700 clamp(16px, 1.41vw, 24px)/1.08 Arial;
+  letter-spacing: -0.03em;
+}
+#about li p {
+  font: clamp(14px, 1.14vw, 19px)/1.3 Arial;
+  margin: 5px 0 0;
+  letter-spacing: -0.01em;
+}
+#about .waves {
+  height: 56%;
+  animation: none;
+}
+#about .waves g {
+  opacity: 0.42;
+}
+#walkman {
+  height: clamp(290px, min(52vh, 38vw), 600px);
+  filter: none;
+  position: relative;
+}
+#walkman:before {
+  content: "";
+  position: absolute;
+  inset: 87% 18% 0;
+  background: radial-gradient(closest-side, #0b36752e, transparent);
+  z-index: -1;
+}
+#walkman canvas {
+  contain: paint;
+}
+#transport {
+  backdrop-filter: none;
+  background: linear-gradient(
+    #fff,
+    #eafcffed 12%,
+    #9ee3ffe6 52%,
+    #6bc7f7e6 55%,
+    #cdfffcf2
+  );
+  height: 60px;
+  gap: 8px;
+}
+#transport canvas {
+  filter: none;
+  opacity: 0.19;
+}
+.record .try-path,
+.other-sites {
+  grid-column: 1/-1;
+  justify-self: center;
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  border-radius: 7px;
+  box-shadow:
+    0 2px 4px #1534685c,
+    inset 0 1px 3px #fff9;
+  border: 1px solid #1346b4;
+  color: white;
+  font: 700 16px Arial;
+  padding: 12px 22px;
+  background: linear-gradient(#558efa, #154ec5 65%, #235de0);
+  text-decoration: none;
+}
+.other-sites {
+  margin: 30px auto 0;
+}
+.record .try-path:hover,
+.other-sites:hover {
+  background: #113ba6;
+}
+@media (min-width: 901px) and (max-width: 1060px) {
+  #transport {
+    gap: 4px;
+  }
+  #transport input {
+    width: 45px;
+  }
+  #transport .deck {
+    gap: 0;
+  }
+  #about li p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 900px) {
+  main #about > .record {
+    width: min(89%, 590px);
+    grid-template-columns: 100%;
+    row-gap: 24px;
+  }
+  #about .record h2 {
+    font-size: clamp(36px, 8.7vw, 56px);
+  }
+  #about .music {
+    grid-row: 2;
+  }
+  #walkman {
+    height: min(88vw, 44svh);
+  }
+  #about .waves {
+    height: min(760px, 123vw);
+    top: 76px;
+  }
+  #about .record h3 {
+    font-size: 29px;
+  }
+  #about li p {
+    font-size: 16px;
+    line-height: 1.41;
+  }
+  #about li strong {
+    font-size: 19px;
+  }
+  .record li {
+    min-height: 112px;
+    padding-block: 12px;
+  }
+  .record ol {
+    --zig: 25px;
+    --d: 46px;
+  }
+  #about .record .tracklist {
+    position: relative;
+  }
+  #about .record .tracklist:before {
+    content: "";
+    position: absolute;
+    inset: -12px -10vw -22vh;
+    background: linear-gradient(#e9faff90, #b3ddff);
+    z-index: -1;
+  }
+}
+@media (max-width: 360px) {
+  #transport .deck {
+    gap: 0;
+  }
+  #transport {
+    gap: 4px;
+  }
+  #transport input {
+    width: 43px;
+  }
+  #about li strong {
+    font-size: 17px;
   }
 }

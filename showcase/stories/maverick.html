@@ -10,12 +10,14 @@
     />
     <link rel="stylesheet" href="../../demos/interactive.css" />
     <link rel="stylesheet" href="story.css" />
+    <link rel="stylesheet" href="edition.css" />
   </head>
   <body class="maverick">
     <div id="progress"></div>
     <nav class="bar" aria-label="Навигация по проекту">
-      <a id="home" href="/#works"><b>✳</b> Lancer</a><a href="#read">Разбор</a
-      ><a href="#design">Интерфейс</a><a href="#try">Открыть демо ↗</a>
+      <a id="home" href="../../#works"><b>←</b> Lancer</a
+      ><a href="#read">Разбор</a><a href="#design">Интерфейс</a
+      ><a href="#try">Демо ↓</a>
     </nav>
     <header class="hero">
       <div class="streak"></div>
@@ -48,14 +50,25 @@
         />
       </div>
       <div class="badge">★</div>
-      <div class="signature">
-        <div>
-          <small>02 / 04　·　Программа лояльности</small>
-          <p>От кода на упаковке до мерча.</p>
-        </div>
-        <a href="#read" aria-label="Читать статью">↓</a>
+      <div class="cartridge">
+        <img
+          src="../../summer/maverick-cover.webp"
+          alt=""
+          width="1200"
+          height="500"
+          fetchpriority="high"
+        />
+        <div class="sparks" aria-hidden="true"></div>
       </div>
+      <button class="flip" aria-pressed="false">Сменить обложку ⇄</button>
     </header>
+    <div class="jacket">
+      <div>
+        <small>02 / 04　·　Программа лояльности</small>
+        <p>Что происходит после первого сканирования</p>
+      </div>
+      <a href="#read">Читать кейс ↓</a>
+    </div>
     <main>
       <article id="read">
         <div class="copy" data-enter>
@@ -229,6 +242,74 @@
           </div>
         </section>
       </article>
+      <section class="study" data-enter>
+        <div class="copy">
+          <small>Maverick　 /　 Под лупой</small>
+          <h2>Одна упаковка, три повода открыть приложение</h2>
+          <div class="stepper">
+            <div>
+              <button aria-expanded="true">
+                <b>01</b>Активировать код<i aria-hidden="true"></i>
+              </button>
+              <div>
+                <p>
+                  Кнопка сканирования занимает почти всю ширину. Для бликующей
+                  упаковки есть запасной путь — ввод кода вручную.
+                </p>
+              </div>
+            </div>
+            <div>
+              <button aria-expanded="false">
+                <b>02</b>Продолжить серию<i aria-hidden="true"></i>
+              </button>
+              <div>
+                <p>
+                  Пока до следующей покупки далеко, можно получить баллы за
+                  визит. Полоска показывает, сколько дней уже в зачёте.
+                </p>
+              </div>
+            </div>
+            <div>
+              <button aria-expanded="false">
+                <b>03</b>Выбрать награду<i aria-hidden="true"></i>
+              </button>
+              <div>
+                <p>
+                  В магазине участник может присмотреть мерч заранее. Свой
+                  баланс он видит уже на главной, рядом с названием клуба.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="device">
+          <div>
+            <img
+              src="media/phone-home-v3.webp"
+              loading="lazy"
+              alt="Главный экран Maverick"
+            /><button
+              style="left: 18%; top: 30%"
+              aria-label="Активировать код"
+              aria-pressed="true"
+            >
+              1</button
+            ><button
+              style="left: 40%; top: 52%"
+              aria-label="Продолжить серию"
+              aria-pressed="false"
+            >
+              2</button
+            ><button
+              style="left: 69%; top: 91%"
+              aria-label="Выбрать награду"
+              aria-pressed="false"
+            >
+              3
+            </button>
+          </div>
+        </div>
+      </section>
       <section id="try">
         <div class="demo-intro" data-enter>
           <small>Интерактивное демо</small>
@@ -257,18 +338,18 @@
     <footer>
       <a href="tailcare.html" class="more"
         ><img
-          class=""
-          width="1536"
-          height="1024"
-          src="../../assets/scenes/tailcare-cover.webp"
-          alt=""
+          width="1200"
+          height="500"
+          src="../../summer/tailcare-cover.webp"
           loading="lazy"
-          decoding="async"
+          alt="TailCare"
         />
-        <div>
-          <small>Следующий проект　/　03</small><strong>TailCare ↗</strong>
-        </div></a
+        <div>Следующий кейс　↗</div></a
       >
+      <div class="end">
+        <a href="../index.html">← Все проекты</a
+        ><a href="https://t.me/LancerManager">Написать мне ↗</a>
+      </div>
     </footer>
     <dialog id="zoom"><button aria-label="Закрыть">×</button></dialog>
     <script src="../three.js"></script>

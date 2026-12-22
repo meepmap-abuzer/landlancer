@@ -156,7 +156,7 @@
   );
   function frame(now) {
     requestAnimationFrame(frame);
-    if (!visible || document.hidden) return;
+    if (!visible || document.hidden || !hero.classList.contains("alternate")) return;
     const dt = Math.min(48, now - last);
     last = now;
     t += dt * 0.001;

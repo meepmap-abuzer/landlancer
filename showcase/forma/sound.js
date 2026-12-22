@@ -6,6 +6,9 @@ function calculate() {
     capacity = batteryMode ? 32 : 48;
   hours.textContent = h + " ч";
   days.textContent = Math.floor(capacity / h) + " дн.";
+  document
+    .querySelector(".battery")
+    .style.setProperty("--level", Math.floor(capacity / h) / 48);
   days.style.setProperty("--charge", (capacity / 48) * 100 + "%");
   quiet.textContent = batteryMode
     ? "Выключить шумоподавление"

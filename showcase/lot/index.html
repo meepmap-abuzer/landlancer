@@ -245,6 +245,10 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="roast.css" /><link
+    rel="stylesheet"
+    href="edition.css"
+  />
   <header>
     <nav>
       <b>LOT✳</b><span>КОФЕ МАЛЫМИ ПАРТИЯМИ</span
@@ -271,13 +275,15 @@
     </footer>
   </header>
   <div class="tape"><div></div></div>
-  <link rel="stylesheet" href="roast.css" />
-  <div class="guide" id="choose"><div class="questions"></div></div>
+
+  <div class="guide" id="choose" data-pace><div class="questions"></div></div>
   <article class="lab">
-    <div class="stamp">01 / ЛАБОРАТОРИЯ ВКУСА</div>
-    <h2>Что в чашке?</h2>
-    <div class="selector">
-      <button>Кения</button><button>Перу</button><button>Руанда</button>
+    <div class="labcopy">
+      <div class="stamp">01 / ЛАБОРАТОРИЯ ВКУСА</div>
+      <h2>Что в чашке?</h2>
+      <div class="selector">
+        <button>Кения</button><button>Перу</button><button>Руанда</button>
+      </div>
     </div>
     <div class="fruit">
       <img src="berry.webp" alt="Вишня и мёд" /><img
@@ -306,7 +312,20 @@
   <article class="curve">
     <div class="stamp">03 / ВНУТРИ БАРАБАНА</div>
     <h2 id="phase">Первый треск</h2>
-    <div id="grain"></div>
+    <div class="roaster">
+      <div id="grain"></div>
+      <svg viewBox="0 0 640 224" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          class="heatline"
+          d="M10 15C60 230 128 231 204 190S406 90 481 58S576 19 630 10"
+          pathLength="100"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="5"
+        />
+        <circle r="11" fill="currentColor" />
+      </svg>
+    </div>
     <input
       id="cooker"
       aria-label="Стадия обжарки"
@@ -320,47 +339,51 @@
     </div>
     <p id="processText"></p>
   </article>
-  <article class="brew">
-    <div class="stamp">04 / ДОМАШНЯЯ КОФЕЙНЯ</div>
-    <h2>Время варить.</h2>
-    <div class="method">
-      <button>Воронка</button> <button>Френч-пресс</button>
-      <button>Эспрессо</button>
+  <article class="brew" data-pace>
+    <div class="timer">
+      <div class="stamp">04 / ДОМАШНЯЯ КОФЕЙНЯ</div>
+      <h2>Время варить</h2>
+      <div class="method">
+        <button>Воронка</button> <button>Френч-пресс</button>
+        <button>Эспрессо</button>
+      </div>
+      <div class="clockface"><strong id="watch"></strong></div>
+      <p id="recipe"></p>
+      <button id="go">Запустить таймер</button>
+      <button id="restart">Сбросить</button>
     </div>
-    <div class="clockface"><strong id="watch"></strong></div>
-    <p id="recipe"></p>
-    <button id="go">Запустить таймер</button>
-    <button id="restart">Сбросить</button>
   </article>
   <main id="pick">
-    <div class="stamp">05 / ЗАКАЗ</div>
-    <h2>Какой вкус любишь?</h2>
-    <section>
-      <button>Ягодный</button> <button>Шоколадный</button>
-      <button>Цитрусовый</button>
-    </section>
-    <p id="notes"></p>
-    <div class="row">
-      <span id="nameLot"></span
-      ><select id="grind" aria-label="Помол">
-        <option>В зёрнах</option>
-        <option>Для турки</option>
-        <option>Для фильтра</option>
-        <option>Для эспрессо</option>
-        <option>Для френч-пресса</option>
-      </select>
+    <div class="slip">
+      <div class="stamp">05 / ЗАКАЗ</div>
+      <h2>Твой заказ</h2>
+      <section>
+        <button>Ягодный</button> <button>Шоколадный</button>
+        <button>Цитрусовый</button>
+      </section>
+      <p id="notes"></p>
+      <div class="row">
+        <span id="nameLot"></span
+        ><select id="grind" aria-label="Помол">
+          <option>В зёрнах</option>
+          <option>Для турки</option>
+          <option>Для фильтра</option>
+          <option>Для эспрессо</option>
+          <option>Для френч-пресса</option>
+        </select>
+      </div>
+      <div class="row">
+        Банок по 250 г<select aria-label="Количество" id="qty">
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+        </select>
+      </div>
+      <p id="portion"></p>
+      <button id="buy"></button><output id="order"></output
+      ><small>Демо обжарочной · без оплаты и доставки</small>
     </div>
-    <div class="row">
-      Банок по 250 г<select aria-label="Количество" id="qty">
-        <option>1</option>
-        <option>2</option>
-        <option>3</option>
-        <option>4</option>
-      </select>
-    </div>
-    <p id="portion"></p>
-    <button id="buy"></button><output id="order"></output
-    ><small>Демо обжарочной · без оплаты и доставки</small>
   </main>
   <script>
     const lots = [
@@ -375,7 +398,7 @@
       [
         "Перу",
         "#ffbf43",
-        "#462410",
+        "#183cb4",
         990,
         "Какао, фундук и ирис",
         "Округлый кофе из Кахамарки. Для плотного эспрессо возьми 18 г и получи 36 г напитка за 27 секунд.",
@@ -383,7 +406,7 @@
       [
         "Руанда",
         "#daef60",
-        "#164d39",
+        "#d7460a",
         1190,
         "Грейпфрут, лайм и чай",
         "Лёгкая обжарка из региона Хуе. Для холодного фильтра возьми 20 г кофе, 180 мл горячей воды и 100 г льда.",
@@ -430,6 +453,7 @@
           ],
           { duration: 540, easing: "cubic-bezier(.2,.8,.2,1)" },
         );
+      document.querySelector("header").dataset.country = index;
       if (typeof tasteLab === "function") tasteLab();
       update();
     }
@@ -490,8 +514,11 @@
     </details>
     <a href="#">LOT✳　Наверх ↑</a>
   </article>
+  <script src="../three.js"></script>
+  <script src="studio.js"></script>
   <script src="roast.js"></script>
   <script src="../client.js"></script>
   <script src="offer.js"></script>
   <script src="../polish.js"></script>
+  <script src="../tour.js"></script>
 </html>

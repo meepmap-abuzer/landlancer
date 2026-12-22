@@ -233,3 +233,36 @@ if (!reduced) {
     reveal.observe(item);
   }
 }
+
+// Switch between the portfolio illustration and the product's art direction.
+const art = hero.querySelector(".cartridge"),
+  flip = hero.querySelector(".flip");
+art.style.setProperty("--cover", 'url("' + art.querySelector("img").src + '")');
+document.querySelector(".jacket").dataset.name = document.title.split(" —")[0];
+flip.onclick = () => {
+  const alt = hero.classList.toggle("alternate");
+  flip.setAttribute("aria-pressed", alt);
+  flip.textContent = alt ? "Пиксельная обложка ⇄" : "Сменить обложку ⇄";
+};
+for (let i = 0; i < 21; i++) {
+  const star = document.createElement("i");
+  star.style.cssText =
+    "left:" +
+    ((i * 61) % 97) +
+    "%;top:" +
+    ((i * 43) % 98) +
+    "%;animation-delay:-" +
+    i * 0.73 +
+    "s";
+  art.querySelector(".sparks").append(star);
+}
+const notes = [...document.querySelectorAll(".stepper button")],
+  marks = [...document.querySelectorAll(".device button")];
+for (const [i, note] of notes.entries()) {
+  note.onclick = marks[i].onclick = () => {
+    notes.forEach((b, j) => {
+      b.setAttribute("aria-expanded", i === j);
+      marks[j].setAttribute("aria-pressed", i === j);
+    });
+  };
+}

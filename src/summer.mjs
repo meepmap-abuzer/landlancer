@@ -4,8 +4,18 @@ import { create } from "./summer-world.mjs";
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const items = ["loyalty", "maverick", "tailcare", "gift-roulette"],
-  names = ["12К", "Maverick", "TailCare", "Gift Roulette"];
+const demos = ["aero", "forma", "lot", "moss"];
+const items = [...demos, "loyalty", "maverick", "tailcare", "gift-roulette"],
+  names = [
+    "Aeria",
+    "FORMA",
+    "LOT",
+    "MOSS",
+    "12К",
+    "Maverick",
+    "TailCare",
+    "Gift Roulette",
+  ];
 const stage = $("#stage"),
   icons = all(".shortcut"),
   canvas = $("#wind"),
@@ -49,10 +59,15 @@ const maker = img("assets/pixel/maker-guide-stable-v6.png"),
   dusk = img("summer/dusk.webp");
 const covers = items.map((k) => "summer/" + k + "-cover.webp"),
   images = [];
+let warmedCovers = false;
 function load() {
   const index = project;
   images[index] ??= img(covers[index]);
   $("#synopsis").textContent = [
+    "Aeria · Демо · Почтовый маршрут по островам",
+    "FORMA · Демо · Наушники с шумоподавлением",
+    "LOT · Демо · Кофе малой обжарки",
+    "MOSS · Демо · Дом у озера в Карелии",
     "12К · Баллы и кэшбэк в одной программе лояльности",
     "Maverick · От кода на упаковке до выбора награды",
     "TailCare · Поиск пропавших собак и нового дома",
@@ -60,7 +75,11 @@ function load() {
   ][index];
   $("#open").textContent = names[index] + " ↗";
   $("#open").href =
-    (window.summerBase || "") + "showcase/stories/" + items[index] + ".html";
+    (window.summerBase || "") +
+    "showcase/" +
+    (index < demos.length
+      ? items[index] + "/index.html"
+      : "stories/" + items[index] + ".html");
   $("#print").style.backgroundImage = 'url("' + images[index].src + '")';
   flash = 1;
   dirty = true;
@@ -126,11 +145,11 @@ addEventListener("pointerdown", (e) => {
 });
 all("[data-go]").forEach((el) => (el.onclick = () => go(el.dataset.go)));
 $("#prev").onclick = () => {
-  project = (project + 3) % 4;
+  project = (project + items.length - 1) % items.length;
   load();
 };
 $("#next").onclick = () => {
-  project = (project + 1) % 4;
+  project = (project + 1) % items.length;
   load();
 };
 $("#zoom").onclick = () => go(p > 1.43 ? 1.14 : 1.66);
@@ -160,10 +179,30 @@ addEventListener("pointermove", (e) => {
       ? "pointer"
       : "default";
 });
+const pressed = new Map();
+stage.onpointerdown = (e) => {
+  if (!world || e.button !== 0 || p < 1.04 || p > 1.5) return;
+  const target = world.hit(e.clientX, e.clientY);
+  if (!target?.startsWith("key-")) return;
+  const id = Number(target.slice(4));
+  pressed.set(e.pointerId, id);
+  world.press(id);
+  stage.setPointerCapture(e.pointerId);
+  dirty = true;
+};
+stage.onlostpointercapture =
+  stage.onpointercancel =
+  stage.onpointerup =
+    (e) => {
+      if (!pressed.has(e.pointerId)) return;
+      world.press(pressed.get(e.pointerId), false);
+      pressed.delete(e.pointerId);
+      dirty = true;
+    };
 stage.onclick = (e) => {
   if (!world || p < 1.04 || p > 2.04) return;
   let act = world.hit(e.clientX, e.clientY);
-  if (act) $("#" + act).click();
+  if (act && !act.startsWith("key-")) $("#" + act).click();
 };
 $("textarea").oninput = (e) =>
   ($("#send").href =
@@ -310,7 +349,16 @@ function renderDeck(offset) {
     deck ??= createDeck($("#walkman"), (direction) =>
       direction ? change(direction) : $("#listen").click(),
     );
-    deck.update(reduced ? 0 : t, offset, x, y, track, step, !!beat);
+    deck.update(
+      reduced ? 0 : t,
+      offset,
+      x,
+      y,
+      track,
+      step,
+      !!beat,
+      audio.duration,
+    );
   } catch (error) {
     console.warn(error);
     deck = { update() {} };
@@ -344,7 +392,7 @@ function frame(now) {
   const scene =
     p < 0.48
       ? 0
-      : p < 2.85
+      : travel < 3
         ? 1
         : scrollY < $("#contact").offsetTop - pageHeight * 0.45
           ? 2
@@ -366,15 +414,17 @@ function frame(now) {
     !moving &&
     !dirty &&
     warm <= 0 &&
+    !world?.held.size &&
     (reduced ||
       (scene === 1 &&
         p > 1.1 &&
+        p < 2 &&
         Math.abs(x - px) + Math.abs(y - py) < 0.003 &&
         flash === 0))
   )
     return;
   warm--;
-  const evening = smooth(p, 2.81, 2.94);
+  const deskVisible = travel < 3;
   const fade = smooth(p, 0.04, 0.32) * (1 - smooth(p, 0.565, 0.79));
   if (!lite || !reduced) fly(fade, p, t);
   const album = $("#walkman").getBoundingClientRect();
@@ -405,7 +455,7 @@ function frame(now) {
     renderDeck(reduced ? 0 : (album.top + album.height / 2 - h / 2) / h);
   if (moving || dirty || shown !== scrollY) {
     $("#sky").style.opacity = +(travel < 2);
-    stage.style.opacity = 1 - evening;
+
     stage.style.pointerEvents = scene >= 2 ? "none" : "auto";
 
     $("#home").style.opacity = lite && reduced ? 1 : 1 - smooth(p, 0, 0.26);
@@ -417,10 +467,9 @@ function frame(now) {
         ? 1
         : 1 - fade
       : smooth(p, 0.99, 1.12) * (1 - smooth(p, 1.9, 2.1));
-    const lift = Math.min(0, $("#about").getBoundingClientRect().top - h);
-    stage.style.transform = $("#gallery").style.transform =
-      "translateY(" + lift + "px)";
-    $("#dusk").style.opacity = +(travel > 2);
+    const roof = $("#profile").getBoundingClientRect().top < h + 100;
+    $("#dusk").style.visibility = roof ? "visible" : "hidden";
+    $("#dusk").style.opacity = +roof;
     $("#transfer").hidden = lite && reduced;
 
     const night = smooth(
@@ -435,14 +484,16 @@ function frame(now) {
     $("#print").style.width = p > 1.45 ? "min(95%,108vh)" : "";
     shown = scrollY;
   }
-  if (scene === 1 && !images[1])
-    for (let i = 1; i < 4; i++) images[i] ??= img(covers[i]);
+  if (scene === 1 && !warmedCovers) {
+    warmedCovers = true;
+    for (let i = 0; i < items.length; i++) images[i] ??= img(covers[i]);
+  }
   if (
     world &&
     !lite &&
     fade < 1 &&
-    evening < 1 &&
-    (p < 2.1 || dirty || moving)
+    deskVisible &&
+    (p < 2.1 || dirty || moving || world.held.size)
   ) {
     let cover = images[project];
     world.draw(
@@ -456,6 +507,8 @@ function frame(now) {
       cover.naturalWidth ? cover : null,
       names[project],
       flash,
+      items.length,
+      project < demos.length,
     );
   }
   if (
@@ -501,76 +554,59 @@ addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") $("#prev").click();
   }
 });
-// A small two-voice loop, only started on demand.
-let audio,
-  beat,
+// A native media element keeps the music running while WebGL compiles.
+const records = ["august", "balcony", "yards"].map((name) => {
+  const path = "summer/" + name + ".mp3";
+  return window.summerFiles?.[path] || path;
+});
+let beat = false,
   step = 0,
-  track = 0,
-  mixer,
-  analyser;
-function chirp(hz, len, vol = 0.035) {
-  if (!audio || !beat) return;
-  const a = audio.createOscillator(),
-    g = audio.createGain(),
-    now = audio.currentTime;
-  a.type = "triangle";
-  a.frequency.value = hz;
-  a.connect(g);
-  g.connect(mixer);
-  g.gain.setValueAtTime(0, now);
-  g.gain.linearRampToValueAtTime(vol, now + 0.03);
-  g.gain.exponentialRampToValueAtTime(0.0001, now + len);
-  a.start();
-  a.stop(now + len);
-}
-$("#disc").onclick = $("#sound").onclick = () => {
+  track = 0;
+const audio = new Audio();
+audio.preload = "none";
+audio.loop = true;
+audio.volume = Number($("#volume").value) / 100;
+audio.src = records[0];
+function syncPlayback() {
   dirty = true;
-  if (!audio) {
-    audio = new AudioContext();
-    mixer = audio.createGain();
-    analyser = audio.createAnalyser();
-    analyser.fftSize = 1024;
-    mixer.gain.value = Number($("#volume").value) / 100;
-    mixer.connect(analyser);
-    analyser.connect(audio.destination);
-  }
-  audio.resume();
-  if (beat) {
-    clearInterval(beat);
-    beat = null;
-    audio.suspend();
-  } else {
-    beat = setInterval(() => {
-      const n = [
-        [9, 16, 24, 16, 19, 16, 12, 16, 5, 12, 19, 24, 21, 19, 16, 12],
-        [12, 24, 19, 15, 12, 19, 26, 19, 10, 22, 17, 14, 12, 19, 15, 10],
-        [4, 11, 16, 23, 19, 16, 11, 7, 5, 12, 19, 12, 17, 12, 21, 16],
-      ][track][step % 16];
-      chirp(110 * 2 ** (n / 12), 1.25);
-      if (step % 4 === 0)
-        chirp(
-          55 *
-            2 **
-              ([
-                [9, 7, 5, 5],
-                [0, 0, 10, 7],
-                [4, 4, 5, 5],
-              ][track][(step % 16) / 4] /
-                12),
-          1.63,
-          0.085,
-        );
-      step++;
-      if (reduced) dirty = true;
-    }, 345);
-    chirp(330, 0.8);
-  }
+  beat = !audio.paused && !audio.error;
   $("#sound").classList.toggle("off", !beat);
   $("#sound").ariaLabel = beat ? "Выключить музыку" : "Включить музыку";
   $("#listen").textContent = beat ? "Ⅱ" : "▶";
+  $("#listen").ariaLabel = beat ? "Пауза" : "Воспроизвести";
   $("#disc").textContent = beat ? "Пауза" : "Музыка";
-};
-$("#sound").classList.add("off");
+}
+function play() {
+  if (!audio.volume) {
+    audio.volume = 0.8;
+    $("#volume").value = 80;
+  }
+  audio.play().catch((err) => {
+    if (err.name === "AbortError") return;
+    syncPlayback();
+    $(".lcd span").textContent = "Ещё раз ↻";
+  });
+}
+audio.onplaying = audio.onpause = syncPlayback;
+$("#disc").onclick = $("#sound").onclick = () =>
+  audio.paused ? play() : audio.pause();
+syncPlayback();
+let effects;
+function chirp(hz, len, vol = 0.09) {
+  if (!beat || !window.AudioContext) return;
+  effects ??= new AudioContext();
+  const a = effects.createOscillator(),
+    gain = effects.createGain(),
+    now = effects.currentTime;
+  a.type = "triangle";
+  a.frequency.value = hz;
+  a.connect(gain);
+  gain.connect(effects.destination);
+  gain.gain.setValueAtTime(Math.max(0.0001, audio.volume * vol), now);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + len);
+  a.start();
+  a.stop(now + len);
+}
 // One minute of summer, a tiny original catch game.
 const field = $("#play canvas"),
   ctx = field.getContext("2d");
@@ -642,7 +678,7 @@ $("#drafts").onclick = () => {
 };
 $("#folder button").onclick = () => ($("#folder").hidden = true);
 $("#volume").oninput = (e) => {
-  if (mixer) mixer.gain.value = e.target.value / 100;
+  audio.volume = e.target.value / 100;
 };
 $("#listen").onclick = () => $("#disc").click();
 function change(n) {
@@ -650,26 +686,34 @@ function change(n) {
   track = (track + 3 + n) % 3;
   step = 0;
   $(".lcd b").textContent = ["01. Август", "02. Балкон", "03. Дворы"][track];
-  if (!beat) $("#listen").click();
+  audio.src = records[track];
+  $(".lcd span").textContent = "00:00";
+  play();
 }
 $(".deck button:first-child").onclick = () => change(-1);
 $(".deck button:last-of-type").onclick = () => change(1);
-const eq = $(".lcd canvas").getContext("2d"),
-  samples = new Uint8Array(512);
+const eq = $(".lcd canvas").getContext("2d");
 setInterval(() => {
   if (document.hidden || !beat) return;
+  const sec = audio.currentTime;
+  const next = Math.floor(sec * 10);
+  if (next === step) return;
+  step = next;
+  dirty = reduced || dirty;
   eq.clearRect(0, 0, 96, 44);
-  if (beat) analyser.getByteFrequencyData(samples);
+  const phase = (sec * [87, 76, 102][track]) / 60;
+  eq.fillStyle = "#0457bb";
   for (let i = 0; i < 24; i++) {
-    let n = beat && !reduced ? Math.floor(samples[i] / 24) : 1;
-    for (let j = 0; j <= n; j++) {
-      eq.fillStyle = j > 7 ? "#fc8f52" : j > 5 ? "#ffff95" : "#83ea77";
-      eq.fillRect(i * 4, 42 - j * 4, 3, 3);
-    }
+    const height = reduced
+      ? 1
+      : Math.round(
+          (3 + Math.sin(i * 0.65 + phase * 6) + 3 * (1 - ((phase * 2) % 1))) *
+            audio.volume,
+        );
+    for (let j = 0; j < height; j++) eq.fillRect(i * 4, 42 - j * 4, 3, 3);
   }
-  let sec = Math.floor(step * 0.345);
-  $(".lcd span").textContent = [Math.floor(sec / 60), sec % 60]
-    .map((j) => String(j).padStart(2, "0"))
+  $(".lcd span").textContent = [Math.floor(sec / 60), Math.floor(sec % 60)]
+    .map((n) => String(n).padStart(2, "0"))
     .join(":");
 }, 100);
 for (const head of all("#folder header,#play header")) {

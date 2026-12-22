@@ -3,8 +3,7 @@ trail.forEach(
   (b, i) =>
     (b.onclick = () => {
       trail.forEach((c) => c.setAttribute("aria-pressed", c === b));
-      document.querySelector(".wood").style.backgroundPosition =
-        "center " + [45, 66, 95][i] + "%";
+      document.querySelector(".wood").dataset.step = i;
       walk.textContent = [
         "От крыльца сверните к старой сосне. Здесь начинается кольцевая тропа с белыми метками на стволах. На весь путь хватит сорока минут.",
         "У ручья пройдите по мостику из лиственницы. За поворотом есть скамья среди папоротников. Если посидеть тихо, услышите дятла.",

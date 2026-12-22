@@ -1,5 +1,3 @@
-import "../glass-lens.mjs";
-
 const $ = (sel) => document.querySelector(sel);
 const all = (sel) => [...document.querySelectorAll(sel)];
 const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
