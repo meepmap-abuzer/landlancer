@@ -1,0 +1,41 @@
+// Bundle local image data to keep WebGL textures usable without an HTTP server.
+import { readFileSync as file, writeFileSync as save } from "node:fs";
+import { resolve } from "node:path";
+const output = resolve(process.argv[2] || "../Lancer.html");
+const read = (path) => file(path, "utf8");
+const url = (path) => "data:image/webp;base64," + file(path).toString("base64");
+const assets = Object.fromEntries(
+  [
+    "summer/day.webp",
+    "summer/dusk.webp",
+    ...["loyalty", "maverick", "gift-roulette", "tailcare"].map(
+      (id) => "assets/scenes/" + id + "-cover.webp",
+    ),
+  ].map((path) => [path, url(path)]),
+);
+const css = read("summer/style.css").replace(
+  /url\(([^)]+)\)/g,
+  (_, name) => "url(" + url("summer/" + name) + ")",
+);
+const script = read("summer/ui.js").replace(/<\/script/gi, "<\\/script");
+const html = read("index.html")
+  .replace(
+    '<link rel="stylesheet" href="summer/style.css">',
+    () => "<style>" + css + "</style>",
+  )
+  .replace('<script defer src="./summer/ui.js"></script>', "")
+  .replace(
+    'href="/personal/logo.webp"',
+    'href="' + url("personal/logo.webp") + '"',
+  )
+  .replaceAll('href="showcase/', 'href="landlancer/showcase/')
+  .replace(
+    "</body>",
+    () =>
+      '<script>window.summerBase="landlancer/";window.summerFiles=' +
+      JSON.stringify(assets) +
+      ";</script><script>" +
+      script +
+      "</script></body>",
+  );
+save(output, html);

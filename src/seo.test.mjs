@@ -63,7 +63,7 @@ test('metadata escapes HTML and JSON-LD script boundaries',()=>{
 test('loading feedback preserves static content and responsive image assets resolve',async()=>{
  for(const [path,html] of pages){
   if(path==='/'){
-   assert.ok(html.includes('/personal/ui.js'));
+   assert.ok(html.includes('/summer/ui.js'));
    for(const [,name] of html.matchAll(/data-model="(\w+)"/g))await stat(fileFor('/personal/'+name+'.webp'));
   }else{
   assert.match(html,/<div class="page-loader" hidden role="status">/,path);

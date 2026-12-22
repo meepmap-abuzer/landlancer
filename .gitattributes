@@ -1,2 +1,3 @@
 # Generated chunks include third-party GLSL strings with intentional indentation.
 demos/** linguist-generated=true -whitespace
+summer/ui.js linguist-generated=true -whitespace
