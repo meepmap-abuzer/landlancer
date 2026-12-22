@@ -6,7 +6,7 @@ if(/Chrome|Chromium|Edg\//.test(navigator.userAgent)&&CSS.supports('backdrop-fil
  const defs=document.createElementNS(ns,'defs');svg.append(defs);document.body.append(svg);
  // Only large presentation surfaces refract. Buttons stay flat and nested
  // text panels stay independent, so their labels never pass through a lens.
- const targets=[...document.querySelectorAll('.top-nav,.side-nav,.crm,.hero-business,.custom-steps,.stack-layer,.flow-card,.team-card,.orbit-card,.case-note')];
+ const targets=[...document.querySelectorAll('.lens,.top-nav,.side-nav,.crm,.hero-business,.custom-steps,.stack-layer,.flow-card,.team-card,.orbit-card,.case-note')];
  const filters=new WeakMap();let id=0;
  function update(el){
   const rect=el.getBoundingClientRect();if(!rect.width||!rect.height)return;

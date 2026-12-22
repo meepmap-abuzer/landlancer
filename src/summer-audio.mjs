@@ -347,7 +347,7 @@ export function createDeck(mount, press) {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(
-        Math.min(1.7, devicePixelRatio, Math.sqrt(1000000 / w / h)),
+        Math.min(1.55, devicePixelRatio, Math.sqrt(760000 / w / h)),
       );
       renderer.setSize(w, h, false);
       camera.position.z = Math.max(11.9, 10.2 / camera.aspect);
@@ -359,7 +359,7 @@ export function createDeck(mount, press) {
       ticks = step;
       playing = isPlaying;
       paint();
-    } else if (lastTime === t || t - lastTime < 0.026) return;
+    } else if (lastTime === t || t - lastTime < 0.014) return;
     lastTime = t;
     deck.rotation.set(
       0.12 + y * 0.16 + amount * 0.23,

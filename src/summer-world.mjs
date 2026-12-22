@@ -855,7 +855,22 @@ void main(){
           c.fillStyle = "#d5d4cb";
           c.fillRect(start + 5, 607, len - 10, 79);
           c.fillStyle = "#151333";
-          c.fillText(label, start + len * 0.5, 661);
+          if (i === 1) c.fillText(label, start + len * 0.5, 661);
+          else {
+            c.save();
+            c.translate(start + len / 2, 648);
+            c.scale(i === 0 ? -1 : 1, 1);
+            c.beginPath();
+            c.moveTo(-29, -6);
+            c.lineTo(3, -6);
+            c.lineTo(3, -22);
+            c.lineTo(29, 0);
+            c.lineTo(3, 22);
+            c.lineTo(3, 6);
+            c.lineTo(-29, 6);
+            c.fill();
+            c.restore();
+          }
         });
       });
       previous?.dispose();

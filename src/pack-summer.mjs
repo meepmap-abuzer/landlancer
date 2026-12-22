@@ -14,7 +14,7 @@ const assets = Object.fromEntries(
     "summer/day.webp",
     "summer/dusk.webp",
     ...["loyalty", "maverick", "gift-roulette", "tailcare"].map(
-      (id) => "assets/scenes/" + id + "-cover.webp",
+      (id) => "summer/" + id + "-cover.webp",
     ),
   ].map((path) => [path, url(path)]),
 );
@@ -34,7 +34,7 @@ const html = read("index.html")
     'href="' + url("personal/logo.webp") + '"',
   )
   .replace(
-    /src="(assets\/scenes\/[^"]+webp)"/g,
+    /src="(summer\/[^"]+webp)"/g,
     (_, name) => 'src="' + assets[name] + '"',
   )
   .replaceAll('href="showcase/', 'href="landlancer/showcase/')

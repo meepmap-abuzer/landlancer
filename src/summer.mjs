@@ -1,3 +1,5 @@
+import Lenis from "lenis";
+import "./summer-panels.mjs";
 import { create } from "./summer-world.mjs";
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
@@ -45,7 +47,7 @@ function img(src) {
 const maker = img("assets/pixel/maker-guide-stable-v6.png"),
   sky = img("summer/day.webp"),
   dusk = img("summer/dusk.webp");
-const covers = items.map((k) => "assets/scenes/" + k + "-cover.webp"),
+const covers = items.map((k) => "summer/" + k + "-cover.webp"),
   images = [];
 function load() {
   const index = project;
@@ -70,6 +72,28 @@ load();
 import { createDeck, tunnel } from "./summer-audio.mjs";
 const fly = tunnel($("#transfer"));
 const ids = ["top", "works", "about", "contact"];
+// Keep only a short tail of wheel input while the camera is moving.
+// A reversal cancels that tail. Touch and keyboard retain native scrolling.
+const glide = reduced
+  ? null
+  : new Lenis({
+      lerp: 0.084,
+      prevent: (el) => el.matches("textarea, input[type=range]"),
+      virtualScroll(input) {
+        if (input.event.type !== "wheel" || input.event.ctrlKey) return;
+        const delta = input.deltaY;
+        if (!delta) return;
+        const pending = glide.targetScroll - glide.animatedScroll;
+        const opening = glide.animatedScroll < pageHeight * 2.35;
+        const limit = pageHeight * (opening ? 0.37 : 0.88);
+        const target =
+          (pending * delta < 0 ? 0 : pending) + delta * (opening ? 0.84 : 1);
+        const bounded = Math.min(limit, Math.max(-limit, target)) - pending;
+        // A zero delta makes Lenis release the native event. Keep wheel bursts
+        // inside the same animation even when its pending travel is already full.
+        input.deltaY = bounded || Math.sign(delta) * 0.001;
+      },
+    });
 function go(id) {
   $("#folder").hidden = true;
   $("#play").hidden = true;
@@ -79,7 +103,14 @@ function go(id) {
       : document.getElementById(id)
         ? ($("#" + id).getBoundingClientRect().top + scrollY) / pageHeight
         : 0;
-  scrollTo({ top: pos * pageHeight, behavior: reduced ? "instant" : "smooth" });
+  const top = pos * pageHeight;
+  if (glide) {
+    const screens = Math.abs(scrollY - top) / pageHeight;
+    glide.scrollTo(top, {
+      duration: Math.min(1.45, 0.65 + screens * 0.36),
+      easing: (n) => n * n * (3 - 2 * n),
+    });
+  } else scrollTo({ top, behavior: "instant" });
   hide();
 }
 function hide() {
@@ -270,25 +301,45 @@ function birds() {
   }
 }
 let deck,
+  preparing = false,
   current = -1,
   shown = "",
   msec = 0;
+function renderDeck(offset) {
+  try {
+    deck ??= createDeck($("#walkman"), (direction) =>
+      direction ? change(direction) : $("#listen").click(),
+    );
+    deck.update(reduced ? 0 : t, offset, x, y, track, step, !!beat);
+  } catch (error) {
+    console.warn(error);
+    deck = { update() {} };
+    $("#walkman").classList.add("flat");
+  }
+}
+
 function frame(now) {
   requestAnimationFrame(frame);
   if (document.hidden) return;
-  const dt = Math.max(0.001, Math.min(0.12, (now - last) / 1000));
+  glide?.raf(now);
+  const dt = Math.max(0.001, Math.min(0.068, (now - last) / 1000));
   last = now;
   const travel = Math.max(0, scrollY / pageHeight);
   const goal = Math.min(3, travel),
     coef = 1 - Math.exp(-dt * 15);
   const moving = Math.abs(p - goal) > 0.0005;
   if (reduced || !moving) p = goal;
-  else p += (goal - p) * coef;
+  else if (travel > 2.65 || (p > 2.65 && travel < 1)) p = goal;
+  else {
+    const advance = (goal - p) * (1 - Math.exp(-dt * 11));
+    const maxMove = dt * (glide?.isScrolling === "smooth" ? 2.45 : 1.75);
+    p += Math.max(-maxMove, Math.min(maxMove, advance));
+  }
   if (!reduced) t += dt;
   x += (px - x) * coef;
   y += (py - y) * coef;
   hi.forEach((v, i) => (hi[i] += (+(hover === i) - v) * coef));
-  flash = reduced ? 0 : Math.max(0, flash - dt * 2.7);
+  flash = reduced ? 0 : Math.max(0, flash - dt * 1.86);
   kick = Math.max(0, kick - dt * 0.72);
   const scene =
     p < 0.48
@@ -327,27 +378,31 @@ function frame(now) {
   const fade = smooth(p, 0.04, 0.32) * (1 - smooth(p, 0.565, 0.79));
   if (!lite || !reduced) fly(fade, p, t);
   const album = $("#walkman").getBoundingClientRect();
-  if (album.top < h + 120 && album.bottom > 0 && !lite) {
-    try {
-      deck ??= createDeck($("#walkman"), (direction) =>
-        direction ? change(direction) : $("#listen").click(),
-      );
-      deck.update(
-        reduced ? 0 : t,
-        reduced ? 0 : (album.top + album.height / 2 - h / 2) / h,
-        x,
-        y,
-        track,
-        step,
-        !!beat,
-      );
-    } catch (error) {
-      console.warn(error);
-      deck = { update() {} };
-      $("#walkman").classList.add("flat");
-    }
+  if (
+    !deck &&
+    !preparing &&
+    !lite &&
+    p > 1.07 &&
+    p < 2 &&
+    !moving &&
+    !reduced &&
+    "requestIdleCallback" in window
+  ) {
+    preparing = true;
+    requestIdleCallback(() => {
+      preparing = false;
+      if (
+        !deck &&
+        !lite &&
+        p > 1.07 &&
+        p < 2 &&
+        Math.abs(scrollY / pageHeight - p) < 0.01
+      )
+        renderDeck(0);
+    });
   }
-
+  if (album.top < h + 120 && album.bottom > 0 && !lite)
+    renderDeck(reduced ? 0 : (album.top + album.height / 2 - h / 2) / h);
   if (moving || dirty || shown !== scrollY) {
     $("#sky").style.opacity = +(travel < 2);
     stage.style.opacity = 1 - evening;
@@ -382,7 +437,13 @@ function frame(now) {
   }
   if (scene === 1 && !images[1])
     for (let i = 1; i < 4; i++) images[i] ??= img(covers[i]);
-  if (world && !lite && evening < 1 && (p < 2.1 || dirty || moving)) {
+  if (
+    world &&
+    !lite &&
+    fade < 1 &&
+    evening < 1 &&
+    (p < 2.1 || dirty || moving)
+  ) {
     let cover = images[project];
     world.draw(
       p,
@@ -397,7 +458,11 @@ function frame(now) {
       flash,
     );
   }
-  if (scene >= 2 && (now - msec > 38 || dirty)) {
+  if (
+    scene >= 2 &&
+    $("#profile").getBoundingClientRect().top < h &&
+    (now - msec > 38 || dirty)
+  ) {
     birds();
     msec = now;
   }
