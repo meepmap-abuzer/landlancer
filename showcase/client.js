@@ -2,8 +2,8 @@
   const sheet = document.createElement("dialog");
   sheet.id = "request";
   sheet.innerHTML = `<button type="button" class="dismiss" aria-label="Закрыть">×</button><div class="eyebrow"></div><h3></h3><div class="selection"></div>
-<form><label>Ваше имя<input name="person" required autocomplete="given-name" maxlength="60" pattern=".*\\S.*" placeholder="Например, Анна"></label><label>Почта для ответа<input name="mail" type="email" required autocomplete="email" placeholder="name@example.com"></label><label>Что уточнить? <textarea name="note" rows="2" maxlength="450" placeholder="Необязательно"></textarea></label><button>Подготовить заявку →</button></form>
-<div class="confirmation" hidden><pre></pre><button class="save">Скачать заявку ↓</button><button class="edit">Изменить</button></div><div class="warning">Демонстрационная форма. Данные остаются на устройстве. Заявка не отправляется, оплата и бронь не оформляются.</div>`;
+<form><label>Ваше имя<input name="person" required autocomplete="given-name" maxlength="60" pattern=".*\\S.*" placeholder="Например, Анна"></label><label>Почта для ответа<input name="mail" type="email" required autocomplete="email" placeholder="name@example.com"></label><label>Что уточнить? <textarea name="note" rows="2" maxlength="450" placeholder="Необязательно"></textarea></label><button data-end="right">Подготовить заявку</button></form>
+<div class="confirmation" hidden><pre></pre><button class="save" data-end="down">Скачать заявку</button><button class="edit">Изменить</button></div><div class="warning">Демонстрационная форма. Данные остаются на устройстве. Заявка не отправляется, оплата и бронь не оформляются.</div>`;
   document.body.appendChild(sheet);
   const find = (s) => sheet.querySelector(s),
     form = find("form"),
@@ -80,6 +80,7 @@
       (step ? step.slice(1) : [cta]).forEach((value, k) => {
         const el = document.createElement("button");
         el.textContent = value;
+        if (!step) el.dataset.end = "down";
         el.onclick = () => {
           if (!step) return apply(...answers);
           answers.push(k);
@@ -91,7 +92,8 @@
       if (i) {
         const back = document.createElement("button");
         back.className = "back";
-        back.textContent = "← Назад";
+        back.dataset.start = "left";
+        back.textContent = "Назад";
         back.onclick = () => {
           answers.pop();
           render();

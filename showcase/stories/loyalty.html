@@ -2,6 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
+    <link rel="stylesheet" href="../icons.css">
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>12К — Одна покупка. Два баланса. · Lancer</title>
     <meta
@@ -15,9 +16,9 @@
   <body class="loyalty">
     <div id="progress"></div>
     <nav class="bar" aria-label="Навигация по проекту">
-      <a id="home" href="../../#works"><b>←</b> Lancer</a
+      <a id="home" href="../../#works"><b><span class="ui-glyph g-left" aria-hidden="true"></span></b> Lancer</a
       ><a href="#read">Разбор</a><a href="#design">Интерфейс</a
-      ><a href="#try">Демо ↓</a>
+      ><a href="#try">Демо <span class="ui-glyph g-down" aria-hidden="true"></span></a>
     </nav>
     <header class="hero">
       <h1 class="sr">12К</h1>
@@ -41,14 +42,14 @@
         />
         <div class="sparks" aria-hidden="true"></div>
       </div>
-      <button class="flip" aria-pressed="false">Сменить обложку ⇄</button>
+      <button class="flip" data-end="swap" aria-pressed="false">Сменить обложку</button>
     </header>
     <div class="jacket">
       <div>
         <small>01 / 04　·　Telegram Mini App + веб-кабинет</small>
         <p>Как отличить рубли от баллов за один взгляд</p>
       </div>
-      <a href="#read">Читать кейс ↓</a>
+      <a href="#read">Читать кейс <span class="ui-glyph g-down" aria-hidden="true"></span></a>
     </div>
     <main>
       <article id="read">
@@ -74,7 +75,7 @@
           </div>
           <div>
             <small>Ежедневный бонус</small><strong id="score">+25</strong
-            ><button id="collect">Забрать баллы ↗</button>
+            ><button id="collect" data-end="go">Забрать баллы</button>
           </div>
           <span id="receipt" aria-live="polite"
             >Нажмите на бонус и сравните значения</span
@@ -110,7 +111,7 @@
                 alt="План на день"
                 loading="lazy"
                 decoding="async"
-              /><i aria-hidden="true">↗</i></button
+              /><i aria-hidden="true"><span class="ui-glyph g-go" aria-hidden="true"></span></i></button
             ><button
               type="button"
               class="inspect phone"
@@ -124,7 +125,7 @@
                 alt="Карта участника"
                 loading="lazy"
                 decoding="async"
-              /><i aria-hidden="true">↗</i></button
+              /><i aria-hidden="true"><span class="ui-glyph g-go" aria-hidden="true"></span></i></button
             ><button
               type="button"
               class="inspect phone"
@@ -138,7 +139,7 @@
                 alt="Награды за баллы"
                 loading="lazy"
                 decoding="async"
-              /><i aria-hidden="true">↗</i>
+              /><i aria-hidden="true"><span class="ui-glyph g-go" aria-hidden="true"></span></i>
             </button>
           </div>
         </section>
@@ -171,7 +172,7 @@
                 alt="Показатели в кабинете 12К"
                 loading="lazy"
                 decoding="async"
-              /><i aria-hidden="true">↗</i>
+              /><i aria-hidden="true"><span class="ui-glyph g-go" aria-hidden="true"></span></i>
             </button>
             <figcaption>
               Кабинет управляющего · Данные для демонстрации
@@ -257,7 +258,7 @@
             управляющего.
           </p>
           <a class="contact" href="https://t.me/LancerManager"
-            >Обсудить похожий проект ↗</a
+            >Обсудить похожий проект <span class="ui-glyph g-go" aria-hidden="true"></span></a
           >
         </div>
         <div class="stage">
@@ -281,11 +282,11 @@
           loading="lazy"
           alt="Maverick"
         />
-        <div>Следующий кейс　↗</div></a
+        <div>Следующий кейс　<span class="ui-glyph g-go" aria-hidden="true"></span></div></a
       >
       <div class="end">
-        <a href="../index.html">← Все проекты</a
-        ><a href="https://t.me/LancerManager">Написать мне ↗</a>
+        <a href="../index.html"><span class="ui-glyph g-left" aria-hidden="true"></span> Все проекты</a
+        ><a href="https://t.me/LancerManager">Написать мне <span class="ui-glyph g-go" aria-hidden="true"></span></a>
       </div>
     </footer>
     <dialog id="zoom"><button aria-label="Закрыть">×</button></dialog>

@@ -54,7 +54,7 @@ const copy = [
     "Когда будет готов заказ",
     "Сроки по этапам",
     "Что нужно для старта",
-    "Проверить дату　→",
+    "Проверить дату",
   ],
   [
     "У нас небольшая команда. <mark>Какой вариант выбрать?</mark>",
@@ -71,7 +71,7 @@ const copy = [
     "Какой вариант выбрать",
     "Для небольшой команды",
     "Для нескольких отделов",
-    "Помочь с выбором　→",
+    "Помочь с выбором",
   ],
 ];
 choices(".doubts button", (index) => {
@@ -87,7 +87,7 @@ let service = 0;
 choices(".options button", (index) => {
   service = index;
   all(".solution>div").forEach((el, i) => (el.hidden = i !== index));
-  $(".solution .action").textContent = "Обсудить " + subjects[index] + " ↗";
+  $(".solution .action").textContent = "Обсудить " + subjects[index];
   enter(".solution>div:not([hidden])");
 });
 let draft = "";

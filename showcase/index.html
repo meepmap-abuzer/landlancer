@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
   <head>
+    <link rel="stylesheet" href="icons.css">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Булат / Lancer — демосайты и разборы проектов</title>
@@ -102,7 +103,10 @@
         margin: 14px 0 7px;
       }
       .grid b:after {
-        content: "↗";
+        content: "";
+        width:1em;height:1em;background:currentColor;
+        -webkit-mask:var(--glyph-go) center/contain no-repeat;
+        mask:var(--glyph-go) center/contain no-repeat;
         color: #c3fe65;
         font: 25px Arial;
       }
@@ -147,7 +151,7 @@
   </head>
   <body>
     <nav>
-      <a href="../#works" id="home">← Lancer</a><a href="#concepts">Демосайты</a
+      <a href="../#works" id="home"><span class="ui-glyph g-left" aria-hidden="true"></span> Lancer</a><a href="#concepts">Демосайты</a
       ><a href="#cases">Кейсы</a>
     </nav>
     <main>
@@ -242,8 +246,8 @@
       </section>
     </main>
     <footer>
-      <a href="#concepts">К началу ↑</a
-      ><a href="https://t.me/LancerManager">Написать мне ↗</a>
+      <a href="#concepts">К началу <span class="ui-glyph g-up" aria-hidden="true"></span></a
+      ><a href="https://t.me/LancerManager">Написать мне <span class="ui-glyph g-go" aria-hidden="true"></span></a>
     </footer>
     <script>
       if (location.protocol === "file:")

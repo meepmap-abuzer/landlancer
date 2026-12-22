@@ -1,3 +1,4 @@
+import { flatMeadow, rooftop } from "./summer-meadow.mjs";
 import Lenis from "lenis";
 import "./summer-panels.mjs";
 import { create } from "./summer-world.mjs";
@@ -73,7 +74,7 @@ function load() {
     "TailCare · Поиск пропавших собак и нового дома",
     "Gift Roulette · Игры и коллекция подарков",
   ][index];
-  $("#open").textContent = names[index] + " ↗";
+  $("#open").textContent = names[index];
   $("#open").href =
     (window.summerBase || "") +
     "showcase/" +
@@ -240,6 +241,7 @@ function size() {
     el.style.setProperty("--y", points[i][1] * 100 + "%");
     el.style.setProperty("--symbol", '"' + ["📁", "💾", "✉", "💿"][i] + '"');
   });
+  if (lite || !world) flatMeadow(w, h);
   world?.resize(w, h, points);
   dirty = true;
 }
@@ -525,6 +527,7 @@ function clock() {
   $("time").textContent = new Date().toTimeString().slice(0, 5);
 }
 clock();
+rooftop();
 setInterval(clock, 10000);
 mode();
 Promise.all([sky.decode(), dusk.decode(), maker.decode()])
@@ -572,7 +575,7 @@ function syncPlayback() {
   beat = !audio.paused && !audio.error;
   $("#sound").classList.toggle("off", !beat);
   $("#sound").ariaLabel = beat ? "Выключить музыку" : "Включить музыку";
-  $("#listen").textContent = beat ? "Ⅱ" : "▶";
+  $("#listen").setAttribute("aria-pressed", beat);
   $("#listen").ariaLabel = beat ? "Пауза" : "Воспроизвести";
   $("#disc").textContent = beat ? "Пауза" : "Музыка";
 }
@@ -584,7 +587,7 @@ function play() {
   audio.play().catch((err) => {
     if (err.name === "AbortError") return;
     syncPlayback();
-    $(".lcd span").textContent = "Ещё раз ↻";
+    $(".lcd span").textContent = "Ещё раз";
   });
 }
 audio.onplaying = audio.onpause = syncPlayback;

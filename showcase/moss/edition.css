@@ -23,7 +23,7 @@ footer #sound {
   font-size: 13px;
   backdrop-filter: blur(8px);
 }
-footer span {
+footer > span {
   font: 13px monospace;
 }
 header .night {
@@ -349,7 +349,7 @@ figcaption small {
     width: 46%;
   }
   nav b,
-  footer span {
+  footer > span {
     display: none;
   }
   nav button,

@@ -386,7 +386,7 @@ article p,
   header .product {
     clip-path: inset(17% 0 19%);
   }
-  nav span {
+  nav > span {
     display: none;
   }
   header .serve {

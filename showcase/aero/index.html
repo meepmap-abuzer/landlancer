@@ -2,6 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
+    <link rel="stylesheet" href="../icons.css">
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Aeria — воздушная почта</title>
     <link rel="stylesheet" href="flight.css" />
@@ -14,8 +15,45 @@
     >
       <div id="print" hidden></div>
       <div class="markers">
-        <button>Маяк</button><button>Мельница</button
-        ><button>Обсерватория</button><button>Порт</button>
+        <button>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#d84c32" d="M6 21l2-11h8l2 11zM5 6l7-5 7 5z" />
+            <path fill="#fffbed" d="M8 12l8 3 .6 3.5L7.4 15z" />
+            <path d="M4 21h16M6 10h12M9 10V6h6v4M2 7l2 1m16 0 2-1" /></svg
+          >Маяк
+        </button>
+        <button>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#d58a3d" d="M7 21l3-12h4l3 12z" />
+            <path d="M5 21h14m-7-3v3" />
+            <g class="sails">
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M11 8 3 5l2-4 7 7 4-8 4 2-8 7 9 3-2 4-7-7-6 8-3-3z"
+              />
+            </g>
+            <circle cx="12" cy="8.5" r="2" fill="#fff6c1" /></svg
+          >Мельница
+        </button>
+        <button>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <g transform="rotate(-32 12 9)">
+              <path fill="#528aa9" d="M8 6h13v6H8z" />
+              <path d="M3 9h5m13-5v10M3 8v2" />
+            </g>
+            <path d="M12 12 6 22m6-10 6 10m-6-10v9" />
+            <circle cx="12" cy="12" r="2" fill="#ffb63d" /></svg
+          >Обсерватория
+        </button>
+        <button>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="5" r="3" fill="#90d5db" />
+            <path
+              d="M12 8v13M7 11h10M2 14q10 14 20 0M2 18v-4h4m12 0h4v4"
+            /></svg
+          >Порт
+        </button>
       </div>
     </main>
     <header>
@@ -23,12 +61,12 @@
         <h1>Aeria</h1>
         <span>Воздушная почта</span>
       </div>
-      <a class="return" href="../index.html#concepts">Все проекты ↗</a>
+      <a class="return" href="../index.html#concepts">Все проекты <span class="ui-glyph g-go" aria-hidden="true"></span></a>
     </header>
     <nav aria-label="Камера">
       <button id="plus" aria-label="Приблизить">+</button
       ><button id="minus" aria-label="Отдалить">−</button
-      ><button id="turn" aria-label="Повернуть карту">⟳</button
+      ><button id="turn" aria-label="Повернуть карту"><span class="ui-glyph g-turn" aria-hidden="true"></span></button
       ><button id="reset" aria-label="Общий вид">⌖</button>
     </nav>
     <footer>

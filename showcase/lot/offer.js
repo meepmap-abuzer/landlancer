@@ -35,7 +35,7 @@ guide(
         " г.",
     ];
   },
-  "Перейти к заказу ↓",
+  "Перейти к заказу",
   (m, f) => {
     grind.selectedIndex = [3, 2, 4, 1][m];
     show(suggest(m, f));

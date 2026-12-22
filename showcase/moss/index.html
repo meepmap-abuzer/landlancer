@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta
+  <meta charset="utf-8" />
+    <link rel="stylesheet" href="../icons.css"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>MOSS — дом на озере</title>
@@ -136,7 +137,7 @@
       opacity: 0.7;
     }
     @media (max-width: 600px) {
-      nav span {
+      nav > span {
         display: none;
       }
       h1 {
@@ -163,13 +164,13 @@
     <nav>
       <b>△ &nbsp; КАРЕЛИЯ</b
       ><button id="dusk" aria-pressed="false">☾ &nbsp; Включить ночь</button
-      ><button onclick="location.hash = 'stay'">Выбрать даты ↗</button>
+      ><button onclick="location.hash = 'stay'">Выбрать даты <span class="ui-glyph g-go" aria-hidden="true"></span></button>
     </nav>
     <h1>MOSS</h1>
-    <a href="#stay" id="rate">Дом у озера · 12 000 ₽ за ночь ↓</a>
+    <a href="#stay" id="rate">Дом у озера · 12 000 ₽ за ночь <span class="ui-glyph g-down" aria-hidden="true"></span></a>
     <footer>
-      <button id="sound" aria-pressed="false">▷ Звуки леса</button
-      ><a href="#house">Заглянуть внутрь ↓</a><span>61°47′ N　34°20′ E</span>
+      <button id="sound" data-start="play" aria-pressed="false">Звуки леса</button
+      ><a href="#house">Заглянуть внутрь <span class="ui-glyph g-down" aria-hidden="true"></span></a><span>61°47′ N　34°20′ E</span>
     </footer>
   </header>
   <article id="house" style="padding: 10vh 6%">
@@ -206,7 +207,7 @@
       Постель уже застелена. В ванной — горячий душ и полотенца. В цену входят
       дрова для печи, уборка после выезда и пользование лодкой в сезон.
     </p>
-    <a href="#stay" class="sun">Посчитать поездку ↓</a>
+    <a href="#stay" class="sun">Посчитать поездку <span class="ui-glyph g-down" aria-hidden="true"></span></a>
   </article>
 
   <section class="embark">
@@ -292,7 +293,7 @@
         Едете без машины? Укажите, когда прибывает ваш поезд, чтобы заранее
         уточнить варианты трансфера и стоимость.
       </p>
-      <button id="transfer" class="sun">Спросить о трансфере ↗</button>
+      <button id="transfer" class="sun">Спросить о трансфере <span class="ui-glyph g-go" aria-hidden="true"></span></button>
     </div>
   </div>
   <h2 class="guidehead">Перед <i>дорогой</i></h2>
@@ -363,8 +364,8 @@
       </select></label
     ><output></output
     ><button type="button" class="sun" id="book">
-      Уточнить свободные даты ↗</button
-    ><button>Сохранить план поездки ↓</button
+      Уточнить свободные даты <span class="ui-glyph g-go" aria-hidden="true"></span></button
+    ><button>Сохранить план поездки <span class="ui-glyph g-down" aria-hidden="true"></span></button
     ><small>Демо-проект. Даты не бронируются.</small>
   </form>
   <script>

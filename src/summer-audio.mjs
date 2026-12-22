@@ -311,11 +311,17 @@ export function createDeck(mount, press) {
       });
     } else {
       d.font = "bold 32px monospace";
-      d.fillText(
-        (playing ? "▶" : "Ⅱ") + "    0" + (song + 1) + " / 03",
-        256,
-        119,
-      );
+      if (playing) {
+        d.beginPath();
+        d.moveTo(145, 94);
+        d.lineTo(167, 106);
+        d.lineTo(145, 118);
+        d.fill();
+      } else {
+        d.fillRect(145, 94, 7, 24);
+        d.fillRect(158, 94, 7, 24);
+      }
+      d.fillText("0" + (song + 1) + " / 03", 283, 119);
       d.font = "bold 62px Arial";
       d.fillText(names[song], 256, 200);
       d.font = "32px Arial";
@@ -325,13 +331,10 @@ export function createDeck(mount, press) {
       d.strokeRect(40, 284, 432, 26);
       d.fillRect(42, 286, Math.min(1, ticks / (duration * 10)) * 428, 22);
       d.font = "30px monospace";
-      d.fillText(
-        "0:" +
-          String(Math.floor(ticks / 10)).padStart(2, "0") +
-          "                 ↻",
-        256,
-        356,
-      );
+      const time = (n) =>
+        Math.floor(n / 60) + ":" + String(Math.floor(n % 60)).padStart(2, "0");
+      d.fillText(time(ticks / 10), 80, 356);
+      d.fillText(time(duration), 432, 356);
     }
     material.map.needsUpdate = true;
   }

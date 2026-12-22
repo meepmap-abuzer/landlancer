@@ -127,14 +127,14 @@ noscript {
   font-weight: bold;
   font-size: 16px;
 }
-.scroll span {
+.scroll .g-down {
   display: inline-block;
-  font-size: 22px;
+  font-size: 1.05em;
   animation: down 2s infinite ease-in-out;
 }
 @keyframes down {
   50% {
-    transform: translateY(5px);
+    translate: 0 5px;
   }
 }
 nav {
@@ -1155,8 +1155,10 @@ main #about > .record {
   height: 40px;
   font-size: 14px;
   letter-spacing: -0.15em;
-  padding-right: 2px;
-  transition: scale 0.3s ease;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: scale 0.2s ease;
 }
 #transport .deck button:hover {
   scale: 1.13;
@@ -1525,7 +1527,12 @@ mark {
   margin: 0.72em 0 0.25em;
 }
 #examples strong:after {
-  content: "↗";
+  content: "";
+  width: 0.9em;
+  height: 0.9em;
+  background: currentColor;
+  -webkit-mask: var(--glyph-go) center/contain no-repeat;
+  mask: var(--glyph-go) center/contain no-repeat;
   color: #ffb897;
 }
 #examples a:is(:hover, :focus-visible) img {
@@ -2079,5 +2086,139 @@ main #about > .record {
   }
   #about li strong {
     font-size: 17px;
+  }
+}
+
+#dayLight div {
+  translate: 0;
+  bottom: auto;
+}
+#dayLight div:after {
+  content: "";
+  position: absolute;
+  bottom: -4%;
+  left: 25%;
+  width: 68%;
+  height: 9%;
+  background: radial-gradient(closest-side, #0b201997, transparent);
+  z-index: -1;
+}
+/* The old sprite has a static torso with separate finger and leg frames. */
+.roof i.animated {
+  background: none;
+}
+.roof .pixel-maker,
+.roof .pixel-sheet,
+.roof .maker-details {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.roof .maker-details image {
+  image-rendering: pixelated;
+}
+.roof .pixel-sheet {
+  clip-path: inset(0 0 21.09375% 0);
+}
+.roof :is(.maker-blink, .maker-leg-frame, .maker-type-frame) {
+  opacity: 0;
+}
+.roof :is(.leg-frame-0, .type-frame-0) {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roof .working .maker-leg-frame {
+    animation: kick-shoes 1.6s steps(1, end) calc(var(--frame) * 0.2s) infinite;
+  }
+  .roof .working .maker-type-frame {
+    animation: typing 0.56s steps(1, end) calc(var(--frame) * 0.14s) infinite;
+  }
+  .roof .working .maker-blink {
+    animation: blink-eyes 5.2s steps(1, end) infinite;
+  }
+}
+@keyframes kick-shoes {
+  0% {
+    opacity: 1;
+  }
+  12.5%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes typing {
+  0% {
+    opacity: 1;
+  }
+  25%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes blink-eyes {
+  0%,
+  94%,
+  100% {
+    opacity: 0;
+  }
+  91% {
+    opacity: 1;
+  }
+}
+
+#transport .deck .ui-glyph {
+  width: 20px;
+  height: 20px;
+}
+#transport #listen .g-play {
+  width: 21px;
+  height: 21px;
+}
+#transport .deck button:active {
+  scale: 0.92;
+}
+#sound.off:before {
+  z-index: 1;
+  box-shadow: 0 0 1px 1px #076abd;
+}
+#prev .ui-glyph,
+#next .ui-glyph {
+  font-size: 18px;
+}
+
+@media (max-aspect-ratio: 11/10) {
+  #gallery .controls {
+    gap: 4px;
+    padding: 5px;
+    border: 1px solid #fff9;
+    border-radius: 8px;
+    align-items: stretch;
+  }
+  #gallery .controls > * {
+    border: 1px solid #aaa59a;
+    border-radius: 4px;
+    box-shadow:
+      inset 0 1px white,
+      0 1px #938f86;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+  }
+  #gallery #prev,
+  #gallery #next {
+    width: 40px;
+    padding: 0;
+  }
+  #gallery #open {
+    min-width: min(36vw, 166px);
+    padding-inline: 6px;
+    color: #0a357a;
+  }
+  #gallery .controls > *:active {
+    box-shadow: inset 0 1px 3px #7269546e;
   }
 }

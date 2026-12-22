@@ -1,0 +1,75 @@
+/* Shared vector controls. No system emoji or icon fonts. */
+:root {
+  --glyph-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-7-7 7 7-7 7'/%3E%3C/svg%3E");
+  --glyph-go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19 18.5 5.5M6.5 5.5h12v12'/%3E%3C/svg%3E");
+  --glyph-swap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h17l-4-4M21 17H4l4 4'/%3E%3C/svg%3E");
+  --glyph-drag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12h20M7 7l-5 5 5 5M17 7l5 5-5 5'/%3E%3C/svg%3E");
+  --glyph-turn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10a8.3 8.3 0 1 0-1.6 7.3M20 4v6h-6'/%3E%3C/svg%3E");
+  --glyph-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M6 4.8Q6 2 8.5 3.5L21 10.7q2 1.3 0 2.6L8.5 20.5Q6 22 6 19.2Z'/%3E%3C/svg%3E");
+  --glyph-pause: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M5 4Q5 3 6 3H9Q10 3 10 4V20Q10 21 9 21H6Q5 21 5 20ZM14 4Q14 3 15 3H18Q19 3 19 4V20Q19 21 18 21H15Q14 21 14 20Z'/%3E%3C/svg%3E");
+  --glyph-skip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M3 5.4Q3 3 5 4.3L16 11Q17.6 12 16 13L5 19.7Q3 21 3 18.6ZM18 5Q18 4 19 4H20.7Q21.7 4 21.7 5V19Q21.7 20 20.7 20H19Q18 20 18 19Z'/%3E%3C/svg%3E");
+  --glyph-music: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M8 3.8 21 1v15c0 4.8-8 5.6-8 1.4 0-2.6 3.5-4.1 5.7-3.4V7L10 9v9.7c0 4.6-8 5.5-8 1.4 0-2.5 3.2-4.1 6-3.5Z'/%3E%3C/svg%3E");
+}
+.ui-glyph,
+[data-end]::after,
+[data-start]::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.16em;
+  background-color: currentColor;
+  -webkit-mask: var(--glyph, var(--glyph-arrow)) center/contain no-repeat;
+  mask: var(--glyph, var(--glyph-arrow)) center/contain no-repeat;
+  pointer-events: none;
+}
+[data-end]::after {
+  margin-inline-start: 0.35em;
+}
+[data-start]::before {
+  margin-inline-end: 0.35em;
+}
+[data-end="go"]::after,
+.g-go {
+  --glyph: var(--glyph-go);
+}
+.g-left,
+[data-start="left"]::before {
+  transform: rotate(180deg);
+}
+.g-up {
+  transform: rotate(-90deg);
+}
+.g-down,
+[data-end="down"]::after {
+  transform: rotate(90deg);
+}
+.g-swap,
+[data-end="swap"]::after {
+  --glyph: var(--glyph-swap);
+}
+.g-music {
+  --glyph: var(--glyph-music);
+}
+.g-turn {
+  --glyph: var(--glyph-turn);
+}
+.g-drag {
+  --glyph: var(--glyph-drag);
+}
+.g-prev,
+.g-next {
+  --glyph: var(--glyph-skip);
+}
+.g-prev {
+  transform: scaleX(-1);
+}
+.g-play,
+[data-start="play"]::before {
+  --glyph: var(--glyph-play);
+}
+[aria-pressed="true"] .g-play,
+[data-start="pause"]::before {
+  --glyph: var(--glyph-pause);
+}

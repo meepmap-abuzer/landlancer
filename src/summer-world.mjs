@@ -1,3 +1,4 @@
+import { meadow } from "./summer-meadow.mjs";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -313,6 +314,25 @@ function wallpaper(kind) {
     specular: 0x090717,
   });
 }
+// Use the same line drawing on the CRT and the physical keycaps.
+function drawArrow(ctx, x, y, angle, size, enter = false) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.scale(size, size);
+  ctx.strokeStyle = ctx.fillStyle;
+  ctx.lineWidth = 8;
+  ctx.lineJoin = ctx.lineCap = "round";
+  ctx.beginPath();
+  if (enter) ctx.moveTo(-26, 22);
+  ctx.lineTo(-26, 0);
+  ctx.lineTo(26, 0);
+  ctx.moveTo(5, -21);
+  ctx.lineTo(26, 0);
+  ctx.lineTo(5, 21);
+  ctx.stroke();
+  ctx.restore();
+}
 function roomObjects(scene) {
   const beige = wallpaper(0),
     wood = wallpaper(1),
@@ -515,7 +535,19 @@ function roomObjects(scene) {
         i,
         new T.Matrix4().makeScale(w, 0.133, 0.178).setPosition(x, 0.174, z),
       );
-      c.fillText(str, (x / 4.86 + 0.5) * 1024, 165 + (z / 1.48) * 320);
+      const px = (x / 4.86 + 0.5) * 1024,
+        py = 160 + (z / 1.48) * 320;
+      const turn = ["→", "↓", "←", "↑", "↲"].indexOf(str);
+      if (turn < 0) c.fillText(str, px, py + 5);
+      else
+        drawArrow(
+          c,
+          px,
+          py,
+          turn === 4 ? Math.PI : (turn * Math.PI) / 2,
+          0.27,
+          turn === 4,
+        );
     });
   });
   // Share one glyph atlas and a single indexed draw across the keyboard.
@@ -826,15 +858,12 @@ void main(){
     const size = Math.min(w * (mob ? 0.99 : 0.71), h * 1.16);
     title.scale.set(size, size * 0.293, 1);
     title.position.y = h * (mob ? 0.237 : 0.239);
-    const sizeY = Math.min(h * 0.235, w * 0.361);
+    const { size: sizeY, x, y, feet } = meadow(w, h);
     guide.scale.set(sizeY, sizeY, 1);
-    guide.position.set(
-      -Math.min(w * 0.172, h * 0.224),
-      -h * 0.36 + sizeY * 0.48,
-      150,
-    );
-    sh.scale.set(sizeY * 0.55, sizeY * 0.069, 1);
-    sh.position.set(guide.position.x + sizeY * 0.052, -h * 0.354, -200);
+    guide.position.set(x - w / 2 + sizeY / 2, h / 2 - y - sizeY / 2, 150);
+    sh.scale.set(sizeY * 0.68, sizeY * 0.089, 1);
+    sh.position.set(guide.position.x + sizeY * 0.095, h / 2 - feet, -200);
+
     toyShadow.scale.set(dim * 0.31, dim * 0.038, 1);
     toyShadow.position.set(0, -0.335 * h, -202);
   }
@@ -935,35 +964,28 @@ void main(){
         }
         c.font = "bold 46px Arial";
         c.textAlign = "center";
-        ["←", demo ? "Открыть сайт ↗" : "Открыть кейс ↗", "→"].forEach(
-          (label, i) => {
-            const start = [20, 214, 1000][i],
-              len = i === 1 ? 768 : 180;
-            c.fillStyle = "#fff";
-            c.fillRect(start, 602, len, 89);
-            c.fillStyle = "#504f5e";
-            c.fillRect(start + 5, 607, len, 89);
-            c.fillStyle = "#d5d4cb";
-            c.fillRect(start + 5, 607, len - 10, 79);
-            c.fillStyle = "#151333";
-            if (i === 1) c.fillText(label, start + len * 0.5, 661);
-            else {
-              c.save();
-              c.translate(start + len / 2, 648);
-              c.scale(i === 0 ? -1 : 1, 1);
-              c.beginPath();
-              c.moveTo(-29, -6);
-              c.lineTo(3, -6);
-              c.lineTo(3, -22);
-              c.lineTo(29, 0);
-              c.lineTo(3, 22);
-              c.lineTo(3, 6);
-              c.lineTo(-29, 6);
-              c.fill();
-              c.restore();
-            }
-          },
-        );
+        ["", demo ? "Открыть сайт" : "Открыть кейс", ""].forEach((label, i) => {
+          const start = [20, 214, 1000][i],
+            len = i === 1 ? 768 : 180;
+          c.fillStyle = "#fff";
+          c.fillRect(start, 602, len, 89);
+          c.fillStyle = "#504f5e";
+          c.fillRect(start + 5, 607, len, 89);
+          c.fillStyle = "#d5d4cb";
+          c.fillRect(start + 5, 607, len - 10, 79);
+          c.fillStyle = "#151333";
+          const center = start + len * 0.5;
+          if (i === 1) {
+            c.fillText(label, center - 30, 662);
+            drawArrow(
+              c,
+              center + c.measureText(label).width * 0.5 + 14,
+              646,
+              -Math.PI / 4,
+              0.83,
+            );
+          } else drawArrow(c, center, 646, i === 0 ? Math.PI : 0, 1);
+        });
       });
       previous?.dispose();
       previous = tex;

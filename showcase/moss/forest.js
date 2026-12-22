@@ -99,7 +99,8 @@
     if (!ctx) breeze();
     playing = !playing;
     clearTimeout(timer);
-    sound.textContent = playing ? "Ⅱ Тишина" : "▷ Звуки леса";
+    sound.dataset.start = playing ? "pause" : "play";
+    sound.textContent = playing ? "Тишина" : "Звуки леса";
     sound.setAttribute("aria-pressed", playing);
     master.gain.setTargetAtTime(playing ? 0.36 : 0, ctx.currentTime, 0.18);
     if (playing) {

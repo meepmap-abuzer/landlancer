@@ -2,7 +2,8 @@
   const back = document.createElement("a");
   back.className = "portfolio-return";
   back.href = "../index.html#concepts";
-  back.textContent = "← Все проекты";
+  back.dataset.start = "left";
+  back.textContent = "Все проекты";
   document.body.append(back);
   const motion = !matchMedia("(prefers-reduced-motion:reduce)").matches;
   if (!motion) return;

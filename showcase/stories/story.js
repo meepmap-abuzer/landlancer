@@ -134,7 +134,9 @@ if (credit) {
     receipt.textContent = earned
       ? "Баллы зачислены. Кэшбэк остался прежним — 1 240 ₽."
       : "Нажмите на бонус и сравните значения";
-    credit.textContent = earned ? "Повторить" : "Забрать баллы ↗";
+    if (earned) delete credit.dataset.end;
+    else credit.dataset.end = "go";
+    credit.textContent = earned ? "Повторить" : "Забрать баллы";
     credit.parentElement.classList.toggle("earned", earned);
     if (!reduced) {
       score.animate([{ scale: 1 }, { scale: 1.07 }, { scale: 1 }], {
@@ -242,7 +244,7 @@ document.querySelector(".jacket").dataset.name = document.title.split(" —")[0]
 flip.onclick = () => {
   const alt = hero.classList.toggle("alternate");
   flip.setAttribute("aria-pressed", alt);
-  flip.textContent = alt ? "Пиксельная обложка ⇄" : "Сменить обложку ⇄";
+  flip.textContent = alt ? "Пиксельная обложка" : "Сменить обложку";
 };
 for (let i = 0; i < 21; i++) {
   const star = document.createElement("i");

@@ -36,7 +36,7 @@ guide(
       ((n + 1) * 12000 + (a === 2 ? 3500 : 0)).toLocaleString("ru") +
       " ₽.",
   ],
-  "Выбрать даты →",
+  "Выбрать даты",
   (a, n) => {
     spa.value = a === 2 ? "3500" : "0";
     if (!start.value) start.value = start.min;
@@ -69,7 +69,7 @@ transfer.onclick = () =>
   requestQuote(
     "MOSS　/　ДОРОГА",
     "Встреча в городе",
-    "Петрозаводск → MOSS · Гостей " +
+    "Петрозаводск — MOSS · Гостей " +
       guests.value +
       "\nУкажите дату, время прибытия и количество багажа.",
   );

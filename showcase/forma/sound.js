@@ -76,7 +76,8 @@ play.onclick = async () => {
     train.start();
   }
   playing = !playing;
-  play.textContent = playing ? "Ⅱ　Пауза" : "▶　Слушать";
+  play.dataset.start = playing ? "pause" : "play";
+  play.textContent = playing ? "Пауза" : "Слушать";
   if (playing) {
     await audio.resume();
     beat = 0;

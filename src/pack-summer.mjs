@@ -15,6 +15,7 @@ const url = (path) =>
 const assets = Object.fromEntries(
   [
     "assets/pixel/maker-guide-stable-v6.png",
+    "assets/pixel/maker-idle-stable-v6.png",
     "summer/day.webp",
     "summer/dusk.webp",
     "summer/august.mp3",
@@ -38,6 +39,10 @@ const css = read("summer/style.css").replace(
 );
 const script = read("summer/ui.js").replace(/<\/script/gi, "<\\/script");
 const html = read("index.html")
+  .replace(
+    '<link rel="stylesheet" href="showcase/icons.css">',
+    () => "<style>" + read("showcase/icons.css") + "</style>",
+  )
   .replace(
     '<link rel="stylesheet" href="summer/style.css">',
     () => "<style>" + css + "</style>",

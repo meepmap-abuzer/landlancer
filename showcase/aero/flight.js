@@ -68,6 +68,16 @@
   const S = 0.71,
     C = Math.sqrt(1 - S * S),
     clamp = (v, l, h) => Math.max(l, Math.min(v, h));
+  // Cache sizes on layout changes, never read layout in the camera loop.
+  const widths = pins.map((el) => el.offsetWidth);
+  const pinSizes = new ResizeObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.target.offsetWidth)
+        widths[pins.indexOf(entry.target)] = entry.target.offsetWidth;
+    }
+    changed = true;
+  });
+  pins.forEach((pin) => pinSizes.observe(pin));
   function resize() {
     W = stage.clientWidth;
     H = stage.clientHeight;
@@ -127,6 +137,8 @@
     $("aside small").textContent = k;
     $("aside h2").textContent = title;
     $("aside p").textContent = body;
+    if (button === "Дальше") $("#action").dataset.end = "right";
+    else delete $("#action").dataset.end;
     $("#action").textContent = button;
     $("#action").onclick = fn;
     if (!still)
@@ -174,7 +186,7 @@
       i === 3 ? "Бортовой журнал" : "Станция 0" + (i + 1) + " / 03",
       row[3],
       passed ? row[6] : row[4],
-      passed ? (done.every(Boolean) ? "Итоги рейса" : "Дальше →") : row[5],
+      passed ? (done.every(Boolean) ? "Итоги рейса" : "Дальше") : row[5],
       () => {
         if (passed || i === 3) return next();
         done[i] = true;
@@ -317,12 +329,12 @@
           (((X - x) * sn + (Z - z) * cs) * S - (Y - 1.6) * C) * s -
           18;
       el.hidden = !note.hidden || u < 0 || u > W || v < 16 || v > H;
-      el.style.transform =
-        "translate3d(" +
-        clamp(u, 48, W - 48) +
-        "px," +
-        Math.max(39, v) +
-        "px,0)";
+      if (el.hidden) return;
+      const half = widths[i] * 0.5,
+        center = clamp(Math.round(u), half + 7, W - half - 7);
+      const tip = clamp(Math.round(u) - center + half, 12, 2 * half - 12);
+      el.style.setProperty("--tip", tip + "px");
+      el.style.transform = `translate3d(${center}px,${Math.max(43, Math.round(v))}px,0)`;
     });
   }
   addEventListener("resize", resize);

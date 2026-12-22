@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta
+  <meta charset="utf-8" />
+    <link rel="stylesheet" href="../icons.css"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>LOT — обжарочная кофе</title>
@@ -162,7 +163,7 @@
     footer {
       text-align: center;
     }
-    footer span {
+    footer > span {
       font-size: clamp(18px, 2.3vw, 40px);
       letter-spacing: -0.05em;
     }
@@ -214,7 +215,7 @@
       }
     }
     @media (max-width: 680px) {
-      nav span {
+      nav > span {
         display: none;
       }
       .tin {
@@ -235,7 +236,7 @@
         width: 42px;
         height: 42px;
       }
-      footer span {
+      footer > span {
         max-width: 62%;
       }
       button,
@@ -252,7 +253,7 @@
   <header>
     <nav>
       <b>LOT✳</b><span>КОФЕ МАЛЫМИ ПАРТИЯМИ</span
-      ><a href="#choose">Подобрать зерно ↓</a>
+      ><a href="#choose">Подобрать зерно <span class="ui-glyph g-down" aria-hidden="true"></span></a>
     </nav>
     <h1></h1>
     <div class="tin">
@@ -270,8 +271,8 @@
     <div class="price"></div>
     <div class="serve">250 г　·　помол на выбор</div>
     <footer>
-      <button id="prev" aria-label="Предыдущий сорт">←</button><span></span
-      ><button id="next" aria-label="Следующий сорт">→</button>
+      <button id="prev" aria-label="Предыдущий сорт"><span class="ui-glyph g-left" aria-hidden="true"></span></button><span></span
+      ><button id="next" aria-label="Следующий сорт"><span class="ui-glyph g-right" aria-hidden="true"></span></button>
     </footer>
   </header>
   <div class="tape"><div></div></div>
@@ -298,7 +299,7 @@
       <div>Сладость <meter min="0" max="5"></meter></div>
     </div>
     <p id="farm"></p>
-    <a href="#pick">Хочу этот сорт ↓</a>
+    <a href="#pick">Хочу этот сорт <span class="ui-glyph g-down" aria-hidden="true"></span></a>
   </article>
   <article class="roast">
     <div class="stamp">02 / ОБЖАРКА</div>
@@ -430,7 +431,7 @@
       let [country, paper, ink, cost, taste, note] = lots[index];
       document.body.style.cssText = "--paper:" + paper + ";--ink:" + ink;
       document.querySelector("h1").textContent = country;
-      document.querySelector("footer span").textContent = taste;
+      document.querySelector("footer > span").textContent = taste;
       document.querySelector(".price").textContent = cost + " ₽";
       document.querySelector("#origin").textContent =
         country.toUpperCase() + " / 250 Г";
@@ -512,7 +513,7 @@
         Мели зерно прямо перед приготовлением.
       </p>
     </details>
-    <a href="#">LOT✳　Наверх ↑</a>
+    <a href="#">LOT✳　Наверх <span class="ui-glyph g-up" aria-hidden="true"></span></a>
   </article>
   <script src="../three.js"></script>
   <script src="studio.js"></script>
