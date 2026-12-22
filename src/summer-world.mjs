@@ -58,26 +58,6 @@ function cord(p, c, points, r) {
   const path = new T.CatmullRomCurve3(points.map((a) => new T.Vector3(...a)));
   return mesh(p, new T.TubeGeometry(path, 100, r, 12), c);
 }
-const shell = new T.MeshStandardMaterial({
-  color: 0xffefd2,
-  metalness: 0.4,
-  roughness: 0.245,
-});
-const alloy = new T.MeshStandardMaterial({
-  color: 0x9cadcf,
-  metalness: 0.91,
-  roughness: 0.21,
-});
-const rubber = new T.MeshStandardMaterial({
-  color: 0x101324,
-  metalness: 0.48,
-  roughness: 0.4,
-});
-const cobalt = new T.MeshStandardMaterial({
-  color: 0x3970ee,
-  metalness: 0.4,
-  roughness: 0.2,
-});
 const led = new T.MeshBasicMaterial({ color: 0xbaff69 });
 function ball(p, c, x, y, z, w, h = w, d = w) {
   const o = mesh(p, new T.SphereGeometry(1, 18, 12), c, x, y, z);
@@ -87,163 +67,65 @@ function ball(p, c, x, y, z, w, h = w, d = w) {
 function band(p, c, r, h, y, x = 0, z = 0) {
   return mesh(p, new T.CylinderGeometry(r, r, h, 22), c, x, y, z);
 }
-function robot(p) {
-  const body = group(p, 0, -0.78, 0);
-  box(body, alloy, 1.55, 1.7, 0.74, 0, 0, -0.59, 0.23);
-  box(body, cobalt, 1.61, 1.13, 0.6, 0, 0, -0.65, 0.18);
-  ball(body, shell, 0, -0.13, 0, 0.81, 0.97, 0.66);
-  band(body, rubber, 0.695, 0.2, 0.61);
-  band(body, alloy, 0.748, 0.105, 0.68);
-  band(body, cobalt, 0.72, 0.07, 0.5);
-  box(body, alloy, 0.85, 0.53, 0.19, 0, -0.1, 0.61, 0.09);
-  box(body, rubber, 0.78, 0.46, 0.16, 0, -0.1, 0.65, 0.08);
-  textLabel(body, "LANCER", 0.6, 0.2, 0, -0.03, 0.74, "#ffffff");
-  for (let i = 0; i < 4; i++)
-    box(
-      body,
-      [led, blue, blue, ivory][i],
-      0.095,
-      0.055,
-      0.03,
-      -0.21 + i * 0.14,
-      -0.24,
-      0.743,
-    );
-  // Compact CRT case with a recessed bezel and a stepped swivel plinth.
-  const head = group(p, 0, 1.19, 0);
-  box(head, shell, 2.77, 2.44, 1.93, 0, 0, 0, 0.24);
-  box(head, alloy, 2.47, 2.11, 0.93, 0, 0.015, -0.81, 0.22);
-  box(head, shell, 2.38, 2.0, 0.89, 0, 0.015, -0.89, 0.2);
-  box(head, alloy, 2.51, 1.81, 0.32, 0, 0.155, 0.84, 0.16);
-  box(head, rubber, 2.43, 1.73, 0.34, 0, 0.155, 0.87, 0.16);
-  box(head, 0x050d13, 2.27, 1.57, 0.35, 0, 0.155, 0.9, 0.16);
-  // Disk slot, eject button, speaker grille, and power indicator.
-  box(head, alloy, 1.32, 0.13, 0.06, 0.42, -0.895, 0.966, 0.03);
-  box(head, rubber, 1.24, 0.073, 0.04, 0.42, -0.895, 0.986, 0.018);
-  box(head, cobalt, 0.17, 0.052, 0.045, 0.94, -1.04, 0.965, 0.018);
-  box(head, alloy, 0.29, 0.26, 0.055, -0.89, -0.9, 0.96, 0.04);
-  box(head, led, 0.16, 0.13, 0.04, -0.89, -0.9, 0.99, 0.025);
-  for (let i = 0; i < 8; i++) {
-    box(head, alloy, 0.068, 0.025, 0.59, -0.76 + i * 0.22, 1.217, -0.2, 0.01);
-    for (const k of [-1, 1])
-      box(
-        head,
-        rubber,
-        0.025,
-        0.31,
-        0.057,
-        k * 1.383,
-        -0.76,
-        -0.43 + i * 0.115,
-        0.01,
-      );
-  }
-  box(head, rubber, 2.25, 0.18, 1.53, 0, -1.235, 0, 0.052);
-  box(head, shell, 2.56, 0.19, 1.82, 0, -1.369, 0.01, 0.065);
-  box(head, alloy, 2.36, 0.063, 1.63, 0, -1.47, 0.02, 0.025);
-  const eyes = [];
-  const glow = paint(128, 128, (c) => {
-    const g = c.createRadialGradient(64, 64, 2, 64, 64, 64);
-    g.addColorStop(0, "#d5ff11");
-    g.addColorStop(0.24, "#aaff0099");
-    g.addColorStop(0.55, "#adff0044");
-    g.addColorStop(1, "#94ff0000");
-    c.fillStyle = g;
-    c.fillRect(0, 0, 128, 128);
+// A wind-up bath toy with a tiny helicopter rotor.
+function duck(parent) {
+  const root = group(parent),
+    body = group(root),
+    head = group(body, -0.54, 0.46, 0);
+  const vinyl = new T.MeshStandardMaterial({
+    color: 0xffbd00,
+    roughness: 0.27,
   });
-  glow.blending = T.AdditiveBlending;
-  const arms = [],
-    gloves = [];
+  const beak = new T.MeshStandardMaterial({ color: 0xff4b08, roughness: 0.34 });
+  const eyes = new T.MeshBasicMaterial({ color: 0x171427 });
+  const white = new T.MeshBasicMaterial({ color: 0xfff9df });
+  ball(body, vinyl, 0.18, -0.34, 0, 1.05, 0.64, 0.76);
+  ball(body, vinyl, 0.93, -0.25, 0, 0.54, 0.32, 0.49).rotation.z = 0.62;
+  ball(head, vinyl, 0, 0, 0, 0.72, 0.72, 0.7);
+  const bill = group(head, -0.66, -0.16, 0);
+  ball(bill, beak, -0.12, -0.08, 0, 0.37, 0.11, 0.39);
+  ball(bill, 0x972d08, -0.13, -0.028, 0, 0.378, 0.048, 0.405);
+  ball(bill, beak, -0.14, 0.043, 0, 0.405, 0.135, 0.426).rotation.z = -0.09;
+  const wings = [];
   for (const k of [-1, 1]) {
-    const eye = group(head, k * 0.455, 0.165, 1.09);
-    panel(eye, glow, 1, 1.44, 0, 0, 0.005);
-    ["01110", "11111", "11111", "11111", "11111", "11111", "01110"].forEach(
-      (row, i) => {
-        [...row].forEach((v, j) => {
-          if (v === "1")
-            mesh(
-              eye,
-              new T.BoxGeometry(0.091, 0.091, 0.012),
-              led,
-              (j - 2) * 0.103,
-              (3 - i) * 0.103,
-              0.015,
-            );
-        });
-      },
-    );
-    eyes.push(eye);
-    const ear = group(head, 1.34 * k, 0.1, -0.02);
-    ear.rotation.z = (-k * Math.PI) / 2;
-    band(ear, rubber, 0.585, 0.27, 0);
-    band(ear, chrome, 0.545, 0.18, 0.152);
-    band(ear, cobalt, 0.503, 0.21, 0.23);
-    band(ear, shell, 0.41, 0.13, 0.34);
-    band(ear, alloy, 0.255, 0.045, 0.411);
-    band(ear, cobalt, 0.212, 0.05, 0.43);
-    band(ear, led, 0.08, 0.05, 0.44);
-    const arm = group(body, 0.69 * k, 0.21, 0);
-    arms.push(arm);
-    arm.rotation.z = k * (k < 0 ? 1.31 : 0.87);
-    arm.rotation.x = -0.37;
-    ball(arm, rubber, 0, 0, 0, 0.335);
-    ball(arm, shell, 0, -0.35, 0, 0.327, 0.484, 0.336);
-    band(arm, chrome, 0.302, 0.13, -0.65);
-    const elbow = group(arm, 0, -0.73, 0);
-    elbow.rotation.z = k * (k < 0 ? 0.95 : 0.36);
-    elbow.rotation.x = -0.57;
-    for (let j = 0; j < 3; j++)
-      band(elbow, rubber, 0.262 - j * 0.009, 0.091, -j * 0.11);
-    band(elbow, cobalt, 0.297, 0.21, -0.37);
-    band(elbow, alloy, 0.302, 0.056, -0.49);
-    gloves.push(ball(elbow, shell, 0, -0.684, 0, 0.277, 0.315, 0.25));
-    for (let j = 0; j < 3; j++)
-      ball(elbow, shell, 0, -0.89, (j - 1) * 0.146, 0.19, 0.175, 0.1);
-    ball(
-      elbow,
-      shell,
-      -k * 0.216,
-      -0.65,
-      0.09,
-      0.124,
-      0.211,
-      0.119,
-    ).rotation.z = k * 0.57;
-    const leg = group(body, k * 0.4, -0.79, 0);
-    leg.rotation.x = k > 0 ? -0.92 : -0.33;
-    leg.rotation.z = k * (k > 0 ? 0.51 : 0.32);
-    ball(leg, rubber, 0, -0.16, 0, 0.354);
-    ball(leg, shell, 0, -0.46, 0, 0.371, 0.48, 0.374);
-    band(leg, alloy, 0.344, 0.128, -0.73);
-    band(leg, cobalt, 0.35, 0.15, -0.83);
-    box(leg, shell, 0.762, 0.62, 1.05, 0, -1.13, 0.131, 0.253);
-    box(leg, rubber, 0.779, 0.155, 1.053, 0, -1.39, 0.141, 0.076);
-    for (let j = 0; j < 5; j++)
-      box(leg, alloy, 0.616, 0.042, 0.085, 0, -1.47, -0.21 + j * 0.173, 0.02);
+    ball(head, eyes, -0.43, 0.09, k * 0.54, 0.117, 0.145, 0.094);
+    ball(head, white, -0.487, 0.148, k * 0.608, 0.036);
+    ball(bill, 0xa1330e, -0.15, 0.167, k * 0.115, 0.035, 0.018, 0.024);
+    const wing = group(body, -0.245, -0.34, k * 0.625);
+    ball(wing, vinyl, 0.52, 0, 0, 0.625, 0.334, 0.222);
+    wings.push(wing);
   }
-  const antenna = group(head, 1.31, 0.32, -0.23);
-  antenna.rotation.z = -0.16;
-  band(antenna, chrome, 0.036, 0.89, 0.45);
-  ball(antenna, cobalt, 0, 0.9, 0, 0.135);
-  ball(antenna, led, 0, 0.98, 0.04, 0.067);
-  panel(antenna, glow, 0.74, 0.74, 0, 0.98, 0.14);
-  p.userData.gloves = gloves;
-  return (t, s, x, y, reach = 0) => {
-    p.rotation.set(
-      -0.065 + s * 0.22,
-      -0.32 + Math.sin(t * 0.7) * 0.09 + s * 1.06,
-      -0.25 + Math.sin(t * 0.8) * 0.055 + s * 0.18,
-    );
-    head.rotation.y = 0.07 + x * 0.56;
-    head.rotation.x = 0.04 + y * 0.36;
-    const lid = Math.min(1, Math.abs((t % 4.8) - 4.65) / 0.125);
-    eyes.forEach((e) => (e.scale.y = 0.09 + 0.91 * lid * lid * (3 - 2 * lid)));
-    arms[0].rotation.z =
-      -1.38 + Math.sin(t * 2) * 0.17 + Math.min(0, reach) * 0.28;
-    arms[1].rotation.z = 0.82 + Math.sin(t) * 0.12 + Math.max(0, reach) * 0.88;
+  band(head, 0x1147b8, 0.253, 0.099, 0.69);
+  band(head, chrome, 0.044, 0.27, 0.823);
+  const rotor = group(head, 0, 0.965, 0);
+  for (const k of [-1, 1]) {
+    ball(rotor, 0xff293c, 0.53 * k, 0, 0, 0.57, 0.047, 0.142);
+    ball(rotor, ivory, 0.99 * k, 0, 0, 0.128, 0.045, 0.089);
+  }
+  ball(rotor, chrome, 0, 0, 0, 0.126, 0.118, 0.126);
+  return {
+    root,
+    pose(t, x, y, kick) {
+      const u = 1 - kick,
+        flip = ease(u, 0, 1),
+        jump = sin(pi * flip);
+      root.rotation.set(
+        0.16 + 0.07 * sin(t * 2) - 0.08 * y,
+        0.57 + x * 0.39 + 0.12 * sin(t),
+        -0.09 + 0.084 * sin(t * 1.8),
+      );
+      body.rotation.x = 2 * pi * flip;
+      head.rotation.z = sin(t * 1.9) * 0.082 + y * 0.16;
+      bill.rotation.z = 0.12 * jump * sin(t * 26);
+      rotor.rotation.y = t * 6 + flip * pi * 6;
+      wings.forEach((v, i) => {
+        v.rotation.z = 0.23 + 0.1 * sin(t * 3);
+        v.rotation.y = (i ? 1 : -1) * jump * 0.75;
+      });
+      return jump;
+    },
   };
 }
-
 const pi = Math.PI,
   sin = Math.sin,
   cos = Math.cos,
@@ -688,7 +570,7 @@ function roomObjects(scene) {
   put(scene, new T.PointLight(0xeca771, 10, 8), -1, 4, 6);
   return tv;
 }
-export function create(stage, sky, evening) {
+export function create(stage, sky, evening, maker) {
   const renderer = new T.WebGLRenderer({
     antialias: true,
     alpha: false,
@@ -701,8 +583,7 @@ export function create(stage, sky, evening) {
     ortho = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 10000);
   ortho.position.z = 4000;
   const disk = new T.WebGLRenderTarget(1, 1, { depthBuffer: true });
-  const bot = group(day),
-    move = robot(bot),
+  const toy = duck(day),
     icons = shortcuts(day);
   day.environment = new T.PMREMGenerator(renderer).fromScene(
     new RoomEnvironment(),
@@ -718,6 +599,35 @@ export function create(stage, sky, evening) {
     t.needsUpdate = true;
     return t;
   }
+  const sprite = bitmap(maker);
+  sprite.magFilter = sprite.minFilter = T.NearestFilter;
+  sprite.generateMipmaps = false;
+  const guide = panel(
+    day,
+    new T.ShaderMaterial({
+      transparent: true,
+      uniforms: { picture: { value: sprite } },
+      vertexShader: `varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+      fragmentShader: `varying vec2 v;uniform sampler2D picture;
+void main(){
+ vec4 ink=texture2D(picture,v);
+ if(ink.a<.45)discard;
+ float grain=fract(sin(dot(floor(v*195.),vec2(12.9898,78.233)))*43758.5453)-.5;
+ float m=0.;
+ for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)m+=texture2D(picture,v+vec2(float(i),float(j))/155.).a;
+ vec3 tint=mix(vec3(.067,.043,.061),ink.rgb,.94);
+ gl_FragColor=vec4(tint*(1.+grain*.33),smoothstep(3.,7.,m));
+ #include <colorspace_fragment>
+}`,
+    }),
+    1,
+    1,
+    0,
+    0,
+    150,
+  );
+  const toyShadow = shade(day, 0, -200, 1, 1, 0);
+  toyShadow.rotation.set(0, 0, 0);
   const bg = bitmap(sky),
     sunset = bitmap(evening);
   day.background = bg;
@@ -833,8 +743,17 @@ export function create(stage, sky, evening) {
     const size = Math.min(w * (mob ? 0.99 : 0.71), h * 1.16);
     title.scale.set(size, size * 0.293, 1);
     title.position.y = h * (mob ? 0.237 : 0.239);
-    sh.scale.set(dim * 0.41, h * 0.047, 1);
-    sh.position.y = -h * 0.31;
+    const sizeY = Math.min(h * 0.235, w * 0.361);
+    guide.scale.set(sizeY, sizeY, 1);
+    guide.position.set(
+      -Math.min(w * 0.172, h * 0.224),
+      -h * 0.36 + sizeY * 0.48,
+      150,
+    );
+    sh.scale.set(sizeY * 0.55, sizeY * 0.069, 1);
+    sh.position.set(guide.position.x + sizeY * 0.052, -h * 0.354, -200);
+    toyShadow.scale.set(dim * 0.31, dim * 0.038, 1);
+    toyShadow.position.set(0, -0.335 * h, -202);
   }
   function draw(p, t, x, y, hi, wave, index, cover, name, stamp) {
     const u = screen.uniforms,
@@ -842,28 +761,28 @@ export function create(stage, sky, evening) {
       end = ease(p, 2, 2.68),
       pull = ease(p, 0, 0.98);
     if (p < 0.74) {
-      move(t, 0.06, x * 0.85, y, wave * (0.6 + 0.45 * sin(t * 12)));
-      bot.scale.setScalar(Math.min(h * 0.071, w * 0.104));
-      bot.position.set(
-        x * dim * 0.022,
-        -h * (mob ? 0.044 : 0.108) +
-          dim * (0.019 * sin(t * 1.58) + wave * 0.04),
-        0,
+      const jump = toy.pose(t, x, y, wave);
+      toy.root.scale.setScalar(Math.min(h * 0.117, w * 0.157));
+      toy.root.position.set(
+        dim * (x * 0.022 + 0.009 * sin(0.75 * t)),
+        -h * (mob ? -0.015 : 0.097) +
+          dim * (0.017 * sin(t * 1.58) + jump * 0.047 - y * 0.017),
+        10,
       );
-      bot.rotation.y += wave * 0.34;
+      toyShadow.material.opacity = 0.29 - jump * 0.13;
       stars.forEach((v, i) => {
         const r =
           dim *
           [0.012, 0.021, 0.011, 0.018, 0.009, 0.014][i] *
           (0.94 + 0.14 * sin(t * 2 + i));
         v.position.set(
-          w * [-0.173, 0.142, 0.235, -0.19, -0.31, 0.338][i],
+          w * [-0.157, 0.196, 0.254, -0.2, -0.31, 0.338][i],
           h *
             (mob
               ? i === 4
                 ? 0.118
                 : 0.328
-              : [0.04, -0.07, -0.04, -0.105, 0.19, 0.26][i]) +
+              : [0.068, 0.042, -0.04, -0.105, 0.19, 0.26][i]) +
             r * 0.35 * sin(t + i),
           230,
         );
@@ -1001,20 +920,4 @@ export function create(stage, sky, evening) {
     return button;
   }
   return { resize, draw, hit };
-}
-function textLabel(p, str, w, h, x, y, z, color = "#14151d") {
-  return panel(
-    p,
-    paint(512, 128, (c) => {
-      c.fillStyle = color;
-      c.font = "bold 100px monospace";
-      c.textAlign = "center";
-      c.fillText(str, 256, 100, 500);
-    }),
-    w,
-    h,
-    x,
-    y,
-    z,
-  );
 }

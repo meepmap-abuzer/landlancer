@@ -12,7 +12,7 @@ const smooth = (x, a, b) => {
   x = Math.max(0, Math.min(1, (x - a) / (b - a)));
   return x * x * (3 - 2 * x);
 };
-let pageHeight = $("#top").offsetHeight,
+let pageHeight = innerHeight,
   dirty = true,
   world,
   w,
@@ -42,7 +42,8 @@ function img(src) {
   im.src = window.summerFiles?.[src] || src;
   return im;
 }
-const sky = img("summer/day.webp"),
+const maker = img("assets/pixel/maker-guide-stable-v6.png"),
+  sky = img("summer/day.webp"),
   dusk = img("summer/dusk.webp");
 const covers = items.map((k) => "assets/scenes/" + k + "-cover.webp"),
   images = [];
@@ -99,10 +100,16 @@ $("#next").onclick = () => {
   project = (project + 1) % 4;
   load();
 };
-$("#zoom").onclick = () => go(p > 1.45 ? 1 : 1.9);
+$("#zoom").onclick = () => go(p > 1.45 ? 0.75 : 1.17);
 $("#print").onclick = () => $("#open").click();
 $("#pet").onclick = () => {
+  if (kick > 0) return;
   kick = 1;
+  if (lite && !reduced)
+    $("#dayLight i").animate([{ rotate: "0deg" }, { rotate: "360deg" }], {
+      duration: 1250,
+      easing: "ease-in-out",
+    });
   chirp(720, 0.09);
   setTimeout(() => chirp(965, 0.12), 105);
 };
@@ -125,16 +132,6 @@ stage.onclick = (e) => {
   let act = world.hit(e.clientX, e.clientY);
   if (act) $("#" + act).click();
 };
-function tab(i) {
-  all("#tabs button").forEach((el, j) => {
-    el.classList.toggle("active", i === j);
-    el.setAttribute("aria-pressed", i === j);
-    all("#notes .paper>div")[j].hidden = i !== j;
-  });
-  $("#notes .paper").scrollTop = 0;
-}
-all("#tabs button").forEach((el, i) => (el.onclick = () => tab(i)));
-tab(0);
 $("textarea").oninput = (e) =>
   ($("#send").href =
     "https://t.me/LancerManager?text=" + encodeURIComponent(e.target.value));
@@ -147,7 +144,7 @@ $("#copy").onclick = async () => {
   }
 };
 function size() {
-  pageHeight = $("#top").offsetHeight;
+  pageHeight = innerHeight;
   w = $("#sky").clientWidth;
   h = $("#sky").clientHeight;
   canvas.width = w;
@@ -155,16 +152,16 @@ function size() {
   points =
     w / h < 0.85
       ? [
-          [0.16, 0.47],
-          [0.84, 0.47],
-          [0.83, 0.77],
-          [0.17, 0.77],
+          [0.139, 0.454],
+          [0.867, 0.454],
+          [0.83, 0.71],
+          [0.13, 0.71],
         ]
       : [
           [0.158, 0.546],
           [0.824, 0.516],
-          [0.681, 0.756],
-          [0.282, 0.765],
+          [0.815, 0.805],
+          [0.182, 0.805],
         ];
   icons.forEach((el, i) => {
     el.style.setProperty("--x", points[i][0] * 100 + "%");
@@ -193,7 +190,7 @@ function init() {
   }
   if (!lite && !world) {
     try {
-      world = create(stage, sky, dusk);
+      world = create(stage, sky, dusk, maker);
       stage.firstChild.addEventListener("webglcontextlost", () => {
         lite = true;
         mode();
@@ -278,7 +275,13 @@ function frame(now) {
   if (document.hidden) return;
   const dt = Math.max(0.001, Math.min(0.12, (now - last) / 1000));
   last = now;
-  const goal = Math.max(0, scrollY / pageHeight),
+  const travel = Math.max(0, scrollY / pageHeight);
+  const goal =
+      travel < 0.75
+        ? travel / 0.75
+        : travel < 1.17
+          ? 1 + ((travel - 0.75) * 0.9) / 0.42
+          : Math.min(2.74, 1.9 + ((travel - 1.17) * 0.84) / 0.43),
     coef = 1 - Math.exp(-dt * 12);
   const moving = Math.abs(p - goal) > 0.0005;
   if (reduced || !moving) p = goal;
@@ -289,7 +292,14 @@ function frame(now) {
   hi.forEach((v, i) => (hi[i] += (+(hover === i) - v) * coef));
   flash = reduced ? 0 : Math.max(0, flash - dt * 2.7);
   kick = Math.max(0, kick - dt * 0.72);
-  const scene = p < 0.66 ? 0 : p < 2.31 ? 1 : p < 3.27 ? 2 : 3;
+  const scene =
+    p < 0.66
+      ? 0
+      : p < 2.31
+        ? 1
+        : scrollY < $("#contact").offsetTop - pageHeight * 0.45
+          ? 2
+          : 3;
   if (current !== scene) {
     current = scene;
     ids.forEach((id, i) => {
@@ -298,18 +308,8 @@ function frame(now) {
     $("#home").hidden = scene !== 0;
     $("#desktop").hidden = scene < 2;
     $("#gallery").hidden = scene !== 1;
-    $("#chat").hidden = scene !== 3;
-    $("#notes").hidden = scene !== 2;
     $("#dayLight").hidden = scene !== 0;
     $("#player").hidden = scene !== 2;
-    if (scene >= 2 && !reduced)
-      $(scene === 3 ? "#chat" : "#notes").animate(
-        [
-          { opacity: 0, translate: "0 18px" },
-          { opacity: 1, translate: "0 0" },
-        ],
-        { duration: 480, easing: "ease-out" },
-      );
     dirty = true;
   }
   if (moving || dirty) warm = 6;
@@ -325,7 +325,7 @@ function frame(now) {
     return;
   warm--;
   const evening = smooth(p, 2.52, 2.72);
-  if (moving || dirty || shown !== p) {
+  if (moving || dirty || shown !== scrollY) {
     $("#sky").style.opacity = 1 - evening;
     stage.style.opacity = 1 - evening;
     stage.style.pointerEvents = scene >= 2 ? "none" : "auto";
@@ -337,13 +337,17 @@ function frame(now) {
       ? 1
       : smooth(p, 0.66, 0.85) * (1 - smooth(p, 2.11, 2.31));
     $("#desktop").style.opacity = lite ? 1 : smooth(p, 2.5, 2.73);
-    const night = smooth(p, 2.78, 3.62);
+    const night = smooth(
+      scrollY,
+      $("#contact").offsetTop - pageHeight * 1.8,
+      $("#contact").offsetTop,
+    );
     $("#dusk").style.setProperty("--night", night);
     $("#dusk").style.backgroundPosition = 50 - night * 17 + "% center";
     $("#gallery").classList.toggle("zoomed", p > 1.45);
     $("#zoom").textContent = p > 1.45 ? "Дальше −" : "Ближе +";
     $("#print").style.width = p > 1.45 ? "min(95%,108vh)" : "";
-    shown = p;
+    shown = scrollY;
   }
   if (scene === 1 && !images[1])
     for (let i = 1; i < 4; i++) images[i] ??= img(covers[i]);
@@ -355,7 +359,7 @@ function frame(now) {
       x,
       y,
       hi,
-      Math.sin(kick * Math.PI),
+      reduced ? 0 : kick,
       project,
       cover.naturalWidth ? cover : null,
       names[project],
@@ -374,15 +378,15 @@ function clock() {
 clock();
 setInterval(clock, 10000);
 mode();
-Promise.all([sky.decode(), dusk.decode()])
+Promise.all([sky.decode(), dusk.decode(), maker.decode()])
   .then(init)
   .catch(() => {
     lite = true;
     mode();
   });
-if (location.hash === "#services") tab(1);
-if (location.hash === "#approach") tab(2);
-p = scrollY / pageHeight;
+
+p = Math.min(2.74, scrollY / pageHeight);
+addEventListener("scroll", () => (dirty = true), { passive: true });
 requestAnimationFrame(frame);
 addEventListener("keydown", (e) => {
   if (e.target.matches("textarea,input")) return;
@@ -505,12 +509,8 @@ function game(now) {
     ctx.fillStyle = "#ffdd67";
     ctx.fillText("★", s.x - 7, y);
   });
-  ctx.fillStyle = "#fcf8de";
-  ctx.fillRect(gx - 17, 199, 34, 25);
-  ctx.fillStyle = "#253347";
-  ctx.fillRect(gx - 14, 202, 28, 16);
-  ctx.fillStyle = "#bbff65";
-  for (let j of [-7, 4]) ctx.fillRect(gx + j, 206, 4, 8);
+  ctx.imageSmoothingEnabled = false;
+  if (maker.naturalWidth) ctx.drawImage(maker, gx - 24, 190, 45, 45);
   if (seconds < 22) {
     run = requestAnimationFrame(game);
   } else {
@@ -573,7 +573,7 @@ setInterval(() => {
     .map((j) => String(j).padStart(2, "0"))
     .join(":");
 }, 100);
-for (const head of all("article header,.stripe,#folder header,#play header")) {
+for (const head of all(".stripe,#folder header,#play header")) {
   const item = head.parentElement;
   let start;
   head.onpointerdown = (e) => {

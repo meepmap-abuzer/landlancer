@@ -3,9 +3,14 @@ import { readFileSync as file, writeFileSync as save } from "node:fs";
 import { resolve } from "node:path";
 const output = resolve(process.argv[2] || "../Lancer.html");
 const read = (path) => file(path, "utf8");
-const url = (path) => "data:image/webp;base64," + file(path).toString("base64");
+const url = (path) =>
+  "data:image/" +
+  (path.endsWith(".png") ? "png" : "webp") +
+  ";base64," +
+  file(path).toString("base64");
 const assets = Object.fromEntries(
   [
+    "assets/pixel/maker-guide-stable-v6.png",
     "summer/day.webp",
     "summer/dusk.webp",
     ...["loyalty", "maverick", "gift-roulette", "tailcare"].map(
@@ -27,6 +32,10 @@ const html = read("index.html")
   .replace(
     'href="/personal/logo.webp"',
     'href="' + url("personal/logo.webp") + '"',
+  )
+  .replace(
+    /src="(assets\/scenes\/[^"]+webp)"/g,
+    (_, name) => 'src="' + assets[name] + '"',
   )
   .replaceAll('href="showcase/', 'href="landlancer/showcase/')
   .replace(
