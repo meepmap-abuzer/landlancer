@@ -33,7 +33,7 @@ test('internal links, fragments and static head assets resolve',async()=>{
  }
 });
 test('structured data corresponds to visible content, actual services and ordered breadcrumbs',()=>{
- for(const [path,html] of pages){const graph=schemas(html);if(path==='/')assert.ok(graph.some(n=>n['@type']==='Person'&&n.name==='Lancer'));else assert.ok(graph.some(n=>n['@type']==='Organization'&&n.name==='Lancer Agency'));
+ for(const [path,html] of pages){const graph=schemas(html);if(path==='/')assert.ok(graph.some(n=>n['@type']==='Person'&&n.name==='Булат'&&n.alternateName==='Lancer'));else assert.ok(graph.some(n=>n['@type']==='Organization'&&n.name==='Lancer Agency'));
   for(const node of graph.filter(n=>n['@type']==='FAQPage'))for(const q of node.mainEntity){assert.ok(html.includes(q.name));assert.ok(html.includes(q.acceptedAnswer.text));}
   for(const node of graph.filter(n=>n['@type']==='BreadcrumbList'))assert.deepEqual(node.itemListElement.map(i=>i.position),node.itemListElement.map((_,i)=>i+1));
   assert.ok(!graph.some(n=>n.aggregateRating||n.review||n['@type']==='LocalBusiness'));

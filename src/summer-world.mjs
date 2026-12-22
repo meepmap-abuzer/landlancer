@@ -568,9 +568,9 @@ function roomObjects(scene) {
   put(scene, new T.PointLight(0x8c88ff, 15, 12), 4, 5, 4);
   put(scene, new T.PointLight(0xb6b8ff, 1.75, 4), 0, 1.52, 1.3);
   put(scene, new T.PointLight(0xeca771, 10, 8), -1, 4, 6);
-  return tv;
+  return { tv, pc };
 }
-export function create(stage, sky, evening, maker) {
+export function create(stage, sky, maker) {
   const renderer = new T.WebGLRenderer({
     antialias: true,
     alpha: false,
@@ -582,7 +582,7 @@ export function create(stage, sky, evening, maker) {
     camera = new T.PerspectiveCamera(34, 1, 0.05, 60),
     ortho = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 10000);
   ortho.position.z = 4000;
-  const disk = new T.WebGLRenderTarget(1, 1, { depthBuffer: true });
+
   const toy = duck(day),
     icons = shortcuts(day);
   day.environment = new T.PMREMGenerator(renderer).fromScene(
@@ -628,8 +628,7 @@ void main(){
   );
   const toyShadow = shade(day, 0, -200, 1, 1, 0);
   toyShadow.rotation.set(0, 0, 0);
-  const bg = bitmap(sky),
-    sunset = bitmap(evening);
+  const bg = bitmap(sky);
   day.background = bg;
   const title = panel(
     day,
@@ -685,20 +684,21 @@ void main(){
     last = -1,
     ready = false,
     previous = null;
-  const tv = roomObjects(office);
+  const { tv, pc } = roomObjects(office);
   const screen = new T.ShaderMaterial({
     uniforms: {
-      picture: { value: disk.texture },
-      prior: { value: disk.texture },
+      picture: { value: null },
+      prior: { value: null },
       wipe: { value: 1 },
       crop: { value: new T.Vector2(1, 1) },
+      power: { value: 0 },
       shine: { value: 0 },
       flash: { value: 0 },
       focus: { value: -1 },
     },
     vertexShader:
       "varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-    fragmentShader: `varying vec2 v;uniform sampler2D picture;uniform sampler2D prior;uniform float wipe;uniform vec2 crop;uniform float shine;uniform float flash;uniform float focus;
+    fragmentShader: `varying vec2 v;uniform sampler2D picture;uniform sampler2D prior;uniform float wipe;uniform vec2 crop;uniform float power;uniform float shine;uniform float flash;uniform float focus;
  void main(){
  vec2 q=v-.5;
  vec3 rgb=texture2D(picture,clamp(.5+q*crop,.001,.999)).rgb;
@@ -710,6 +710,8 @@ void main(){
  rgb=mix(rgb,rgb*(.89+.065*cos(v.y*1400.)-.45*rim)+vec3(.017,.009,.043)+.047*pow(1.-v.x,5.)*v.y,shine);
  float zone=v.x<.18?0.:v.x>.82?2.:1.;
  if(focus==zone && v.y<.15 && v.y>.03)rgb=mix(rgb,vec3(.3,.5,1.),.29);
+ float beam=1.-smoothstep(power*.56,power*.56+.025,abs(q.y));
+ rgb=mix(vec3(.015,.007,.033)*(1.+.13*cos(v.y*1200.)),rgb,beam*power)+vec3(.37,.45,.8)*beam*(1.-power)*sin(3.14159*power);
  gl_FragColor=vec4(rgb*(1.-flash)+vec3(.52,.56,.8)*flash,1.);
  #include <colorspace_fragment>
  }`,
@@ -729,7 +731,6 @@ void main(){
     );
     renderer.setPixelRatio(density);
     renderer.setSize(w, h, false);
-    disk.setSize(Math.floor(w * density), Math.floor(h * density));
     ortho.left = -w / 2;
     ortho.right = w / 2;
     ortho.top = h / 2;
@@ -756,11 +757,8 @@ void main(){
     toyShadow.position.set(0, -0.335 * h, -202);
   }
   function draw(p, t, x, y, hi, wave, index, cover, name, stamp) {
-    const u = screen.uniforms,
-      close = ease(p, 1.17, 1.89),
-      end = ease(p, 2, 2.68),
-      pull = ease(p, 0, 0.98);
-    if (p < 0.74) {
+    const u = screen.uniforms;
+    if (p < 0.48) {
       const jump = toy.pose(t, x, y, wave);
       toy.root.scale.setScalar(Math.min(h * 0.117, w * 0.157));
       toy.root.position.set(
@@ -814,10 +812,8 @@ void main(){
         );
         a.scale.setScalar(dim * (mob ? 0.072 : 0.056) * (1 + hi[i] * 0.26));
       });
-      renderer.setRenderTarget(p <= 0 ? null : disk);
       renderer.render(day, ortho);
-      renderer.setRenderTarget(null);
-      if (p <= 0) return;
+      return;
     }
     if (index !== last || cover !== ready) {
       last = index;
@@ -867,41 +863,34 @@ void main(){
       tex = m.map;
       m.dispose();
     }
-    const photo = p < 0.66 || p > 2.31;
-    if (photo) u.focus.value = -1;
+    // The computer enters as a physical object. Only project images reach its CRT.
+    const arrival = ease(p, 0.58, 1.04),
+      close = ease(p, 1.23, 1.63);
+    const impact = Math.max(0, p - 1.04);
+    const bounce =
+      impact < 0.15
+        ? 0.11 * sin((impact / 0.15) * pi) * (1 - impact / 0.15)
+        : 0;
+    pc.position.y = (1 - arrival) * (mob ? 12 : 7) + bounce;
+    pc.rotation.y = (1 - arrival) * -1.4;
+    pc.rotation.z = (1 - arrival) * 0.12;
     u.prior.value = previous || tex;
-    u.wipe.value = photo || !previous ? 1 : 1 - stamp;
-    u.picture.value = p < 0.66 ? disk.texture : p > 2.31 ? sunset : tex;
+    u.wipe.value = !previous ? 1 : 1 - stamp;
+    u.picture.value = tex;
+    u.power.value = ease(p, 0.98, 1.105);
     const aspect = w / h,
       fit = Math.max(1, 1.695 / aspect);
-    const zNear = 0.84 + 4.25 * Math.min(1, 1.69 / aspect),
-      zFull = 0.81 + Math.max(11.3, 12.85 / aspect),
-      zFocus = 0.84 + (mob ? 4.85 : 5.69) * fit;
-    const z = mix(mix(mix(zNear, zFull, pull), zFocus, close), zNear, end);
-    const angle =
-      sin(pull * pi) * (mob ? 0.075 : 0.22) +
-      0.081 * pull * (1 - close) +
-      0.03 * x * pull * (1 - end);
-    const cy = 2.89 - pull * (1 - close) * 0.97 - close * 0.16 * (1 - end);
-    camera.position.set(
-      angle * z,
-      cy + pull * (1 - close) * 2.12 + y * 0.133 * pull * (1 - end),
-      z,
+    const z = mix(
+      0.81 + Math.max(11.3, 12.85 / aspect),
+      0.84 + (mob ? 4.85 : 5.69) * fit,
+      close,
     );
+    const angle = (1 - arrival) * 0.24 + 0.081 * (1 - close) + 0.03 * x;
+    const cy = mix(1.92, 2.73, close);
+    camera.position.set(angle * z, cy + (1 - close) * 2.12 + y * 0.133, z);
     camera.lookAt(0, cy, 0);
-    u.crop.value.set(1, 1);
-    if (photo) {
-      const ar = p < 0.66 ? aspect : evening.width / evening.height;
-      u.crop.value
-        .set(Math.min(1, 1.695 / ar), Math.min(1, ar / 1.695))
-        .multiplyScalar(1 + 0.077 * (1 - pull + end));
-    }
-    u.shine.value = ease(p, 0.02, 0.4) * (1 - end);
-    u.flash.value =
-      0.35 *
-        (Math.max(0, 1 - Math.abs(p - 0.66) * 15) +
-          Math.max(0, 1 - Math.abs(p - 2.31) * 15)) +
-      0.032 * stamp;
+    u.shine.value = 1;
+    u.flash.value = 0.032 * stamp;
     renderer.render(office, camera);
   }
   function hit(x, y) {

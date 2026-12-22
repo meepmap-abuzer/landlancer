@@ -67,6 +67,8 @@ function load() {
   } catch {}
 }
 load();
+import { createDeck, tunnel } from "./summer-audio.mjs";
+const fly = tunnel($("#transfer"));
 const ids = ["top", "works", "about", "contact"];
 function go(id) {
   $("#folder").hidden = true;
@@ -74,8 +76,8 @@ function go(id) {
   const pos =
     typeof id === "number"
       ? id
-      : ids.includes(id)
-        ? $("#" + id).offsetTop / pageHeight
+      : document.getElementById(id)
+        ? ($("#" + id).getBoundingClientRect().top + scrollY) / pageHeight
         : 0;
   scrollTo({ top: pos * pageHeight, behavior: reduced ? "instant" : "smooth" });
   hide();
@@ -100,7 +102,7 @@ $("#next").onclick = () => {
   project = (project + 1) % 4;
   load();
 };
-$("#zoom").onclick = () => go(p > 1.45 ? 0.75 : 1.17);
+$("#zoom").onclick = () => go(p > 1.43 ? 1.14 : 1.66);
 $("#print").onclick = () => $("#open").click();
 $("#pet").onclick = () => {
   if (kick > 0) return;
@@ -123,12 +125,12 @@ addEventListener("pointermove", (e) => {
   px = (e.clientX / w) * 2 - 1;
   py = (e.clientY / h) * 2 - 1;
   stage.style.cursor =
-    world && p > 0.69 && p < 2.31 && world.hit(e.clientX, e.clientY)
+    world && p > 1.04 && p < 2.04 && world.hit(e.clientX, e.clientY)
       ? "pointer"
       : "default";
 });
 stage.onclick = (e) => {
-  if (!world || p < 0.69 || p > 2.31) return;
+  if (!world || p < 1.04 || p > 2.04) return;
   let act = world.hit(e.clientX, e.clientY);
   if (act) $("#" + act).click();
 };
@@ -144,7 +146,7 @@ $("#copy").onclick = async () => {
   }
 };
 function size() {
-  pageHeight = innerHeight;
+  pageHeight = $("#about").offsetTop / 3;
   w = $("#sky").clientWidth;
   h = $("#sky").clientHeight;
   canvas.width = w;
@@ -190,7 +192,7 @@ function init() {
   }
   if (!lite && !world) {
     try {
-      world = create(stage, sky, dusk, maker);
+      world = create(stage, sky, maker);
       stage.firstChild.addEventListener("webglcontextlost", () => {
         lite = true;
         mode();
@@ -267,7 +269,8 @@ function birds() {
     c.stroke();
   }
 }
-let current = -1,
+let deck,
+  current = -1,
   shown = "",
   msec = 0;
 function frame(now) {
@@ -276,13 +279,8 @@ function frame(now) {
   const dt = Math.max(0.001, Math.min(0.12, (now - last) / 1000));
   last = now;
   const travel = Math.max(0, scrollY / pageHeight);
-  const goal =
-      travel < 0.75
-        ? travel / 0.75
-        : travel < 1.17
-          ? 1 + ((travel - 0.75) * 0.9) / 0.42
-          : Math.min(2.74, 1.9 + ((travel - 1.17) * 0.84) / 0.43),
-    coef = 1 - Math.exp(-dt * 12);
+  const goal = Math.min(3, travel),
+    coef = 1 - Math.exp(-dt * 15);
   const moving = Math.abs(p - goal) > 0.0005;
   if (reduced || !moving) p = goal;
   else p += (goal - p) * coef;
@@ -293,9 +291,9 @@ function frame(now) {
   flash = reduced ? 0 : Math.max(0, flash - dt * 2.7);
   kick = Math.max(0, kick - dt * 0.72);
   const scene =
-    p < 0.66
+    p < 0.48
       ? 0
-      : p < 2.31
+      : p < 2.85
         ? 1
         : scrollY < $("#contact").offsetTop - pageHeight * 0.45
           ? 2
@@ -306,10 +304,10 @@ function frame(now) {
       $('nav [data-go="' + id + '"]')?.classList.toggle("active", i === scene);
     });
     $("#home").hidden = scene !== 0;
-    $("#desktop").hidden = scene < 2;
+
     $("#gallery").hidden = scene !== 1;
     $("#dayLight").hidden = scene !== 0;
-    $("#player").hidden = scene !== 2;
+
     dirty = true;
   }
   if (moving || dirty) warm = 6;
@@ -319,24 +317,57 @@ function frame(now) {
     warm <= 0 &&
     (reduced ||
       (scene === 1 &&
+        p > 1.1 &&
         Math.abs(x - px) + Math.abs(y - py) < 0.003 &&
         flash === 0))
   )
     return;
   warm--;
-  const evening = smooth(p, 2.52, 2.72);
+  const evening = smooth(p, 2.81, 2.94);
+  const fade = smooth(p, 0.04, 0.32) * (1 - smooth(p, 0.565, 0.79));
+  if (!lite || !reduced) fly(fade, p, t);
+  const album = $("#walkman").getBoundingClientRect();
+  if (album.top < h + 120 && album.bottom > 0 && !lite) {
+    try {
+      deck ??= createDeck($("#walkman"), (direction) =>
+        direction ? change(direction) : $("#listen").click(),
+      );
+      deck.update(
+        reduced ? 0 : t,
+        reduced ? 0 : (album.top + album.height / 2 - h / 2) / h,
+        x,
+        y,
+        track,
+        step,
+        !!beat,
+      );
+    } catch (error) {
+      console.warn(error);
+      deck = { update() {} };
+      $("#walkman").classList.add("flat");
+    }
+  }
+
   if (moving || dirty || shown !== scrollY) {
-    $("#sky").style.opacity = 1 - evening;
+    $("#sky").style.opacity = +(travel < 2);
     stage.style.opacity = 1 - evening;
     stage.style.pointerEvents = scene >= 2 ? "none" : "auto";
-    $("#dusk").style.opacity = lite ? +(scene > 1) : evening;
-    $("#home").style.opacity = lite ? 1 : 1 - smooth(p, 0, 0.26);
-    $("#home").inert = !lite && p > 0.23;
-    $("#desktop").inert = !lite && p < 2.5;
+
+    $("#home").style.opacity = lite && reduced ? 1 : 1 - smooth(p, 0, 0.26);
+    $("#home").inert = !(lite && reduced) && p > 0.23;
+    $("#gallery").inert =
+      p < (lite ? (reduced ? 0.48 : 0.74) : 1.01) || p > 2.12;
     $("#gallery").style.opacity = lite
-      ? 1
-      : smooth(p, 0.66, 0.85) * (1 - smooth(p, 2.11, 2.31));
-    $("#desktop").style.opacity = lite ? 1 : smooth(p, 2.5, 2.73);
+      ? reduced
+        ? 1
+        : 1 - fade
+      : smooth(p, 0.99, 1.12) * (1 - smooth(p, 1.9, 2.1));
+    const lift = Math.min(0, $("#about").getBoundingClientRect().top - h);
+    stage.style.transform = $("#gallery").style.transform =
+      "translateY(" + lift + "px)";
+    $("#dusk").style.opacity = +(travel > 2);
+    $("#transfer").hidden = lite && reduced;
+
     const night = smooth(
       scrollY,
       $("#contact").offsetTop - pageHeight * 1.8,
@@ -351,7 +382,7 @@ function frame(now) {
   }
   if (scene === 1 && !images[1])
     for (let i = 1; i < 4; i++) images[i] ??= img(covers[i]);
-  if (world && !lite && evening < 1) {
+  if (world && !lite && evening < 1 && (p < 2.1 || dirty || moving)) {
     let cover = images[project];
     world.draw(
       p,
@@ -385,7 +416,7 @@ Promise.all([sky.decode(), dusk.decode(), maker.decode()])
     mode();
   });
 
-p = Math.min(2.74, scrollY / pageHeight);
+p = Math.min(3, scrollY / pageHeight);
 addEventListener("scroll", () => (dirty = true), { passive: true });
 requestAnimationFrame(frame);
 addEventListener("keydown", (e) => {
@@ -400,7 +431,7 @@ addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") gx -= 19;
     return;
   }
-  if (current === 1) {
+  if (current === 1 && !$("#gallery").inert) {
     if (e.key === "ArrowRight") $("#next").click();
     if (e.key === "ArrowLeft") $("#prev").click();
   }
@@ -428,6 +459,7 @@ function chirp(hz, len, vol = 0.035) {
   a.stop(now + len);
 }
 $("#disc").onclick = $("#sound").onclick = () => {
+  dirty = true;
   if (!audio) {
     audio = new AudioContext();
     mixer = audio.createGain();
@@ -464,6 +496,7 @@ $("#disc").onclick = $("#sound").onclick = () => {
           0.085,
         );
       step++;
+      if (reduced) dirty = true;
     }, 345);
     chirp(330, 0.8);
   }
@@ -548,6 +581,7 @@ $("#volume").oninput = (e) => {
 };
 $("#listen").onclick = () => $("#disc").click();
 function change(n) {
+  dirty = true;
   track = (track + 3 + n) % 3;
   step = 0;
   $(".lcd b").textContent = ["01. Август", "02. Балкон", "03. Дворы"][track];
@@ -558,7 +592,7 @@ $(".deck button:last-of-type").onclick = () => change(1);
 const eq = $(".lcd canvas").getContext("2d"),
   samples = new Uint8Array(512);
 setInterval(() => {
-  if (current !== 2 || document.hidden) return;
+  if (document.hidden || !beat) return;
   eq.clearRect(0, 0, 96, 44);
   if (beat) analyser.getByteFrequencyData(samples);
   for (let i = 0; i < 24; i++) {
@@ -573,7 +607,7 @@ setInterval(() => {
     .map((j) => String(j).padStart(2, "0"))
     .join(":");
 }, 100);
-for (const head of all(".stripe,#folder header,#play header")) {
+for (const head of all("#folder header,#play header")) {
   const item = head.parentElement;
   let start;
   head.onpointerdown = (e) => {
